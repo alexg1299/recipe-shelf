@@ -15,6 +15,9 @@
 .butter{--c:#ffe08a;--d:#efbf4a}.peach{--c:#ffc7a6;--d:#f29b6c}.coral{--c:#ffb0a3;--d:#ec8272}
 .aqua{--c:#a2e0e6;--d:#5dbac3}.sage{--c:#cbe0a8;--d:#98bb6c}.orchid{--c:#f1b9e6;--d:#d080c0}.marigold{--c:#ffcd87;--d:#e9a03f}.periwinkle{--c:#b7c2f8;--d:#8492e2}.rose{--c:#ff9db5;--d:#e87292}
 
+/* The Korean book: a white cover like the flag, with soft blue inside so the details still show */
+.taegeuk{--c:#d3dff7;--d:#6488d6}.spine.taegeuk,.cover.taegeuk{--c:#fff}
+
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;min-height:100vh;background:var(--wall);color:var(--ink);font:500 17px/1.55 var(--text);overflow-x:clip}
@@ -73,11 +76,11 @@ select.chip option{background:#fff;color:var(--ink)}
   select option:focus-visible{outline-offset:-3px;border-radius:12px}
   select option::checkmark{color:var(--pink)}
 }
-#clear,#back{flex:none;height:44px;border-radius:22px;background:var(--pink);color:#fff;padding:4px 16px 4px 12px;white-space:nowrap;box-shadow:0 4px 0 #e9a9bd}
-#clear svg,#back svg{width:20px;stroke-width:2.4;transition:transform .2s ease-out}
-#clear:hover svg,#back:hover svg{transform:rotate(-10deg)}
+#clear,#back,#end{flex:none;height:44px;border-radius:22px;background:var(--pink);color:#fff;padding:4px 16px 4px 12px;white-space:nowrap;box-shadow:0 4px 0 #e9a9bd}
+#clear svg,#back svg,#end svg{width:20px;stroke-width:2.4;transition:transform .2s ease-out}
+#clear:hover svg,#back:hover svg,#end:hover svg{transform:rotate(-10deg)}
 #clear .short,#back .short{display:none}
-#clear:hover,#back:hover{background:#9c264d}
+#clear:hover,#back:hover,#end:hover{background:#9c264d}
 .text{border:0;background:none;color:var(--pink);text-decoration:underline;min-height:44px;cursor:pointer;font-weight:700}
 
 /* One shelf tile repeats, so extra books start a new shelf */
@@ -280,7 +283,7 @@ dt{font-size:14px;line-height:1.3}dd{margin:0;font-weight:700;line-height:1.3}
   .print[data-pos="0"]{transform:rotate(-1deg)}.print[data-pos="1"]{transform:rotate(1.9deg)}.print[data-pos="2"]{transform:rotate(-2.6deg)}.print[data-pos="3"]{transform:rotate(3.2deg)}
   .print::before,.print::after{width:58px;height:19px;top:-8px}.print::before{left:-12px}.print::after{right:-12px}
   .bar{gap:6px}.btn{padding:4px 13px;font-size:16px}
-  .finder{gap:8px}#clear,#back{padding:4px 13px 4px 9px}#clear .full,#back .full{display:none}#clear .short,#back .short{display:inline}
+  .finder{gap:8px}#clear,#back,#end{padding:4px 13px 4px 9px}#clear .full,#back .full{display:none}#clear .short,#back .short{display:inline}
   #chips{gap:6px;margin-top:16px;padding:0 8px}.chip{padding:0 10px;gap:4px}.heart{width:14px;height:14px}select.chip{width:6.3em;padding:0 25px 0 10px}
   .gadgets{gap:0;width:100%;padding:4px 6px 9px;margin-bottom:8px}.gadget{flex:1;width:auto}.appliance{height:58px;max-width:100%}.sign{margin-bottom:6px}.sign span{padding:0 7px 1px;font-size:16px}
 }

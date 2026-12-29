@@ -114,11 +114,20 @@ const PATTERNS = {
     return `<path d="${d}z" fill="#ff9db5"/>${sp}`;
   },
   // Bands of color, like a hanbok sleeve
-  stripes(w, h, u) {
-    const c = ['#ff9db5', '#fff', '#ffe08a', '#c5b1f0', '#8fd3b8', '#fff'], t = u * 0.36, top = h > w * 2 ? u * 2.16 : h;
+  stripes(w, h, u, c = ['#ff9db5', '#fff', '#ffe08a', '#c5b1f0', '#8fd3b8', '#fff']) {
+    const t = u * 0.36, top = h > w * 2 ? u * 2.16 : h;
     let out = '';
     for (let y = 0, i = 0; y < top - 1; y += t, i++) out += `<rect y="${y}" width="${w}" height="${t + 0.5}" fill="${c[i % 6]}" opacity=".85"/>`;
     return out;
+  },
+  // The Korean flag: a red and blue circle with four sets of bars, each in its own corner
+  taegeuk(w, h, u) {
+    const red = '#e0475a', blue = '#3f6fc4';
+    const bars = (turn, kinds) => `<g transform="rotate(${turn})">${[...kinds].map((k, i) => `<path d="${k === '1' ? 'M-6' : 'M-6'} ${-26 + i * 4}${k === '1' ? 'H6' : `H-.8M.8 ${-26 + i * 4}H6`}"/>`).join('')}</g>`;
+    const flag = (x, y, k, a) => `<g transform="translate(${x} ${y}) scale(${k})"><g transform="rotate(${90 - a})"><circle r="12" fill="${red}"/><path d="M-12 0A6 6 0 0 0 0 0A6 6 0 0 1 12 0A12 12 0 0 1-12 0z" fill="${blue}"/></g><g stroke="${INK}" stroke-width="2.6">${bars(-a, '111')}${bars(a, '010')}${bars(a - 180, '101')}${bars(180 - a, '000')}</g></g>`;
+    if (h > w * 2) return flag(w * 0.455, u * 1.08, u * 0.036, 42);
+    return flag(w / 2, h * 0.2, u * 0.098, 56.3) +
+      `<path d="M0 ${h * 0.84}q${w * 0.25} ${-h * 0.09} ${w * 0.5} 0t${w * 0.5} 0V${h}H0z" fill="${red}"/><path d="M0 ${h * 0.92}q${w * 0.25} ${-h * 0.09} ${w * 0.5} 0t${w * 0.5} 0V${h}H0z" fill="${blue}"/>`;
   },
   tiles(w, h, u) {
     const n = Math.max(2, Math.round(w / (u * 1.2))), s = w / n, top = h > w * 2 ? s * 1.99 : h;

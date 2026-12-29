@@ -264,6 +264,7 @@ function drawNav() {
   const set = (el, i, arrow) => { el.hidden = !i; if (i) { el.href = link(i); el.querySelector('span').textContent = name(i); el.setAttribute('aria-label', `${arrow} page: ${name(i)}`); } };
   set($('#prev'), prev, 'Previous');
   set($('#next'), next, 'Next');
+  $('#end').hidden = !!next; // the last page offers the way out instead
   const r = open.recipes[at - 2];
   $('#contents').hidden = at < 2;
   $('#contents').href = toHash(open.id);

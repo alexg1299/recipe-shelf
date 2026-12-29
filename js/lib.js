@@ -15,7 +15,7 @@ export const CUISINE_THEMES = {
   Mexican: ['mint', 'papel'], Filipino: ['ube', 'parol'], American: ['sky', 'gingham'],
   Italian: ['sage', 'lemons'], French: ['periwinkle', 'hearts'], Spanish: ['marigold', 'tiles'], Greek: ['sky', 'waves'],
   Mediterranean: ['aqua', 'olives'], Indian: ['coral', 'marigolds'], Chinese: ['rose', 'lanterns'], Japanese: ['periwinkle', 'blossoms'],
-  Korean: ['aqua', 'stripes'], Thai: ['orchid', 'lotus'], Vietnamese: ['sage', 'lotus'], Caribbean: ['aqua', 'pineapples'],
+  Korean: ['taegeuk', 'taegeuk'], Thai: ['orchid', 'lotus'], Vietnamese: ['sage', 'lotus'], Caribbean: ['aqua', 'pineapples'],
   Hawaiian: ['peach', 'pineapples'], Southern: ['coral', 'gingham'],
 };
 // These courses get a book of their own as soon as one recipe uses them. Mains and sides stay in their cuisine books.
