@@ -1,5 +1,5 @@
 {
-  "name": "Our Recipe Shelf",
+  "name": "Cocina & Kusina",
   "tagline": "Family Favorites and Good Finds",
   "books": [
     { "id": "mexican", "name": "Mexican", "cuisine": "Mexican", "color": "mint", "pattern": "papel" },

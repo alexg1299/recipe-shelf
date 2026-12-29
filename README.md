@@ -1,4 +1,4 @@
-# Our Recipe Shelf
+# Cocina & Kusina
 
 A pastel bookshelf of recipes. Pick a book, watch it open, and flip through the pages. Or search every recipe at once.
 
