@@ -4,10 +4,10 @@ export const COURSES = ['Breakfast', 'Appetizer', 'Snack', 'Soup', 'Salad', 'Mai
 
 // Appliances a recipe can be tagged with. `also` holds other words people search for.
 export const TOOLS = {
-  'Air fryer': { color: 'coral', also: 'airfryer air-fryer' },
+  'Air fryer': { color: 'mint', also: 'airfryer air-fryer' },
   'Ninja Creami': { short: 'Creami', color: 'periwinkle', also: 'ice cream maker' },
-  Crockpot: { color: 'marigold', also: 'crock pot crock-pot slow cooker' },
-  'Rice cooker': { color: 'mint', also: 'ricecooker' },
+  Crockpot: { color: 'coral', also: 'crock pot crock-pot slow cooker' },
+  'Rice cooker': { color: 'butter', also: 'ricecooker' },
 };
 
 // Ready-made book designs: [color, pattern]. Colors are in css/style.css, patterns in js/art.js.

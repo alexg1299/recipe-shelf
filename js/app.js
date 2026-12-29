@@ -33,10 +33,12 @@ function frames() {
   });
 }
 
-// A little shelf of appliances. Tapping one shows what works in it.
+// A little shelf of appliances, each with a name sign on the wall above it.
+// They take turns hopping. Tapping one shows what works in it.
 function gadgets() {
   const tools = usedTools();
-  return tools.length ? `<div class="gadgets">${tools.map((t) => `<button type="button" class="gadget" data-tool="${esc(t)}" aria-label="Recipes that work in: ${esc(t)}">${gadget(t)}<span>${esc(TOOLS[t].short || t)}</span></button>`).join('')}</div>` : '';
+  return tools.length ? `<div class="gadgets">${tools.map((t, i) => `<button type="button" class="gadget ${TOOLS[t].color}" style="--wait:${1 + i * 1.2}s" data-tool="${esc(t)}" aria-label="Recipes that work in: ${esc(t)}">
+    <span class="sign"><svg viewBox="0 0 28 13" aria-hidden="true"><path d="M1 13L14 1l13 12"/></svg><span>${esc(TOOLS[t].short || t)}</span></span>${gadget(t)}</button>`).join('')}</div>` : '';
 }
 $('#shelf').addEventListener('click', (e) => {
   const g = e.target.closest('.gadget');
@@ -97,17 +99,21 @@ const usedTools = () => Object.keys(TOOLS).filter((t) => recipes.some((r) => r.t
 function drawChips() {
   const tools = usedTools();
   $('#chips').innerHTML = `<button type="button" class="chip" id="all" aria-pressed="false">All recipes</button>
-    <button type="button" class="chip" id="family" aria-pressed="false">Family recipes</button>` + (tools.length ? `
-    <select class="chip" id="tool" aria-label="Works in"><option value="">Works in</option>${tools.map((t) => `<option>${esc(t)}</option>`).join('')}</select>` : '');
+    <button type="button" class="chip" id="family" aria-pressed="false"><svg class="heart" viewBox="-19 -18 38 38" aria-hidden="true"><path d="M0 19L-16 3q-8-10 1-18 9-6 15 3 6-9 15-3 9 8 1 18z"/></svg>Family recipes</button>` + (tools.length ? `
+    <span class="tool-pick"><select class="chip" id="tool" aria-label="Works in"><option value="" selected disabled hidden>Works in</option>${tools.map((t) => `<option>${esc(t)}</option>`).join('')}</select><button type="button" id="tool-clear" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>` : '');
   $('#all').onclick = () => setFilter(filter?.all ? null : { all: true });
   $('#family').onclick = () => setFilter({ tool: filter?.tool, origin: filter?.origin ? '' : 'family' });
-  if (tools.length) $('#tool').onchange = (e) => setFilter({ origin: filter?.origin, tool: e.target.value });
+  if (!tools.length) return;
+  $('#tool').onchange = (e) => setFilter({ origin: filter?.origin, tool: e.target.value });
+  $('#tool-clear').onclick = () => { setFilter({ origin: filter?.origin }); $('#tool').focus({ preventScroll: true }); };
 }
 function setFilter(next) {
   filter = next?.all || next?.origin || next?.tool ? next : null;
   $('#all').setAttribute('aria-pressed', String(!!filter?.all));
   $('#family').setAttribute('aria-pressed', String(!!filter?.origin));
-  if ($('#tool')) { $('#tool').value = filter?.tool || ''; $('#tool').classList.toggle('on', !!filter?.tool); }
+  if ($('#tool')) { $('#tool').value = filter?.tool || ''; $('#tool').classList.toggle('on', !!filter?.tool);
+    $('#tool-clear').hidden = !filter?.tool; $('#tool-clear').setAttribute('aria-label', `Clear ${filter?.tool || 'appliance'}`);
+    } // All recipes and Back to shelf clear a pick
   drawResults();
 }
 
