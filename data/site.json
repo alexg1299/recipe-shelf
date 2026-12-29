@@ -1,6 +1,6 @@
 {
   "name": "Our Recipe Shelf",
-  "tagline": "Family favorites and good finds. Pick a book, or search them all.",
+  "tagline": "Family Favorites and Good Finds",
   "books": [
     { "id": "mexican", "name": "Mexican", "cuisine": "Mexican", "color": "mint", "pattern": "papel" },
     { "id": "filipino", "name": "Filipino", "cuisine": "Filipino", "color": "ube", "pattern": "parol" },
