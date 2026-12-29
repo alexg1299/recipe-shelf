@@ -38,7 +38,7 @@ function drawShelf() {
     <a class="spine ${esc(b.color)}" href="${toHash(b.id)}" style="--h:${[286, 304, 274, 296][i % 4]}px" aria-label="Open the ${esc(b.name)} book, ${count(b.recipes.length)}">
       ${pattern(b.pattern, 100, 300, 40)}
       <span class="spine-name${b.name.length > 11 ? ' long' : b.name.length > 8 ? ' slim' : b.name.length > 7 ? ' mid' : ''}">${esc(b.name)}</span>
-      <span class="spine-count">${b.recipes.length}</span>
+      <span class="spine-count"><svg viewBox="-24 -22 48 45" aria-hidden="true"><path d="M0 19L-16 3q-8-10 1-18 9-6 15 3 6-9 15-3 9 8 1 18z"/></svg><b>${b.recipes.length}</b></span>
     </a>`).join('') + `<div class="decor d2">${crock}</div><div class="decor d3">${plant}</div>${frames()}</div><div class="trinkets"></div>`;
   new ResizeObserver(fitDecor).observe($('#shelf'));
 }

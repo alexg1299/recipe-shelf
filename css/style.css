@@ -61,7 +61,10 @@ header p{margin:10px auto 20px;max-width:34em;text-wrap:balance}
 .pattern{position:absolute;inset:0;width:100%;height:100%}
 .spine-name{position:relative;writing-mode:vertical-rl;font:400 35px/1 var(--title);margin-bottom:10px;max-height:160px;white-space:nowrap}
 .spine-name.mid{font-size:30px}.spine-name.slim{font-size:25px}.spine-name.long{font-size:19px}
-.spine-count{position:relative;margin-bottom:12px;min-width:34px;height:34px;padding:0 8px;border-radius:17px;background:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}
+/* A heart in a lighter shade of the book, outlined in its darker shade */
+.spine-count{position:relative;width:48px;height:45px;margin-bottom:6px;display:grid;place-items:center;font-size:16px;line-height:1}
+.spine-count svg{position:absolute;inset:0;stroke:var(--d);stroke-width:3;stroke-linejoin:round;fill:#fff;fill:color-mix(in srgb,var(--c) 32%,#fff)}
+.spine-count b{position:relative;top:-2px}
 .decor{align-self:flex-end;margin-bottom:52px;line-height:0}
 /* Decorations sway on hover and toss on click */
 .decor{cursor:pointer;-webkit-tap-highlight-color:transparent}.decor svg{overflow:visible}
