@@ -75,7 +75,7 @@ const PATTERNS = {
   },
   parol(w, h, u) {
     const lantern = (x, y, r) => `<path d="M${x} 0V${y - r}" stroke="${INK}" stroke-width="${r * 0.05}"/>${[-1, 1].map((d) => `<path d="M${x + d * r * 0.55} ${y + r * 0.7}q${d * r * 0.3} ${r * 0.5} ${d * r * 0.05} ${r * 0.9}" fill="none" stroke="#ff9db5" stroke-width="${r * 0.14}" stroke-linecap="round"/>`).join('')}<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="${r * 0.09}"/><polygon points="${star(x, y, r)}" fill="#ffe08a" stroke="#fff" stroke-width="${r * 0.08}" stroke-linejoin="round"/><polygon points="${star(x, y, r * 0.5)}" fill="#ff9db5"/>`;
-    if (h > w * 2) return lantern(w / 2, u * 1.15, w * 0.32);
+    if (h > w * 2) return lantern(w * 0.455, u * 1.15, w * 0.32);
     const small = [[0.1, 0.62], [0.88, 0.6], [0.2, 0.86], [0.8, 0.88], [0.5, 0.93], [0.07, 0.36], [0.93, 0.34]];
     return lantern(w * 0.5, h * 0.17, w * 0.13) + lantern(w * 0.2, h * 0.1, w * 0.08) + lantern(w * 0.8, h * 0.1, w * 0.08) + small.map(([x, y]) => `<polygon points="${star(x * w, y * h, u * 0.36)}" fill="#fff" opacity=".8"/>`).join('');
   },
@@ -144,7 +144,7 @@ for (const [name, draw] of Object.entries(BITS)) {
   PATTERNS[name] = (w, h, u) => {
     const at = (x, y, k, i) => `<g transform="translate(${x} ${y}) rotate(${name === 'lanterns' || name === 'bowls' ? 0 : [-12, 10, 4, -6][i % 4]}) scale(${k})">${draw(i)}</g>`;
     const tall = ['pineapples', 'lanterns', 'wheat'].includes(name);
-    if (h > w * 2) return [[0.32, 0.6], [0.67, 1.12], [0.32, 1.66]].map(([x, y], i) => at(x * w, y * u, u / (tall ? 50 : 42), i)).join('');
+    if (h > w * 2) return [[0.29, 0.6], [0.64, 1.12], [0.29, 1.66]].map(([x, y], i) => at(x * w, y * u, u / (tall ? 50 : 42), i)).join('');
     let out = '', i = 0;
     for (let y = u * 0.9, row = 0; y < h + u; y += u * 1.55, row++) for (let x = row % 2 ? 0 : u * 1.25; x < w + u; x += u * 2.5) out += at(x, y, u / 34, i++);
     return out;

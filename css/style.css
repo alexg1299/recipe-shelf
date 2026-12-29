@@ -56,10 +56,11 @@ header p{margin:10px auto 20px;max-width:34em;text-wrap:balance}
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='372'%3E%3Cg fill='%23e9a9bd'%3E%3Ccircle cx='22' cy='347' r='21'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='22' cy='342' r='20'/%3E%3Crect y='320' width='44' height='20'/%3E%3C/g%3E%3Crect y='336' width='44' height='3' fill='%23f6dbe5'/%3E%3C/svg%3E") 50% 100%/44px 372px}
 /* The decorations move down here when they don't fit beside the books */
 .trinkets{flex-wrap:nowrap;height:276px;gap:26px}.trinkets:empty{display:none}
-.spine{position:relative;align-self:flex-end;width:112px;height:var(--h);margin:calc(var(--row) - var(--h) - 52px) 0 52px;border-radius:12px 12px 5px 5px;background:var(--c);color:var(--ink);text-decoration:none;overflow:hidden;box-shadow:inset -10px 0 0 var(--d);transition:transform .2s ease-out;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+/* The padding keeps names and hearts in the middle of the front, not counting the darker edge */
+.spine{position:relative;align-self:flex-end;width:112px;height:var(--h);margin:calc(var(--row) - var(--h) - 52px) 0 52px;border-radius:12px 12px 5px 5px;background:var(--c);color:var(--ink);text-decoration:none;overflow:hidden;box-shadow:inset -10px 0 0 var(--d);transition:transform .2s ease-out;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-right:10px}
 .spine:hover,.spine:focus-visible{transform:translateY(-12px)}
 .pattern{position:absolute;inset:0;width:100%;height:100%}
-.spine-name{position:relative;writing-mode:vertical-rl;font:400 35px/1 var(--title);margin-bottom:2px;max-height:160px;white-space:nowrap}
+.spine-name{position:relative;left:.085em;writing-mode:vertical-rl;font:400 35px/1 var(--title);margin-bottom:2px;max-height:160px;white-space:nowrap}
 .spine-name.mid{font-size:29px}.spine-name.slim{font-size:25px}.spine-name.long{font-size:19px}
 /* A heart in a lighter shade of the book, outlined in its darker shade */
 .spine-count{position:relative;width:48px;height:45px;margin-bottom:6px;display:grid;place-items:center;font-size:16px;line-height:1}
@@ -220,7 +221,7 @@ dt{font-size:14px;line-height:1.3}dd{margin:0;font-weight:700;line-height:1.3}
   .books{gap:0 4px;padding:0 6px}
   #results{width:calc(100% - 32px);margin-top:28px;box-shadow:0 0 0 8px var(--c),0 6px 0 8px var(--d)}#results .page{padding:20px 16px 26px}.toc.hit{min-height:70px;gap:11px}.hit .toc-pic{width:68px;height:54px}
   .trinkets{height:206px;gap:12px}.d1{width:98px}.d2{width:72px}.d3{width:84px}.f1{width:80px;height:98px;border-width:7px;padding:4px}.f2{display:none}
-  .spine{width:76px;box-shadow:inset -7px 0 0 var(--d)}
+  .spine{width:76px;padding-right:7px;box-shadow:inset -7px 0 0 var(--d)}
   .spine-name{font-size:31px}.spine-name.mid{font-size:29px}.spine-name.slim{font-size:25px}.spine-name.long{font-size:19px}
   .ing{columns:1}.prints{--h:calc((100vw - 90px)*.62);margin:2px 2px 20px}.print{padding:7px 7px 0}.shot{margin-bottom:7px}.cap{font-size:21px}
   .print[data-pos="0"]{transform:rotate(-1deg)}.print[data-pos="1"]{transform:rotate(1.9deg)}.print[data-pos="2"]{transform:rotate(-2.6deg)}.print[data-pos="3"]{transform:rotate(3.2deg)}
