@@ -81,7 +81,7 @@ header p{margin:10px auto 20px;max-width:34em;text-wrap:balance}
 #results h3{margin:22px 0 4px}
 #results ul{list-style:none;margin:0;padding:0}#results h2+ul{margin-top:16px}
 .hits{margin:0 0 4px;text-align:center;font-weight:700;color:var(--soft)}
-.hit{min-height:76px;gap:14px}
+.toc.hit{min-height:76px;gap:14px}
 .hit .toc-pic{width:78px;height:60px}
 .hit strong{display:block;font-size:18px;line-height:1.3}
 .hit small{display:block;font-size:15px;line-height:1.35;color:var(--soft)}
@@ -182,7 +182,7 @@ dt{font-size:14px;line-height:1.3}dd{margin:0;font-weight:700;line-height:1.3}
 }
 @media(max-width:600px){
   .books{gap:0 4px;padding:0 6px}
-  #results{width:calc(100% - 32px);margin-top:28px;box-shadow:0 0 0 8px var(--c),0 6px 0 8px var(--d)}#results .page{padding:20px 16px 26px}.hit{gap:11px}.hit .toc-pic{width:68px;height:54px}
+  #results{width:calc(100% - 32px);margin-top:28px;box-shadow:0 0 0 8px var(--c),0 6px 0 8px var(--d)}#results .page{padding:20px 16px 26px}.toc.hit{min-height:70px;gap:11px}.hit .toc-pic{width:68px;height:54px}
   .trinkets{height:226px;gap:18px}.d1{width:128px}.d2{width:88px}.d3{width:102px}
   .spine{width:76px;box-shadow:inset -7px 0 0 var(--d)}
   .spine-name{font-size:31px}.spine-name.mid{font-size:29px}.spine-name.long{font-size:21px}
