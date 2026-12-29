@@ -13,14 +13,14 @@ export const TOOLS = {
 // Ready-made book designs: [color, pattern]. Colors are in css/style.css, patterns in js/art.js.
 export const CUISINE_THEMES = {
   Mexican: ['mint', 'papel'], Filipino: ['ube', 'parol'], American: ['sky', 'gingham'],
-  Italian: ['sage', 'lemons'], French: ['periwinkle', 'hearts'], Spanish: ['marigold', 'tiles'], Greek: ['sky', 'waves'],
-  Mediterranean: ['aqua', 'olives'], Indian: ['coral', 'marigolds'], Chinese: ['rose', 'lanterns'], Japanese: ['periwinkle', 'blossoms'],
-  Korean: ['taegeuk', 'taegeuk'], Thai: ['orchid', 'lotus'], Vietnamese: ['sage', 'lotus'], Caribbean: ['aqua', 'pineapples'],
-  Hawaiian: ['peach', 'pineapples'], Southern: ['coral', 'gingham'],
+  Italian: ['trattoria', 'italian'], French: ['tricolor', 'french'], Spanish: ['marigold', 'tiles'], Greek: ['aegean', 'greek'],
+  Mediterranean: ['aqua', 'olives'], Indian: ['saffron', 'indian'], Chinese: ['lantern', 'chinese'], Japanese: ['sakura', 'japanese'],
+  Korean: ['taegeuk', 'taegeuk'], Thai: ['lilac', 'elephants'], Vietnamese: ['sage', 'hats'], Caribbean: ['turquoise', 'palms'],
+  Hawaiian: ['hibiscus', 'hibiscus'], Southern: ['coral', 'gingham'],
 };
 // These courses get a book of their own as soon as one recipe uses them. Mains and sides stay in their cuisine books.
 export const COURSE_THEMES = {
-  Breakfast: ['Breakfast', 'peach', 'eggs'], Appetizer: ['Appetizers', 'orchid', 'olives'], Snack: ['Snacks', 'rose', 'dots'],
+  Breakfast: ['Breakfast', 'peach', 'eggs'], Appetizer: ['Appetizers', 'periwinkle', 'snacks'], Snack: ['Snacks', 'rose', 'dots'],
   Soup: ['Soups', 'aqua', 'bowls'], Salad: ['Salads', 'sage', 'leaves'], Bread: ['Breads', 'marigold', 'wheat'],
   Dessert: ['Desserts', 'butter', 'icing'], Drink: ['Drinks', 'coral', 'citrus'], Sauce: ['Sauces', 'mint', 'chilis'],
 };

@@ -52,8 +52,8 @@ A recipe can also be tagged with what it **works in**: Air fryer, Ninja Creami, 
 
 To rename the site, or to choose a book's look yourself, edit `data/site.json`. Books listed there always show, even when empty, and their look wins over the built-in one:
 
-- `color`: `mint`, `ube`, `sky`, `butter`, `peach`, `rose`, `coral`, `aqua`, `sage`, `orchid`, `marigold`, `periwinkle`
-- `pattern`: `papel`, `parol`, `gingham`, `icing`, `dots`, `stripes`, `tiles`, `waves`, `lemons`, `blossoms`, `lanterns`, `lotus`, `marigolds`, `olives`, `pineapples`, `hearts`, `eggs`, `bowls`, `leaves`, `wheat`, `citrus`, `chilis`
+- `color`: `mint`, `ube`, `sky`, `butter`, `peach`, `rose`, `coral`, `aqua`, `sage`, `orchid`, `marigold`, `periwinkle`, `hibiscus`, `turquoise`, `lilac`, `aegean`, `saffron`, `tricolor`, `sakura`, `lantern`, `trattoria`, `taegeuk`
+- `pattern`: `papel`, `parol`, `gingham`, `icing`, `dots`, `stripes`, `tiles`, `waves`, `lemons`, `blossoms`, `lanterns`, `lotus`, `marigolds`, `olives`, `pineapples`, `hearts`, `eggs`, `bowls`, `leaves`, `wheat`, `citrus`, `chilis`, `taegeuk`, `hibiscus`, `palms`, `elephants`, `hats`, `snacks`, `french`, `italian`, `japanese`, `greek`, `indian`, `chinese`
 - A book needs either `"cuisine": "Italian"` or `"course": "Soup"`
 
 The built-in designs are listed at the top of `js/lib.js`.
@@ -84,7 +84,7 @@ npm test    # needs Node 20 or newer
 | --- | --- |
 | `index.html`, `js/app.js` | Shelf, search and the flipping book |
 | `add.html`, `js/add.js`, `js/github.js` | Add, edit and delete recipes |
-| `js/art.js` | All the drawings and book patterns |
+| `js/art.js`, `js/world.js` | All the drawings and book patterns |
 | `js/amounts.js` | Matches ingredients to the steps |
 | `js/awake.js` | Keeps the screen on |
 | `js/lib.js` | Sorting, searching and cleaning up text |

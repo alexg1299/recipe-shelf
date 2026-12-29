@@ -1,4 +1,5 @@
 // All the drawings: dishes, book patterns and shelf decorations.
+import { WORLD_PATTERNS } from './world.js';
 const INK = '#5a3a5e';
 const plate = (cx, cy, rx, ry, fill = '#fff', rim = '#f3dfe9') =>
   `<ellipse cx="${cx}" cy="${cy + 9}" rx="${rx}" ry="${ry}" fill="${INK}" opacity=".12"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}"/><ellipse cx="${cx}" cy="${cy}" rx="${rx * 0.8}" ry="${ry * 0.78}" fill="${rim}"/>`;
@@ -130,7 +131,7 @@ const PATTERNS = {
       `<path d="M0 ${h * 0.84}q${w * 0.25} ${-h * 0.09} ${w * 0.5} 0t${w * 0.5} 0V${h}H0z" fill="${red}"/><path d="M0 ${h * 0.92}q${w * 0.25} ${-h * 0.09} ${w * 0.5} 0t${w * 0.5} 0V${h}H0z" fill="${blue}"/>`;
   },
   tiles(w, h, u) {
-    const n = Math.max(2, Math.round(w / (u * 1.2))), s = w / n, top = h > w * 2 ? s * 1.99 : h;
+    const n = Math.max(3, Math.round(w / (u * 1.2))), s = w / n, top = h > w * 2 ? s * 1.99 : h;
     let out = '';
     for (let y = 0; y < top; y += s) for (let x = 0; x < w - 1; x += s) out += `<g transform="translate(${x} ${y}) scale(${s / 40})"><rect x="1" y="1" width="38" height="38" rx="3" fill="#fff"/><path d="M20 4q3 13 16 16-13 3-16 16-3-13-16-16 13-3 16-16z" fill="var(--d)"/><circle cx="20" cy="20" r="4" fill="#fff"/><g fill="#74afe3"><circle cx="7" cy="7" r="3"/><circle cx="33" cy="7" r="3"/><circle cx="7" cy="33" r="3"/><circle cx="33" cy="33" r="3"/></g></g>`;
     return out;
@@ -175,6 +176,8 @@ for (const [name, draw] of Object.entries(BITS)) {
     return out;
   };
 }
+Object.assign(PATTERNS, WORLD_PATTERNS);
+
 export const pattern = (name, w, h, u) =>
   `<svg class="pattern" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${(PATTERNS[name] || PATTERNS.dots)(w, h, u)}</svg>`;
 

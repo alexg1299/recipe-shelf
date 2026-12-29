@@ -18,7 +18,7 @@ test('a new cuisine gets its own book once, ignoring case', () => {
   assert.equal(b.length, site.books.length + 1);
   const it = b.find((x) => x.id === 'italian');
   assert.equal(it.recipes.length, 2);
-  assert.deepEqual([it.color, it.pattern], ['sage', 'lemons']);
+  assert.deepEqual([it.color, it.pattern], ['trattoria', 'italian']);
 });
 test('category books appear only when a recipe needs one, after the cuisines', () => {
   assert.equal(books().length, site.books.length);

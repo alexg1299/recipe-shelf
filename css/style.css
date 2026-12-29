@@ -16,6 +16,12 @@
 .aqua{--c:#a2e0e6;--d:#5dbac3}.sage{--c:#cbe0a8;--d:#98bb6c}.orchid{--c:#f1b9e6;--d:#d080c0}.marigold{--c:#ffcd87;--d:#e9a03f}.periwinkle{--c:#b7c2f8;--d:#8492e2}.rose{--c:#ff9db5;--d:#e87292}
 
 /* The Korean book: a white cover like the flag, with soft blue inside so the details still show */
+.hibiscus{--c:#ffa3c4;--d:#e0669a}.turquoise{--c:#9fe3e0;--d:#45b3b5}.lilac{--c:#e3c4f2;--d:#b27fd0}
+.aegean{--c:#8db8f2;--d:#3f6fc4}.saffron{--c:#ffbf73;--d:#e07f28}.tricolor{--c:#d9e2fa;--d:#6f8be0}
+/* These use one color for the book and a softer one on the pages inside */
+.sakura{--c:#ffd9de;--d:#e8596a}.spine.sakura,.cover.sakura{--c:#fff}
+.lantern{--c:#ffb9b3;--d:#c23f4a}.spine.lantern,.cover.lantern{--c:#f47c78}
+.trattoria{--c:#cfe8cf;--d:#6fb57a}.spine.trattoria,.cover.trattoria{--c:#fff3da}
 .taegeuk{--c:#d3dff7;--d:#6488d6}.spine.taegeuk,.cover.taegeuk{--c:#fff}
 
 *{box-sizing:border-box;min-width:0}
