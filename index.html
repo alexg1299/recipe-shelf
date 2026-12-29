@@ -24,7 +24,7 @@
     <p id="tagline">Family favorites and good finds. Pick a book, or search them all.</p>
   </header>
   <div class="finder">
-    <button id="clear" type="button" class="btn" aria-label="Back to shelf" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="full">Back to shelf</span><span class="short">Shelf</span></button>
+    <button id="clear" type="button" class="btn" aria-label="Back to shelf" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5L4 9.5l5 5M4 9.5h10.5a5 5 0 0 1 0 10H11"/></svg><span class="full">Back to shelf</span><span class="short">Shelf</span></button>
     <form id="search" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
       <input id="q" type="search" aria-label="Search all recipes" placeholder="Search a dish or ingredient" autocomplete="off">
@@ -39,11 +39,11 @@
 
 <main id="reader" hidden>
   <div class="bar">
-    <a id="back" class="btn" href="#">Back to shelf</a>
+    <a id="back" class="btn" href="#" aria-label="Back to shelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5L4 9.5l5 5M4 9.5h10.5a5 5 0 0 1 0 10H11"/></svg><span class="full">Back to shelf</span><span class="short">Shelf</span></a>
     <span class="gap"></span>
     <a id="edit" class="btn" hidden>Edit</a>
-    <a id="contents" class="btn">Contents</a>
-    <button id="share" type="button" class="btn">Share book</button>
+    <a id="contents" class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Contents</a>
+    <button id="share" type="button" class="btn" aria-label="Share book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8M5 12.5v8h14v-8"/></svg><span>Share</span></button>
   </div>
   <p id="where" class="sr" role="status"></p>
   <div id="book" class="book">

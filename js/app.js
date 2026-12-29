@@ -100,7 +100,7 @@ function drawResults() {
     ? 'No family recipes yet. Mark one as a family recipe when you add it, and it will show up here.'
     : 'Nothing matches. Try an ingredient, like “chicken”, or go back to the shelf to see the books.';
   $('#results').className = color;
-  $('#results').innerHTML = `<div class="page"><p class="hits">${count(hits.length)}</p><h2>${esc(title)}</h2>${hits.length ? list : `<p class="none">${empty}</p>`}</div>`;
+  $('#results').innerHTML = `<div class="page"><h2>${esc(title)}</h2><p class="hits">${count(hits.length)}</p>${hits.length ? list : `<p class="none">${empty}</p>`}</div>`;
 }
 
 /* ---------- Pages ---------- */
@@ -198,7 +198,7 @@ function drawNav() {
   const r = open.recipes[at - 2];
   $('#contents').hidden = at < 2;
   $('#contents').href = toHash(open.id);
-  $('#share').textContent = r ? 'Share recipe' : 'Share book';
+  sayShare('Share', r ? 'Share recipe' : 'Share book');
   $('#edit').hidden = !(owner && r);
   if (r) $('#edit').href = 'add.html#' + r.id;
   document.title = `${r ? r.title : open.name} | ${site.name}`;
@@ -257,14 +257,16 @@ function route() {
   $('#where').textContent = to === 1 ? `${b.name} book, contents` : b.recipes[to - 2].title;
 }
 
+// The button just says Share. Screen readers also hear what is being shared.
+function sayShare(text, label = text) { $('#share span').textContent = text; $('#share').setAttribute('aria-label', label); }
 async function share() {
-  const url = location.href, btn = $('#share'), label = btn.textContent;
+  const url = location.href;
   if (navigator.share && matchMedia('(pointer: coarse)').matches) {
     try { await navigator.share({ title: document.title, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
-  try { await navigator.clipboard.writeText(url); btn.textContent = 'Link copied'; }
-  catch { btn.textContent = 'Copy the address above'; }
-  setTimeout(() => { if (open) btn.textContent = label; }, 2000);
+  try { await navigator.clipboard.writeText(url); sayShare('Link copied'); }
+  catch { sayShare('Copy the address above'); }
+  setTimeout(() => { if (open) drawNav(); }, 2000);
 }
 
 addEventListener('keydown', (e) => {
