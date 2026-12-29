@@ -10,7 +10,7 @@
       "link": "",
       "serves": "4",
       "time": "50 min",
-      "photo": "",
+      "photo": "photos/sample-enchiladas.jpg",
       "art": "enchiladas",
       "sample": true,
       "note": "Tart, bright and very saucy. Rotisserie chicken makes this a weeknight dinner.",
@@ -37,6 +37,24 @@
         "Warm the tortillas in a lightly oiled skillet, a few seconds per side, so they bend without cracking.",
         "Dip each tortilla in salsa, fill with chicken and roll. Set seam side down in a dish.",
         "Spoon the rest of the hot salsa on top and finish with crema, queso fresco, onion and cilantro. Serve right away."
+      ],
+      "photos": [
+        {
+          "src": "photos/sample-enchiladas.jpg",
+          "caption": "Extra crema on top"
+        },
+        {
+          "src": "photos/sample-salsa.jpg",
+          "caption": "The salsa verde"
+        },
+        {
+          "src": "photos/sample-chilis.jpg",
+          "caption": "Pick your heat"
+        },
+        {
+          "src": "photos/sample-enchiladas-card.jpg",
+          "caption": "The recipe card"
+        }
       ]
     },
     {
@@ -197,7 +215,7 @@
       "link": "",
       "serves": "8",
       "time": "1 hr, plus chilling",
-      "photo": "",
+      "photo": "photos/sample-flan.jpg",
       "art": "flan",
       "sample": true,
       "note": "Stir gently instead of whisking. Fewer bubbles means a smoother flan.",
@@ -215,6 +233,16 @@
         "Strain the mixture into the pan and cover tightly with foil.",
         "Steam over gently simmering water for 35 to 45 minutes, until set with a slight wobble in the middle.",
         "Cool, then chill at least 4 hours. Run a knife around the edge and flip onto a plate."
+      ],
+      "photos": [
+        {
+          "src": "photos/sample-flan.jpg",
+          "caption": "Fresh out of the pan"
+        },
+        {
+          "src": "photos/sample-flan-close.jpg",
+          "caption": "Up close"
+        }
       ]
     },
     {
@@ -318,6 +346,114 @@
         "Stir in the flour mixture, then the chocolate chips.",
         "Scoop onto the sheets, leaving 2 inches between them, and bake 9 to 11 minutes.",
         "Cool 5 minutes on the sheet before moving."
+      ]
+    },
+    {
+      "id": "buttermilk-pancakes",
+      "title": "Buttermilk pancakes",
+      "cuisine": "American",
+      "course": "Breakfast",
+      "origin": "found",
+      "from": "",
+      "link": "",
+      "serves": "4",
+      "time": "25 min",
+      "photo": "photos/sample-pancakes.jpg",
+      "art": "pancakes",
+      "sample": true,
+      "note": "Stop stirring while the batter is still lumpy. That is what keeps them fluffy.",
+      "ingredients": [
+        "2 cups flour",
+        "2 tbsp sugar",
+        "2 tsp baking powder",
+        "1 tsp baking soda",
+        "1/2 tsp salt",
+        "2 cups buttermilk",
+        "2 eggs",
+        "4 tbsp butter, melted",
+        "Maple syrup, to serve"
+      ],
+      "steps": [
+        "Whisk the flour, sugar, baking powder, baking soda and salt in a big bowl.",
+        "In another bowl, beat the buttermilk, eggs and butter.",
+        "Pour the wet mix into the dry and stir until just combined. Rest 5 minutes.",
+        "Heat a lightly greased skillet over medium heat and scoop in about 1/4 cup batter for each pancake.",
+        "Flip when bubbles pop on top and the edges look dry, about 2 minutes. Cook 1 to 2 minutes more.",
+        "Serve hot with maple syrup."
+      ],
+      "photos": [
+        {
+          "src": "photos/sample-pancakes.jpg",
+          "caption": "Stack them high"
+        },
+        {
+          "src": "photos/sample-eggs.jpg",
+          "caption": "With eggs and bacon"
+        }
+      ]
+    },
+    {
+      "id": "sinigang-na-baboy",
+      "title": "Sinigang na baboy",
+      "cuisine": "Filipino",
+      "course": "Soup",
+      "origin": "found",
+      "from": "",
+      "link": "",
+      "serves": "6",
+      "time": "1 hr 45 min",
+      "photo": "",
+      "art": "soup",
+      "sample": true,
+      "note": "A sour pork and vegetable soup. Add the tamarind a little at a time until it is as sour as you like.",
+      "ingredients": [
+        "2 lb pork ribs or belly, cut in chunks",
+        "8 cups water",
+        "1 onion, quartered",
+        "2 tomatoes, quartered",
+        "1 packet (1.4 oz) tamarind soup mix",
+        "1 daikon radish, sliced",
+        "1 cup green beans, cut in pieces",
+        "1 eggplant, sliced",
+        "4 cups spinach or kangkong",
+        "Fish sauce, to taste"
+      ],
+      "steps": [
+        "Bring the pork and water to a boil and skim off the foam.",
+        "Add the onion and tomatoes. Cover and simmer until the pork is tender, 1 to 1 1/2 hours.",
+        "Add the daikon and cook 5 minutes.",
+        "Add the green beans and eggplant and cook 5 minutes more.",
+        "Stir in the tamarind soup mix and season with fish sauce.",
+        "Turn off the heat, add the spinach and cover for 2 minutes. Serve with rice."
+      ]
+    },
+    {
+      "id": "agua-de-melon",
+      "title": "Agua de melón",
+      "cuisine": "Mexican",
+      "course": "Drink",
+      "origin": "found",
+      "from": "",
+      "link": "",
+      "serves": "6",
+      "time": "10 min",
+      "photo": "",
+      "art": "drink",
+      "sample": true,
+      "note": "Use the ripest cantaloupe you can find and you will barely need sugar.",
+      "ingredients": [
+        "4 cups cubed ripe cantaloupe",
+        "4 cups cold water",
+        "1/4 cup sugar",
+        "2 tbsp lime juice",
+        "Ice, to serve"
+      ],
+      "steps": [
+        "Rinse the whole melon well before you cut it.",
+        "Blend the cantaloupe with half the water until smooth.",
+        "Strain into a pitcher if you like it without pulp.",
+        "Stir in the rest of the water, the sugar and the lime juice until the sugar dissolves.",
+        "Taste, chill and serve over ice."
       ]
     }
   ]

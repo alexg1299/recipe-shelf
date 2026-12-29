@@ -1,4 +1,4 @@
-import { COURSES, MAX_PHOTOS, buildBooks, esc, homeBook, photosOf, safeLink, slug, toHash, toIngredients, toSteps, uniqueId } from './lib.js';
+import { COURSES, CUISINE_THEMES, MAX_PHOTOS, buildBooks, esc, homeBook, photosOf, safeLink, slug, toHash, toIngredients, toSteps, uniqueId } from './lib.js';
 import { DISH_NAMES, dish } from './art.js';
 import { Repo, toBase64 } from './github.js';
 
@@ -210,7 +210,10 @@ $('list').onclick = async (e) => {
 
 function drawCuisines() {
   const names = new Set([...site.books.map((b) => b.cuisine), ...recipes.map((r) => r.cuisine)].filter(Boolean));
-  $('cuisine-pick').innerHTML = '<option value="">Pick a cuisine</option>' + [...names].map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join('') + `<option value="${NEW_CUISINE}">Add a new cuisine...</option>`;
+  const have = new Set([...names].map(slug));
+  const more = Object.keys(CUISINE_THEMES).filter((n) => !have.has(slug(n))).sort();
+  const list = (all) => [...all].map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+  $('cuisine-pick').innerHTML = '<option value="">Pick a cuisine</option>' + list(names) + `<optgroup label="More, each with its own book design">${list(more)}</optgroup>` + `<option value="${NEW_CUISINE}">Add a new cuisine...</option>`;
   syncCuisine();
 }
 // #cuisine holds the value that is saved. It only shows when naming a new cuisine.

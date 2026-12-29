@@ -43,13 +43,18 @@ Delete the sample recipes from the same page when you are ready.
 
 ## How the books work
 
-Each recipe has a **cuisine** and a **course**. Books are just views of those labels, so leche flan is in both Filipino and Desserts. Type a new cuisine and it gets a book automatically.
+Each recipe has a **cuisine** and a **course**. Books are just views of those labels, so leche flan is in both Filipino and Desserts.
 
-To rename the site, or to pick a book's color and pattern, edit `data/site.json`:
+- **Cuisine books** appear when a recipe uses that cuisine. Seventeen have their own design: Mexican, Filipino, American, Italian, French, Spanish, Greek, Mediterranean, Indian, Chinese, Japanese, Korean, Thai, Vietnamese, Caribbean, Hawaiian and Southern. Any other name you type gets a color and pattern that never change.
+- **Category books** appear when a recipe uses that course: Breakfast, Appetizers, Snacks, Soups, Salads, Breads, Desserts, Drinks and Sauces. Mains and sides stay in their cuisine books.
 
-- `color`: `mint`, `ube`, `sky`, `butter`, `peach`, `rose`
-- `pattern`: `papel`, `parol`, `gingham`, `icing`, `dots`
+To rename the site, or to choose a book's look yourself, edit `data/site.json`. Books listed there always show, even when empty, and their look wins over the built-in one:
+
+- `color`: `mint`, `ube`, `sky`, `butter`, `peach`, `rose`, `coral`, `aqua`, `sage`, `orchid`, `marigold`, `periwinkle`
+- `pattern`: `papel`, `parol`, `gingham`, `icing`, `dots`, `stripes`, `tiles`, `waves`, `lemons`, `blossoms`, `lanterns`, `lotus`, `marigolds`, `olives`, `pineapples`, `hearts`, `eggs`, `bowls`, `leaves`, `wheat`, `citrus`, `chilis`
 - A book needs either `"cuisine": "Italian"` or `"course": "Soup"`
+
+The built-in designs are listed at the top of `js/lib.js`.
 
 The main page colors are at the top of `css/style.css`.
 

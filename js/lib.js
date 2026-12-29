@@ -1,7 +1,23 @@
 // Plain functions with no page access, so they can be tested with `npm test`.
 
-export const COURSES = ['Breakfast', 'Appetizer', 'Soup', 'Main', 'Side', 'Dessert', 'Drink', 'Sauce'];
-const SPARE_COLORS = ['peach', 'rose', 'mint', 'ube', 'sky', 'butter'];
+export const COURSES = ['Breakfast', 'Appetizer', 'Snack', 'Soup', 'Salad', 'Main', 'Side', 'Bread', 'Dessert', 'Drink', 'Sauce'];
+
+// Ready-made book designs: [color, pattern]. Colors are in css/style.css, patterns in js/art.js.
+export const CUISINE_THEMES = {
+  Mexican: ['mint', 'papel'], Filipino: ['ube', 'parol'], American: ['sky', 'gingham'],
+  Italian: ['sage', 'lemons'], French: ['periwinkle', 'hearts'], Spanish: ['marigold', 'tiles'], Greek: ['sky', 'waves'],
+  Mediterranean: ['aqua', 'olives'], Indian: ['coral', 'marigolds'], Chinese: ['rose', 'lanterns'], Japanese: ['periwinkle', 'blossoms'],
+  Korean: ['aqua', 'stripes'], Thai: ['orchid', 'lotus'], Vietnamese: ['sage', 'lotus'], Caribbean: ['aqua', 'pineapples'],
+  Hawaiian: ['peach', 'pineapples'], Southern: ['coral', 'gingham'],
+};
+// These courses get a book of their own as soon as one recipe uses them. Mains and sides stay in their cuisine books.
+export const COURSE_THEMES = {
+  Breakfast: ['Breakfast', 'peach', 'eggs'], Appetizer: ['Appetizers', 'orchid', 'olives'], Snack: ['Snacks', 'rose', 'dots'],
+  Soup: ['Soups', 'aqua', 'bowls'], Salad: ['Salads', 'sage', 'leaves'], Bread: ['Breads', 'marigold', 'wheat'],
+  Dessert: ['Desserts', 'butter', 'icing'], Drink: ['Drinks', 'coral', 'citrus'], Sauce: ['Sauces', 'mint', 'chilis'],
+};
+const SPARE_COLORS = ['peach', 'periwinkle', 'aqua', 'sage', 'orchid', 'marigold', 'coral', 'rose'];
+const SPARE_PATTERNS = ['blossoms', 'dots', 'hearts', 'stripes', 'tiles'];
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -32,20 +48,32 @@ export const photosOf = (r) => (r?.photos?.length ? r.photos : r?.photo ? [{ src
 
 const courseRank = (c) => { const i = COURSES.indexOf(c); return i < 0 ? 99 : i; };
 
+// Any cuisine without a ready-made design gets one from its name, so it always looks the same.
+export function themeFor(cuisine) {
+  const ready = Object.keys(CUISINE_THEMES).find((c) => plain(c) === plain(cuisine));
+  if (ready) return CUISINE_THEMES[ready];
+  let n = 0;
+  for (const ch of plain(cuisine)) n = (n * 31 + ch.charCodeAt(0)) >>> 0;
+  return [SPARE_COLORS[n % SPARE_COLORS.length], SPARE_PATTERNS[Math.floor(n / 8) % SPARE_PATTERNS.length]];
+}
+
 // A book is a cuisine or a course, so one recipe can sit in two books.
-// A cuisine that has no book in site.json gets one automatically.
+// Books in site.json always show. The rest appear once a recipe needs them.
 export function buildBooks(site, recipes) {
   const books = site.books.map((b) => ({ ...b }));
-  const known = new Set(books.filter((b) => b.cuisine).map((b) => plain(b.cuisine)));
   const ids = books.map((b) => b.id);
-  let extra = 0;
+  const add = (book) => { const id = uniqueId(book.name, ids); ids.push(id); books.push({ id, ...book }); };
+  const known = new Set(books.filter((b) => b.cuisine).map((b) => plain(b.cuisine)));
   for (const r of recipes) {
     if (!r.cuisine || known.has(plain(r.cuisine))) continue;
     known.add(plain(r.cuisine));
-    const id = uniqueId(r.cuisine, ids);
-    ids.push(id);
-    books.push({ id, name: r.cuisine, cuisine: r.cuisine, color: SPARE_COLORS[extra++ % SPARE_COLORS.length], pattern: 'dots' });
+    const [color, pattern] = themeFor(r.cuisine);
+    add({ name: r.cuisine, cuisine: r.cuisine, color, pattern });
   }
+  for (const [course, [name, color, pattern]] of Object.entries(COURSE_THEMES)) {
+    if (!books.some((b) => b.course === course) && recipes.some((r) => r.course === course)) add({ name, course, color, pattern });
+  }
+  books.sort((a, b) => Number(!a.cuisine) - Number(!b.cuisine)); // cuisines first, then categories
   return books.map((b) => {
     const mine = recipes.filter((r) => b.cuisine ? plain(r.cuisine) === plain(b.cuisine) : r.course === b.course);
     const group = (r) => (b.cuisine ? r.course : r.cuisine) || 'Other';

@@ -12,7 +12,8 @@
   --text:"Zen Maru Gothic","Trebuchet MS",sans-serif;
 }
 .mint{--c:#a5e0c8;--d:#6fc3a4}.ube{--c:#cbb7f2;--d:#a288dc}.sky{--c:#a9d2f5;--d:#74afe3}
-.butter{--c:#ffe08a;--d:#efbf4a}.peach{--c:#ffc7a6;--d:#f29b6c}.rose{--c:#ff9db5;--d:#e87292}
+.butter{--c:#ffe08a;--d:#efbf4a}.peach{--c:#ffc7a6;--d:#f29b6c}.coral{--c:#ffb0a3;--d:#ec8272}
+.aqua{--c:#a2e0e6;--d:#5dbac3}.sage{--c:#cbe0a8;--d:#98bb6c}.orchid{--c:#f1b9e6;--d:#d080c0}.marigold{--c:#ffcd87;--d:#e9a03f}.periwinkle{--c:#b7c2f8;--d:#8492e2}.rose{--c:#ff9db5;--d:#e87292}
 
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -38,7 +39,7 @@ header p{margin:10px auto 20px;max-width:34em;text-wrap:balance}
 #q:focus-visible{outline:4px solid #fff;outline-offset:0;border-color:var(--pink);border-radius:26px}
 #q::placeholder{color:var(--soft);opacity:1}
 #q:placeholder-shown{text-overflow:ellipsis}
-#chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px auto 0;padding:0 16px;max-width:852px}
+#chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px auto 0;padding:0 16px;max-width:1040px}
 #shelf{margin-top:44px}
 .chip{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#fff;cursor:pointer}
 .chip:hover{background:#fff2f6}
@@ -59,7 +60,7 @@ header p{margin:10px auto 20px;max-width:34em;text-wrap:balance}
 .spine:hover,.spine:focus-visible{transform:translateY(-12px)}
 .pattern{position:absolute;inset:0;width:100%;height:100%}
 .spine-name{position:relative;writing-mode:vertical-rl;font:400 35px/1 var(--title);margin-bottom:10px;max-height:160px;white-space:nowrap}
-.spine-name.mid{font-size:30px}.spine-name.long{font-size:22px}
+.spine-name.mid{font-size:30px}.spine-name.slim{font-size:25px}.spine-name.long{font-size:19px}
 .spine-count{position:relative;margin-bottom:12px;min-width:34px;height:34px;padding:0 8px;border-radius:17px;background:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}
 .decor{align-self:flex-end;margin-bottom:52px;line-height:0}
 /* Decorations sway on hover and toss on click */
@@ -134,6 +135,7 @@ footer a:hover{text-decoration:underline}
 .cover{position:relative;height:100%;min-height:460px;background:var(--c);display:grid;place-items:center;overflow:hidden}
 .plate{position:relative;background:var(--paper);border-radius:28px;padding:30px 40px;text-align:center;max-width:84%;border:6px solid var(--d)}
 .plate span{display:block;font:400 clamp(34px,5vw,58px)/1.05 var(--title);overflow-wrap:anywhere}
+.plate .long{font-size:clamp(27px,3.4vw,40px)}
 .plate small{font-size:17px}
 
 .page h2{font-size:clamp(30px,3.2vw,42px)}
@@ -216,7 +218,7 @@ dt{font-size:14px;line-height:1.3}dd{margin:0;font-weight:700;line-height:1.3}
   #results{width:calc(100% - 32px);margin-top:28px;box-shadow:0 0 0 8px var(--c),0 6px 0 8px var(--d)}#results .page{padding:20px 16px 26px}.toc.hit{min-height:70px;gap:11px}.hit .toc-pic{width:68px;height:54px}
   .trinkets{height:206px;gap:12px}.d1{width:98px}.d2{width:72px}.d3{width:84px}.f1{width:80px;height:98px;border-width:7px;padding:4px}.f2{display:none}
   .spine{width:76px;box-shadow:inset -7px 0 0 var(--d)}
-  .spine-name{font-size:31px}.spine-name.mid{font-size:29px}.spine-name.long{font-size:21px}
+  .spine-name{font-size:31px}.spine-name.mid{font-size:29px}.spine-name.slim{font-size:25px}.spine-name.long{font-size:19px}
   .ing{columns:1}.prints{--h:calc((100vw - 90px)*.62);margin:2px 2px 20px}.print{padding:7px 7px 0}.shot{margin-bottom:7px}.cap{font-size:21px}
   .print[data-pos="0"]{transform:rotate(-1deg)}.print[data-pos="1"]{transform:rotate(1.9deg)}.print[data-pos="2"]{transform:rotate(-2.6deg)}.print[data-pos="3"]{transform:rotate(3.2deg)}
   .print::before,.print::after{width:58px;height:19px;top:-8px}.print::before{left:-12px}.print::after{right:-12px}

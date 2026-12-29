@@ -37,7 +37,7 @@ function drawShelf() {
   $('#shelf').innerHTML = `<div class="books"><div class="decor d1">${bowls}</div>` + books.map((b, i) => `
     <a class="spine ${esc(b.color)}" href="${toHash(b.id)}" style="--h:${[286, 304, 274, 296][i % 4]}px" aria-label="Open the ${esc(b.name)} book, ${count(b.recipes.length)}">
       ${pattern(b.pattern, 100, 300, 40)}
-      <span class="spine-name${b.name.length > 11 ? ' long' : b.name.length > 7 ? ' mid' : ''}">${esc(b.name)}</span>
+      <span class="spine-name${b.name.length > 11 ? ' long' : b.name.length > 8 ? ' slim' : b.name.length > 7 ? ' mid' : ''}">${esc(b.name)}</span>
       <span class="spine-count">${b.recipes.length}</span>
     </a>`).join('') + `<div class="decor d2">${crock}</div><div class="decor d3">${plant}</div>${frames()}</div><div class="trinkets"></div>`;
   new ResizeObserver(fitDecor).observe($('#shelf'));
@@ -133,7 +133,7 @@ const tick = (key, label) => `<label class="tick"><input type="checkbox" data-pr
 const pageNo = (i) => i * 2;
 
 function cover(b) {
-  return `<div class="cover ${esc(b.color)}">${pattern(b.pattern, 560, 700, 56)}<div class="plate"><span>${esc(b.name)}</span><small>${count(b.recipes.length)}</small></div></div>`;
+  return `<div class="cover ${esc(b.color)}">${pattern(b.pattern, 560, 700, 56)}<div class="plate"><span${b.name.length > 11 ? ' class="long"' : ''}>${esc(b.name)}</span><small>${count(b.recipes.length)}</small></div></div>`;
 }
 
 // Photos are a little stack of taped-in prints: one on top, the rest peeking out.
@@ -175,7 +175,7 @@ function spread(b, i) {
     right: `<div class="page"><div class="row"><h3>Ingredients</h3>${tick('awake', 'Keep screen on')}</div><p class="awake-msg" role="status" hidden></p>${listed(r.ingredients, 'ul', 'ing')}<div class="row"><h3>Steps</h3>${tick('amounts', 'Show amounts')}</div>${stepList(r)}<span class="no">${pageNo(i) + 1}</span></div>`,
   };
 }
-const plural = (c) => ({ Main: 'Mains', Side: 'Sides', Soup: 'Soups', Dessert: 'Desserts', Drink: 'Drinks', Sauce: 'Sauces', Appetizer: 'Appetizers' })[c] || c;
+const plural = (c) => ({ Main: 'Mains', Side: 'Sides', Soup: 'Soups', Dessert: 'Desserts', Drink: 'Drinks', Sauce: 'Sauces', Appetizer: 'Appetizers', Snack: 'Snacks', Salad: 'Salads', Bread: 'Breads' })[c] || c;
 
 /* ---------- Turning pages ---------- */
 function put(s) { $('#left').innerHTML = s.left; $('#right').innerHTML = s.right; showPrefs(); }

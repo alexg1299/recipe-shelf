@@ -2,22 +2,38 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import * as L from '../js/lib.js';
+import { pattern } from '../js/art.js';
 import { Repo, base64ToText, textToBase64 } from '../js/github.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL('../' + p, import.meta.url)));
 const site = read('data/site.json'), { recipes } = read('data/recipes.json');
 
+const books = (...r) => L.buildBooks(site, r);
+const filled = (list) => list.filter((b) => b.recipes.length).map((b) => b.id);
 test('a dessert sits in its cuisine book and the Desserts book', () => {
-  const books = L.buildBooks(site, recipes);
-  const flan = { title: 'Flan', cuisine: 'Filipino', course: 'Dessert', id: 'flan' };
-  const held = L.buildBooks(site, [flan]).filter((b) => b.recipes.length).map((b) => b.id);
-  assert.deepEqual(held, ['filipino', 'desserts']);
-  assert.equal(books.length, site.books.length);
+  assert.deepEqual(filled(books({ title: 'Flan', cuisine: 'Filipino', course: 'Dessert' })), ['filipino', 'desserts']);
 });
 test('a new cuisine gets its own book once, ignoring case', () => {
-  const books = L.buildBooks(site, [{ title: 'A', cuisine: 'Italian' }, { title: 'B', cuisine: 'italian' }]);
-  assert.equal(books.length, site.books.length + 1);
-  assert.equal(books.at(-1).recipes.length, 2);
+  const b = books({ title: 'A', cuisine: 'Italian', course: 'Main' }, { title: 'B', cuisine: 'italian', course: 'Side' });
+  assert.equal(b.length, site.books.length + 1);
+  const it = b.find((x) => x.id === 'italian');
+  assert.equal(it.recipes.length, 2);
+  assert.deepEqual([it.color, it.pattern], ['sage', 'lemons']);
+});
+test('category books appear only when a recipe needs one, after the cuisines', () => {
+  assert.equal(books().length, site.books.length);
+  assert.deepEqual(books({ title: 'S', cuisine: 'Thai', course: 'Soup' }).map((b) => b.id), ['mexican', 'filipino', 'american', 'thai', 'desserts', 'soups']);
+  assert.deepEqual(filled(books({ title: 'M', cuisine: 'Mexican', course: 'Main' })), ['mexican']);
+});
+test('every design has a pattern and a color, and unknown cuisines keep theirs', () => {
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+  const all = [...Object.values(L.CUISINE_THEMES), ...Object.values(L.COURSE_THEMES).map((t) => t.slice(1)), ...['Polish', 'Cuban', 'Turkish', 'Persian'].map(L.themeFor)];
+  for (const [color, name] of all) {
+    assert.ok(css.includes(`.${color}{--c:`), color);
+    assert.ok(name === 'dots' || pattern(name, 100, 300, 40) !== pattern('dots', 100, 300, 40), name);
+  }
+  assert.deepEqual(L.themeFor('Polish'), L.themeFor('polish'));
+  for (const c of Object.keys(L.COURSE_THEMES)) assert.ok(L.COURSES.includes(c), c);
 });
 test('search ignores accents and looks in ingredients', () => {
   const r = [{ title: 'Café de olla', ingredients: ['piloncillo'] }, { title: 'Soup', ingredients: [] }];

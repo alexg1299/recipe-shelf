@@ -33,6 +33,7 @@ const DISHES = {
     `<path d="M54 138h292l-16 92q-3 20-24 20H94q-21 0-24-20z" fill="#f7a0b3"/><rect x="48" y="134" width="304" height="20" rx="10" fill="#fbc4d0"/>` + face(200, 200)],
   cornbread: ['#e6dcf7', () => `<ellipse cx="186" cy="188" rx="140" ry="82" fill="${INK}" opacity=".12"/><rect x="290" y="146" width="102" height="30" rx="15" fill="#5d5468" transform="rotate(-14 300 160)"/><ellipse cx="184" cy="172" rx="138" ry="86" fill="#5d5468"/><ellipse cx="184" cy="168" rx="118" ry="70" fill="#e9a944"/><ellipse cx="184" cy="162" rx="112" ry="64" fill="#ffd76f"/><g stroke="#e9a944" stroke-width="5" stroke-linecap="round"><path d="M184 100v124M76 162h216M108 118l152 88M260 118l-152 88"/></g><rect x="160" y="138" width="46" height="34" rx="6" fill="#fff6c9" transform="rotate(-10 184 156)"/><path d="M196 170q8 22 18 6" fill="#fff6c9"/>`],
   cookies: ['#d8efe3', () => plate(200, 186, 160, 74) + many([[138, 178, 48], [258, 184, 48], [198, 138, 52]], ([x, y, r]) => `<circle cx="${x}" cy="${y + 6}" r="${r}" fill="#c9854a"/><circle cx="${x}" cy="${y}" r="${r}" fill="#eeb374"/>` + many([[-24, -14], [6, -28], [26, -8], [-10, 26], [-32, 12], [22, 24]], ([a, b]) => `<path d="M${x + a - 7} ${y + b + 5}q7-16 14 0q-7 6-14 0z" fill="#6b3b34"/>`)) + face(198, 142)],
+  pancakes: ['#ffd9e2', () => plate(200, 214, 150, 52) + many([[206, 0], [180, 4], [154, -3]], ([y, x]) => `<rect x="${108 + x}" y="${y}" width="184" height="30" rx="15" fill="#e0a05a"/><rect x="${108 + x}" y="${y - 6}" width="184" height="26" rx="13" fill="#f6cb85"/>`) + `<ellipse cx="197" cy="148" rx="90" ry="24" fill="#f6cb85"/><path d="M128 146q12-18 70-18t70 18q4 12-8 14-8 2-8 14 0 16-10 16t-10-16q0-10-12-10-10 0-10 12 0 26-11 26t-11-26q0-12-14-12-10 0-11 6-2 10-10 10t-9-10q-2-8-16-10-12-4 0-14z" fill="#c8712f"/><rect x="176" y="116" width="44" height="28" rx="6" fill="#fff6c9" transform="rotate(-8 198 130)"/>`],
   soup: ['#fff0bd', () => steam + `<ellipse cx="200" cy="150" rx="118" ry="34" fill="#fff"/><ellipse cx="200" cy="150" rx="102" ry="25" fill="#f79a5e"/><circle cx="160" cy="148" r="10" fill="#ffd27a"/><circle cx="232" cy="154" r="11" fill="#ffd27a"/>` + leaf(186, 144, 10) + bowl('#9fc9ee', '#c9e2f8').replace('M82 150h236', 'M82 150q118 60 236 0') + face(200, 230)],
   breakfast: ['#d9ebfb', () => plate(200, 174, 158, 80) + `<path d="M102 170q4-42 52-34t70 6 18 54-66 22-74-48z" fill="#fff"/><circle cx="164" cy="172" r="27" fill="#ffc64d"/><path d="M150 162q6-10 16-9" fill="none" stroke="#fff0bd" stroke-width="6" stroke-linecap="round"/><g fill="none" stroke-width="14" stroke-linecap="round"><path stroke="#e8788b" d="M254 126q-16 20 0 40t0 44"/><path stroke="#e8788b" d="M284 128q-16 20 0 40t0 38"/></g><path fill="none" stroke="#ffd0d6" stroke-width="4" stroke-linecap="round" d="M254 126q-16 20 0 40t0 44M284 128q-16 20 0 40t0 38"/>`],
   salad: ['#ffd9e2', () => many([[120, 120, -30], [160, 98, 0], [204, 92, 10], [246, 104, 30], [276, 128, 50]], ([x, y, r]) => `<ellipse cx="${x}" cy="${y + 20}" rx="32" ry="42" fill="${r % 20 ? '#a5d47f' : '#86c06f'}" transform="rotate(${r} ${x} ${y})"/>`) + many([[150, 128], [226, 122], [270, 142]], ([x, y]) => `<circle cx="${x}" cy="${y}" r="17" fill="#f2737f"/><circle cx="${x - 5}" cy="${y - 6}" r="4" fill="#ffc3c8"/>`) + bowl('#fff', '#cdbbee') + face(200, 224)],
@@ -41,9 +42,9 @@ const DISHES = {
 };
 export const DISH_NAMES = {
   pot: 'Cooking pot', soup: 'Soup', noodles: 'Noodles', redrice: 'Red rice', enchiladas: 'Enchiladas', adobo: 'Chicken in sauce', mac: 'Casserole',
-  breakfast: 'Eggs and bacon', salad: 'Salad', cornbread: 'Skillet bread', cookies: 'Cookies', flan: 'Flan', ricepudding: 'Pudding', drink: 'Cold drink',
+  breakfast: 'Eggs and bacon', pancakes: 'Pancakes', salad: 'Salad', cornbread: 'Skillet bread', cookies: 'Cookies', flan: 'Flan', ricepudding: 'Pudding', drink: 'Cold drink',
 };
-const BY_COURSE = { Breakfast: 'breakfast', Appetizer: 'salad', Soup: 'soup', Main: 'pot', Side: 'salad', Dessert: 'cookies', Drink: 'drink', Sauce: 'pot' };
+const BY_COURSE = { Breakfast: 'breakfast', Appetizer: 'salad', Snack: 'cookies', Salad: 'salad', Bread: 'cornbread', Soup: 'soup', Main: 'pot', Side: 'salad', Dessert: 'cookies', Drink: 'drink', Sauce: 'pot' };
 
 export function dish(recipe) {
   const [bg, draw] = DISHES[recipe.art] || DISHES[BY_COURSE[recipe.course]] || DISHES.pot;
@@ -96,12 +97,59 @@ const PATTERNS = {
     if (h <= w * 2) for (let i = 0; i < 16; i++) { const x = ((i * 0.618 + 0.05) % 1) * w, y = h * (0.7 + (i / 16) * 0.28); sp += `<rect x="${x}" y="${y}" width="${u * 0.42}" height="${u * 0.15}" rx="${u * 0.08}" fill="${['#ff9db5', '#fff', '#c5b1f0', '#8fd3b8'][i % 4]}" transform="rotate(${i * 53} ${x} ${y})"/>`; }
     return `<path d="${d}z" fill="#ff9db5"/>${sp}`;
   },
+  // Bands of color, like a hanbok sleeve
+  stripes(w, h, u) {
+    const c = ['#ff9db5', '#fff', '#ffe08a', '#c5b1f0', '#8fd3b8', '#fff'], t = u * 0.36, top = h > w * 2 ? u * 2.16 : h;
+    let out = '';
+    for (let y = 0, i = 0; y < top - 1; y += t, i++) out += `<rect y="${y}" width="${w}" height="${t + 0.5}" fill="${c[i % 6]}" opacity=".85"/>`;
+    return out;
+  },
+  tiles(w, h, u) {
+    const n = Math.max(2, Math.round(w / (u * 1.2))), s = w / n, top = h > w * 2 ? s * 1.99 : h;
+    let out = '';
+    for (let y = 0; y < top; y += s) for (let x = 0; x < w - 1; x += s) out += `<g transform="translate(${x} ${y}) scale(${s / 40})"><rect x="1" y="1" width="38" height="38" rx="3" fill="#fff"/><path d="M20 4q3 13 16 16-13 3-16 16-3-13-16-16 13-3 16-16z" fill="var(--d)"/><circle cx="20" cy="20" r="4" fill="#fff"/><g fill="#74afe3"><circle cx="7" cy="7" r="3"/><circle cx="33" cy="7" r="3"/><circle cx="7" cy="33" r="3"/><circle cx="33" cy="33" r="3"/></g></g>`;
+    return out;
+  },
+  waves(w, h, u) {
+    const r = w / Math.round(w / (u * 0.62)), top = h > w * 2 ? u * 1.9 : h;
+    let out = '';
+    for (let y = r * 0.4, k = 0; y < top; y += r * 0.5, k++) for (let x = k % 2 ? 0 : r / 2; x < w + r; x += r) out += `<g fill="#fff" stroke="var(--d)" stroke-width="${r * 0.07}"><circle cx="${x}" cy="${y}" r="${r * 0.5}"/><circle cx="${x}" cy="${y}" r="${r * 0.31}"/><circle cx="${x}" cy="${y}" r="${r * 0.12}" fill="var(--d)"/></g>`;
+    return `<svg width="${w}" height="${top}">${out}</svg>`;
+  },
   dots(w, h, u) {
     const top = h > w * 2 ? u * 2 : h; let out = '';
     for (let r = 0, y = u * 0.45; y < top; y += u * 0.7, r++) for (let x = r % 2 ? u * 0.75 : u * 0.35; x < w; x += u * 0.8) out += `<circle cx="${x}" cy="${y}" r="${u * 0.16}" fill="#fff" opacity=".75"/>`;
     return out;
   },
 };
+// Little drawings, each about 40 wide around 0,0, scattered over the book.
+const ring = (n, r, f) => Array.from({ length: n }, (_, i) => f((r * Math.cos((i / n) * 2 * Math.PI - Math.PI / 2)).toFixed(1), (r * Math.sin((i / n) * 2 * Math.PI - Math.PI / 2)).toFixed(1), (i * 360) / n)).join('');
+const BITS = {
+  lemons: () => `<path d="M-19 1q2-3 5-5 5-10 15-10t14 10q3 2 4 5-1 3-4 5-4 9-14 9t-15-9q-3-2-5-5z" fill="#ffe06b"/><path d="M-7-6q4-4 9-4" stroke="#fff6c4" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M8-12q3-10 14-9-2 10-14 9z" fill="#6fae63"/>`,
+  blossoms: (i) => `${ring(5, 9, (x, y) => `<circle cx="${x}" cy="${y}" r="8" fill="${['#fff', '#ffc2d3'][i % 2]}"/>`)}<circle r="5" fill="#ffd45e"/>${ring(5, 5.5, (x, y) => `<circle cx="${x}" cy="${y}" r="1.4" fill="#e8788b"/>`)}`,
+  lanterns: (i) => `<path d="M0-22v8M0 14v9" stroke="${INK}" stroke-width="2"/><ellipse rx="17" ry="13" fill="${['#fff', '#ffe08a'][i % 2]}"/><path d="M-7-12q-6 12 0 24M7-12q6 12 0 24M0-13v26" fill="none" stroke="#e8788b" stroke-width="2"/><rect x="-8" y="-16" width="16" height="5" rx="2" fill="#ffc64d"/><rect x="-8" y="11" width="16" height="5" rx="2" fill="#ffc64d"/><path d="M-3 17v7M3 17v7" stroke="#ffc64d" stroke-width="2.5" stroke-linecap="round"/>`,
+  lotus: (i) => `<g fill="${['#fff', '#ffc2dc'][i % 2]}" stroke="#d982b8" stroke-width="1.5"><path d="M0 12q-20 0-21-15 12-1 21 15zM0 12q20 0 21-15-12-1-21 15z"/><path d="M0 12q-15-6-12-21 11 5 12 21zM0 12q15-6 12-21-11 5-12 21z"/><path d="M0 12q-10-14 0-27 10 13 0 27z"/></g><path d="M-14 15q14 6 28 0" stroke="#6fae83" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+  marigolds: (i) => `${ring(10, 12, (x, y) => `<circle cx="${x}" cy="${y}" r="5.5" fill="${['#ffb03b', '#ffe08a'][i % 2]}"/>`)}${ring(7, 6, (x, y) => `<circle cx="${x}" cy="${y}" r="4.8" fill="${['#ffca5c', '#ffcb4f'][i % 2]}"/>`)}<circle r="4" fill="#f08a3c"/>`,
+  olives: (i) => `<path d="M-18 10Q0 4 17-12" stroke="#6f9a5a" stroke-width="2.5" fill="none" stroke-linecap="round"/><g fill="#8cbb74"><path d="M-10 7q-4-12-14-10 2 10 14 10zM2 2q-2-12-11-13 0 10 11 13zM11-6q12 2 14 10-10 1-14-10z"/></g><ellipse cx="0" cy="13" rx="7" ry="8.5" fill="${['#7a68a8', '#a9b84f'][i % 2]}"/><ellipse cx="-2" cy="10" rx="2" ry="3" fill="#fff" opacity=".6"/>`,
+  pineapples: () => `<path d="M0-8q-12-4-13-13 8 1 10 5-2-7 3-11 5 4 3 11 2-4 10-5-1 9-13 13z" fill="#6fae63"/><ellipse cy="7" rx="12" ry="15" fill="#ffd45e"/><path d="M-10-1L7 20M-3-7l15 17M10-1L-7 20M3-7l-15 17" stroke="#eaa53c" stroke-width="2"/>`,
+  hearts: (i) => `<path d="M0 15L-14 1q-6-8 1-14 8-5 13 3 5-8 13-3 7 6 1 14z" fill="${['#ff9db5', '#fff'][i % 2]}"/>`,
+  eggs: () => `<path d="M-19 1q-1-14 11-14 8-6 16 0 12 1 11 12 1 13-13 13-9 6-15 0-10 0-10-11z" fill="#fff"/><circle r="8" fill="#ffc64d"/><path d="M-4-2q1-3 4-3.5" stroke="#fff0bd" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  bowls: (i) => `<path d="M-5-10q-4-4 0-8t0-6M5-10q-4-4 0-8t0-6" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M-18-4h36q0 17-14 19h-8q-14-2-14-19z" fill="${['#fff', '#ffe08a'][i % 2]}"/><path d="M-17 2h34l-2 5h-30z" fill="#ff9db5"/>`,
+  leaves: (i) => `<path d="M0 18Q-20 6-9-9-2-20 0-20 2-20 9-9 20 6 0 18z" fill="${['#8cc572', '#fff'][i % 2]}"/><path d="M0 16V-10M0 6l-7-6M0 6l7-6M0-2l-5-5M0-2l5-5" stroke="#5f9a52" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  wheat: () => `<path d="M0 22V-8" stroke="#c98a3a" stroke-width="2.5" stroke-linecap="round"/><g fill="#fff3cf" stroke="#d9983f" stroke-width="1.3"><ellipse cy="-15" rx="4" ry="7"/>${[-6, 1, 8].map((y) => `<ellipse cx="-7" cy="${y}" rx="4" ry="7" transform="rotate(-32 -7 ${y})"/><ellipse cx="7" cy="${y}" rx="4" ry="7" transform="rotate(32 7 ${y})"/>`).join('')}</g>`,
+  citrus: (i) => { const c = [['#ffb347', '#ffd38a'], ['#a5d46a', '#d8f0b0'], ['#ffd94f', '#fff2ad']][i % 3]; return `<circle r="17" fill="${c[0]}"/><circle r="14" fill="#fff"/>${ring(6, 0, (x, y, a) => `<path d="M0-2.5L-5-11q5-3 10 0z" fill="${c[1]}" stroke="${c[0]}" stroke-width="1" transform="rotate(${a})"/>`)}`; },
+  chilis: (i) => `<path d="M-14-10q16-6 20 6 2 9 13 11-14 8-24-1-7-6-9-16z" fill="${['#ee6b6b', '#ffb03b'][i % 2]}"/><path d="M-13-9q-1-7-7-9" stroke="#5f9a52" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M-15-12q5-2 8 2" stroke="#6fae63" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+};
+for (const [name, draw] of Object.entries(BITS)) {
+  PATTERNS[name] = (w, h, u) => {
+    const at = (x, y, k, i) => `<g transform="translate(${x} ${y}) rotate(${name === 'lanterns' || name === 'bowls' ? 0 : [-12, 10, 4, -6][i % 4]}) scale(${k})">${draw(i)}</g>`;
+    const tall = ['pineapples', 'lanterns', 'wheat'].includes(name);
+    if (h > w * 2) return [[0.32, 0.6], [0.67, 1.12], [0.32, 1.66]].map(([x, y], i) => at(x * w, y * u, u / (tall ? 50 : 42), i)).join('');
+    let out = '', i = 0;
+    for (let y = u * 0.9, row = 0; y < h + u; y += u * 1.55, row++) for (let x = row % 2 ? 0 : u * 1.25; x < w + u; x += u * 2.5) out += at(x, y, u / 34, i++);
+    return out;
+  };
+}
 export const pattern = (name, w, h, u) =>
   `<svg class="pattern" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${(PATTERNS[name] || PATTERNS.dots)(w, h, u)}</svg>`;
 
