@@ -5,7 +5,7 @@ import { bowls, crock, dish, pattern, plant } from './art.js';
 
 const $ = (s) => document.querySelector(s);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const wide = matchMedia('(min-width: 821px)');
+const wide = matchMedia('(min-width: 821px) and (min-height: 501px)');
 let site, recipes, books;
 let open = null;       // the book being read
 let at = 0;            // 0 closed cover, 1 contents, 2+ recipes
@@ -23,13 +23,40 @@ const count = (n, word = 'recipe') => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /* ---------- Shelf ---------- */
 function drawShelf() {
-  $('#shelf').innerHTML = `<div class="decor d1">${bowls}</div>` + books.map((b, i) => `
+  $('#shelf').innerHTML = `<div class="books"><div class="decor d1">${bowls}</div>` + books.map((b, i) => `
     <a class="spine ${esc(b.color)}" href="${toHash(b.id)}" style="--h:${[286, 304, 274, 296][i % 4]}px" aria-label="Open the ${esc(b.name)} book, ${count(b.recipes.length)}">
       ${pattern(b.pattern, 100, 300, 40)}
       <span class="spine-name${b.name.length > 11 ? ' long' : b.name.length > 7 ? ' mid' : ''}">${esc(b.name)}</span>
       <span class="spine-count">${b.recipes.length}</span>
-    </a>`).join('') + `<div class="decor d2">${crock}</div><div class="decor d3">${plant}</div>`;
+    </a>`).join('') + `<div class="decor d2">${crock}</div><div class="decor d3">${plant}</div></div><div class="trinkets"></div>`;
+  new ResizeObserver(fitDecor).observe($('#shelf'));
 }
+
+// Decorations sit beside the books if everything fits on one shelf.
+// Otherwise they get a shelf of their own underneath.
+let fitted = 0;
+function fitDecor() {
+  const width = $('#shelf').clientWidth;
+  if (!width || width === fitted) return;
+  fitted = width;
+  const row = $('.books'), [d1, d2, d3] = ['.d1', '.d2', '.d3'].map($);
+  row.prepend(d1); row.append(d2, d3);
+  const bottom = (el) => el.getBoundingClientRect().bottom;
+  if (Math.abs(bottom(d1) - bottom(d3)) > 2) $('.trinkets').append(d1, d2, d3);
+}
+
+// Decorations sway under the mouse and toss when clicked or tapped.
+const decorOf = (e) => e.target.closest?.('.decor');
+$('#shelf').addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') decorOf(e)?.classList.add('dance'); });
+$('#shelf').addEventListener('click', (e) => { if (!calm.matches) decorOf(e)?.classList.add('toss'); });
+// Finish the sway before stopping, so nothing snaps back.
+$('#shelf').addEventListener('animationiteration', (e) => { const d = decorOf(e); if (d && !d.matches(':hover')) d.classList.remove('dance'); });
+$('#shelf').addEventListener('animationend', (e) => {
+  const d = decorOf(e);
+  if (!d || d.getAnimations({ subtree: true }).some((a) => a.playState === 'running')) return;
+  d.classList.remove('toss');
+  if (!d.matches(':hover')) d.classList.remove('dance');
+});
 
 function drawChips() {
   const used = COURSES.filter((c) => recipes.some((r) => r.course === c));
