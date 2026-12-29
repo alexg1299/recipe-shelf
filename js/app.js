@@ -1,7 +1,7 @@
 import { COURSES, TOOLS, buildBooks, esc, fromHash, homeBook, photosOf, safeLink, search, sections, toHash } from './lib.js';
 import { stepsWithAmounts } from './amounts.js';
 import { keepAwake, onAwakeChange } from './awake.js';
-import { bowls, crock, dish, gadget, pattern, plant, toolIcon } from './art.js';
+import { bowls, crock, dish, gadget, pattern, plant, screenIcon, toolIcon } from './art.js';
 
 const $ = (s) => document.querySelector(s);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -167,6 +167,9 @@ function stepList(r) {
   return listed(r.steps, 'ol', 'steps', (s) => byText.get(s).map((p) => esc(p.text) + (p.amount ? `<small class="amt"> (${esc(p.amount)})</small>` : '')).join(''));
 }
 const tick = (key, label) => `<label class="tick"><input type="checkbox" data-pref="${key}"${prefs[key] ? ' checked' : ''}> ${label}</label>`;
+// The phone dozes when the screen may sleep, and is wide awake when it stays on.
+const awakeLook = () => `${screenIcon(prefs.awake)}<span><small>Screen</small>${prefs.awake ? 'Stays on' : 'Can sleep'}</span>`;
+const awakeButton = () => `<button type="button" class="awake" aria-label="Keep screen on" aria-pressed="${prefs.awake}">${awakeLook()}</button>`;
 const pageNo = (i) => i * 2;
 
 function cover(b) {
@@ -205,12 +208,12 @@ function spread(b, i) {
   const from = r.sample ? 'Sample recipe' : r.origin === 'family' ? `Family recipe${r.from ? ` from ${esc(r.from)}` : ''}` : r.from ? `Found: ${esc(r.from)}` : link ? 'A good find' : '';
   return {
     left: `<div class="page recipe-left">${prints(r)}<h2 tabindex="-1">${esc(r.title)}</h2>
-      <dl>${[['Serves', r.serves], ['Time', r.time], ['Course', r.course]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      <div class="facts"><dl>${[['Serves', r.serves], ['Time', r.time], ['Course', r.course]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${awakeButton()}</div><p class="awake-msg" role="status" hidden></p>
       ${r.tools?.length ? `<p class="works"><b>Works in</b>${r.tools.map((t) => `<span>${toolIcon(t)}${esc(t)}</span>`).join('')}</p>` : ''}
       ${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}
       ${from || link ? `<p class="from">${from ? `<span class="tag">${from}</span>` : ''}${link ? ` <a href="${esc(link)}" target="_blank" rel="noopener noreferrer">See the original</a>` : ''}</p>` : ''}
       <span class="no">${pageNo(i)}</span></div>`,
-    right: `<div class="page"><div class="row"><h3>Ingredients</h3>${tick('awake', 'Keep screen on')}</div><p class="awake-msg" role="status" hidden></p>${listed(r.ingredients, 'ul', 'ing')}<div class="row"><h3>Steps</h3>${tick('amounts', 'Show amounts')}</div>${stepList(r)}<span class="no">${pageNo(i) + 1}</span></div>`,
+    right: `<div class="page"><h3>Ingredients</h3>${listed(r.ingredients, 'ul', 'ing')}<div class="row"><h3>Steps</h3>${tick('amounts', 'Show amounts')}</div>${stepList(r)}<span class="no">${pageNo(i) + 1}</span></div>`,
   };
 }
 const plural = (c) => ({ Main: 'Mains', Side: 'Sides', Soup: 'Soups', Dessert: 'Desserts', Drink: 'Drinks', Sauce: 'Sauces', Appetizer: 'Appetizers', Snack: 'Snacks', Salad: 'Salads', Bread: 'Breads' })[c] || c;
@@ -317,17 +320,34 @@ let awakeNote = '';
 function showPrefs() {
   $('#book').classList.toggle('no-amounts', !prefs.amounts);
   for (const box of document.querySelectorAll('#right [data-pref]')) box.checked = prefs[box.dataset.pref];
-  const msg = $('#right .awake-msg');
+  const btn = $('#left .awake'), msg = $('#left .awake-msg');
+  if (btn) { btn.innerHTML = awakeLook(); btn.setAttribute('aria-pressed', String(prefs.awake)); }
   if (msg) { msg.textContent = awakeNote; msg.hidden = !awakeNote; }
+  floatAwake();
 }
 $('#book').addEventListener('change', (e) => {
   const key = e.target.dataset.pref;
   if (!key) return;
-  prefs[key] = e.target.checked;
-  try { localStorage.setItem('recipe-shelf-prefs', JSON.stringify(prefs)); } catch {}
-  if (key === 'awake') { awakeNote = ''; keepAwake(prefs.awake); }
-  showPrefs();
+  setPref(key, e.target.checked);
 });
+function setPref(key, on) {
+  prefs[key] = on;
+  try { localStorage.setItem('recipe-shelf-prefs', JSON.stringify(prefs)); } catch {}
+  if (key === 'awake') { awakeNote = ''; keepAwake(on); }
+  showPrefs();
+}
+$('#reader').addEventListener('click', (e) => { if (e.target.closest('.awake')) setPref('awake', !prefs.awake); });
+
+// On one-page screens, a small awake phone waits in the corner while its button is
+// scrolled out of view. It steps aside for the page buttons at the bottom.
+function floatAwake() {
+  const btn = $('#left .awake');
+  $('#awake-float').hidden = !(open && prefs.awake && btn && !wide.matches &&
+    btn.getBoundingClientRect().bottom < 0 && $('.turnbar').getBoundingClientRect().top > innerHeight);
+}
+addEventListener('scroll', floatAwake, { passive: true });
+addEventListener('resize', floatAwake);
+$('#awake-float').innerHTML = screenIcon(true);
 onAwakeChange((state) => {
   awakeNote = !prefs.awake || state === 'on' ? '' : state === 'unsupported'
     ? 'This browser can’t keep the screen on. Updating your phone or tablet may fix it.'

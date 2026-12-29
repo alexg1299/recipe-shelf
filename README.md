@@ -62,9 +62,9 @@ The main page colors are at the top of `css/style.css`.
 
 ## Cooking settings
 
-Both are checkboxes on every recipe, and each phone or tablet remembers its own choice.
+Every recipe has both, and each phone or tablet remembers its own choice.
 
-- **Keep screen on** stops the screen from sleeping while a book is open. It needs the live `https` site and iOS or iPadOS 16.4 or newer (18.4 or newer if the site is opened from a Home Screen icon). Low Power Mode can block it.
+- **Keep screen on** is the little phone beside Serves and Time. It stops the screen from sleeping while a book is open. It needs the live `https` site and iOS or iPadOS 16.4 or newer (18.4 or newer if the site is opened from a Home Screen icon). Low Power Mode can block it.
 - **Show amounts** puts each ingredient's amount beside its first mention in the steps, worked out from the ingredient list. If a name could mean two ingredients ("sugar" when there is brown and white), it shows nothing. Name it fully in the step, or type the amount yourself, to fix that.
 
 ## Who can see it
