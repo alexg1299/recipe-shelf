@@ -1,0 +1,76 @@
+# Our Recipe Shelf
+
+A pastel bookshelf of recipes. Pick a book, watch it open, and flip through the pages. Or search every recipe at once.
+
+Plain HTML, CSS and JavaScript: no build step, no packages, no database. Recipes live in `data/recipes.json` and photos in `photos/`. The add page saves by committing to this repo, and your host redeploys.
+
+## 1. Put it on GitHub
+
+This folder is already a git repo. With the GitHub CLI:
+
+```sh
+gh repo create recipe-shelf --public --source . --push
+```
+
+Or make an empty `recipe-shelf` repo on github.com, then:
+
+```sh
+git remote add origin https://github.com/YOUR-USERNAME/recipe-shelf.git
+git push -u origin main
+```
+
+## 2. Put it online at recipes.alexandragarcia.me
+
+Use whichever host your portfolio is on.
+
+**Vercel, Netlify or Cloudflare Pages:** import the repo as a new project. Framework: none (Vercel calls it "Other"). Build command: empty. Output folder: the repo root. Then add `recipes.alexandragarcia.me` under the project's domains, and add the DNS record it shows you.
+
+**GitHub Pages:** in the repo, go to Settings, Pages. Deploy from a branch, `main`, `/ (root)`. Add a DNS record of type `CNAME`, name `recipes`, value `YOUR-USERNAME.github.io`. Enter `recipes.alexandragarcia.me` as the custom domain, then turn on Enforce HTTPS. On a free GitHub plan the repo has to be public.
+
+None of this touches your portfolio site. If you choose another address, change it in the `og:image` line of `index.html` too.
+
+## 3. Add recipes
+
+Open `/add.html` (there is a link at the bottom of the shelf) and follow the steps to connect. You need a [fine-grained GitHub key](https://github.com/settings/personal-access-tokens/new) limited to this repo, with **Contents: Read and write**. Do it once per phone or computer.
+
+- The key stays in that browser. Anyone can open the add page, but nobody can save without a key.
+- Keys expire. When yours does, make a new one and connect again.
+- Photos are shrunk before uploading, and their location data is left out.
+- Changes appear once your host finishes deploying, usually a minute or two.
+
+Delete the sample recipes from the same page when you are ready.
+
+## How the books work
+
+Each recipe has a **cuisine** and a **course**. Books are just views of those labels, so leche flan is in both Filipino and Desserts. Type a new cuisine and it gets a book automatically.
+
+To rename the site, or to pick a book's color and pattern, edit `data/site.json`:
+
+- `color`: `mint`, `ube`, `sky`, `butter`, `peach`, `rose`
+- `pattern`: `papel`, `parol`, `gingham`, `icing`, `dots`
+- A book needs either `"cuisine": "Italian"` or `"course": "Soup"`
+
+The main page colors are at the top of `css/style.css`.
+
+## Who can see it
+
+Anyone with the link. A `noindex` tag asks search engines not to list it; remove that line from `index.html` to be listed. In a public repo, the recipes and photos are public on GitHub as well, including ones you delete later, because git keeps history.
+
+## Run it on your computer
+
+```sh
+npm start   # http://localhost:4173 (uses Python 3)
+npm test    # needs Node 20 or newer
+```
+
+## Files
+
+| Path | What it is |
+| --- | --- |
+| `index.html`, `js/app.js` | Shelf, search and the flipping book |
+| `add.html`, `js/add.js`, `js/github.js` | Add, edit and delete recipes |
+| `js/art.js` | All the drawings and book patterns |
+| `js/lib.js` | Sorting, searching and cleaning up text |
+| `data/`, `photos/` | Your recipes and pictures |
+
+Fonts: Cherry Bomb One and Zen Maru Gothic, both under the SIL Open Font License (see `fonts/`).

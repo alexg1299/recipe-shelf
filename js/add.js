@@ -1,0 +1,198 @@
+import { COURSES, buildBooks, esc, homeBook, safeLink, slug, toHash, toIngredients, toSteps, uniqueId } from './lib.js';
+import { DISH_NAMES, dish } from './art.js';
+import { Repo, toBase64 } from './github.js';
+
+const $ = (id) => document.getElementById(id);
+const KEY = 'recipe-shelf-github', DRAFT = 'recipe-shelf-draft';
+const FIELDS = ['title', 'cuisine', 'course', 'from', 'link', 'serves', 'time', 'ingredients', 'steps', 'note', 'art'];
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
+  drop(k) { try { localStorage.removeItem(k); } catch {} },
+};
+
+let recipes = [], site = { books: [] };
+let editing = null;      // the recipe being changed
+let photo = null;        // { bytes, url } for a newly picked photo
+let keepPhoto = '';      // the photo already saved on the recipe
+let conn = store.get(KEY);
+
+const say = (id, text, bad = false) => { $(id).textContent = text; $(id).classList.toggle('bad', bad); };
+
+/* Connecting */
+function showConnection() {
+  $('connect-title').textContent = conn ? `Connected to ${conn.owner}/${conn.repo}` : 'Connect to your site';
+  $('connect').open = !conn;
+  $('forget').hidden = !conn;
+  if (conn) { $('owner').value = conn.owner; $('repo').value = conn.repo; $('branch').value = conn.branch; }
+}
+$('connect-form').onsubmit = async (e) => {
+  e.preventDefault();
+  const next = { owner: $('owner').value.trim(), repo: $('repo').value.trim(), branch: $('branch').value.trim(), token: $('token').value.trim() };
+  say('connect-msg', 'Checking...');
+  try {
+    const repo = new Repo(next);
+    await repo.check();
+    recipes = (await repo.read('data/recipes.json')).json.recipes;
+    conn = next;
+    $('token').value = '';
+    const kept = store.set(KEY, conn);
+    say('connect-msg', kept ? '' : 'Connected, but this browser won’t remember it after you close the page.');
+    showConnection(); drawList();
+  } catch (err) { say('connect-msg', err.message, true); }
+};
+$('forget').onclick = () => { conn = null; store.drop(KEY); showConnection(); say('connect-msg', 'Disconnected. You can also delete the key on GitHub.'); };
+
+/* Photo */
+function drawPreview() {
+  const src = photo?.url || keepPhoto;
+  $('preview').innerHTML = src ? `<img src="${esc(src)}" alt="Your photo">` : dish({ art: $('art').value, course: $('course').value });
+  $('no-photo').hidden = !src;
+  $('art-label').hidden = !!src;
+}
+function dropPhoto() { if (photo) URL.revokeObjectURL(photo.url); photo = null; keepPhoto = ''; $('photo').value = ''; drawPreview(); }
+$('no-photo').onclick = dropPhoto;
+
+// Redrawing shrinks big phone photos and leaves out their hidden location data.
+async function shrink(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const k = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.84));
+    return { bytes: new Uint8Array(await blob.arrayBuffer()), url: URL.createObjectURL(blob) };
+  } finally { URL.revokeObjectURL(url); }
+}
+$('photo').onchange = async () => {
+  const file = $('photo').files[0];
+  if (!file) return;
+  try {
+    const next = await shrink(file);
+    if (photo) URL.revokeObjectURL(photo.url);
+    photo = next; say('save-msg', '');
+  } catch { $('photo').value = ''; say('save-msg', 'This browser can’t open that photo. Save it as a JPG or PNG and pick it again.', true); }
+  drawPreview();
+};
+
+/* Form */
+const origin = () => document.querySelector('[name=origin]:checked').value;
+function drawOrigin() { $('from-label').textContent = origin() === 'family' ? 'Whose recipe is it?' : 'Where did you find it?'; $('from').placeholder = origin() === 'family' ? 'Grandma, Tía, Tita...' : 'A website, book or friend'; }
+
+function fill(r = {}) {
+  for (const f of FIELDS) $(f).value = Array.isArray(r[f]) ? r[f].join('\n') : r[f] || '';
+  if (!$('course').value) $('course').value = 'Main';
+  $(r.origin === 'found' ? 'o-found' : 'o-family').checked = true;
+  if (photo) URL.revokeObjectURL(photo.url);
+  photo = null; $('photo').value = ''; keepPhoto = r.photo || '';
+  drawOrigin(); drawPreview();
+}
+function start(r) {
+  editing = r || null;
+  $('heading').textContent = r ? 'Edit recipe' : 'Add a recipe';
+  $('save').textContent = r ? 'Save changes' : 'Save recipe';
+  $('fresh').hidden = !r;
+  fill(r || store.get(DRAFT) || {});
+  say('save-msg', '');
+}
+$('recipe').addEventListener('input', () => {
+  drawOrigin(); drawPreview();
+  if (!editing) store.set(DRAFT, { ...Object.fromEntries(FIELDS.map((f) => [f, $(f).value])), origin: origin() });
+});
+$('fresh').onclick = () => { history.replaceState(null, '', location.pathname); start(); scrollTo(0, 0); };
+
+$('recipe').onsubmit = async (e) => {
+  e.preventDefault();
+  if (!conn) { $('connect').open = true; $('connect').scrollIntoView(); return say('connect-msg', 'Connect first, then save. What you typed is still here.', true); }
+  const v = Object.fromEntries(FIELDS.map((f) => [f, $(f).value.trim()]));
+  if (v.link && !safeLink(v.link)) return say('save-msg', 'That link doesn’t look right. It should start with https://', true);
+  const known = [...site.books.map((b) => b.cuisine), ...recipes.map((r) => r.cuisine)].find((c) => c && slug(c) === slug(v.cuisine));
+  const entry = { ...v, cuisine: known || v.cuisine, origin: origin(), ingredients: toIngredients(v.ingredients), steps: toSteps(v.steps) };
+  const repo = new Repo(conn), old = editing;
+  $('save').disabled = true;
+  try {
+    entry.photo = keepPhoto;
+    if (photo) {
+      say('save-msg', 'Uploading the photo...');
+      if (!photo.path) { // already set when an earlier try got this far
+        const path = `photos/${slug(v.title)}-${Date.now().toString(36)}.jpg`;
+        await repo.write(path, toBase64(photo.bytes), `Add photo for ${v.title}`);
+        photo.path = path;
+      }
+      entry.photo = photo.path;
+    }
+    say('save-msg', 'Saving the recipe...');
+    let id;
+    recipes = await repo.changeRecipes((now) => {
+      if (old && now.some((r) => r.id === old.id)) {
+        id = old.id;
+        return now.map((r) => (r.id === id ? { id, ...entry } : r));
+      }
+      id = uniqueId(v.title, now.map((r) => r.id));
+      return [...now, { id, ...entry }];
+    }, `${old ? 'Update' : 'Add'} ${v.title}`);
+    if (old?.photo && old.photo !== entry.photo) repo.remove(old.photo, `Remove old photo of ${v.title}`).catch(() => {});
+    if (!old) store.drop(DRAFT);
+    history.replaceState(null, '', location.pathname);
+    start(); drawList(); drawCuisines();
+    $('save-msg').innerHTML = `Saved ${esc(v.title)}. It will be on the site in a minute or two: <a href="index.html${toHash(homeBook(buildBooks(site, recipes), recipes.find((r) => r.id === id)).id, id)}">see it on the shelf</a>.`;
+  } catch (err) {
+    say('save-msg', err.message + ' Nothing you typed was lost.', true);
+  } finally { $('save').disabled = false; }
+};
+
+/* List */
+function drawList() {
+  $('list').innerHTML = [...recipes].sort((a, b) => a.title.localeCompare(b.title)).map((r) =>
+    `<li data-id="${esc(r.id)}"><span>${esc(r.title)}<small>${esc([r.cuisine, r.course].filter(Boolean).join(', '))}${r.sample ? ' (sample)' : ''}</small></span><button type="button" class="btn" data-do="edit" aria-label="Edit ${esc(r.title)}">Edit</button><button type="button" class="btn" data-do="delete" aria-label="Delete ${esc(r.title)}">Delete</button></li>`).join('');
+}
+$('list').onclick = async (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const r = recipes.find((x) => x.id === b.closest('li').dataset.id);
+  if (b.dataset.do === 'edit') { start(r); return scrollTo(0, 0); }
+  if (b.dataset.do === 'delete') {
+    b.dataset.do = 'sure'; b.textContent = 'Really delete?'; b.setAttribute('aria-label', `Really delete ${r.title}?`);
+    return setTimeout(() => { if (b.isConnected && !b.disabled) drawList(); }, 5000);
+  }
+  if (!conn) { $('connect').open = true; $('connect').scrollIntoView(); return say('connect-msg', 'Connect first, then delete.', true); }
+  b.disabled = true; say('list-msg', `Deleting ${r.title}...`);
+  try {
+    const repo = new Repo(conn);
+    recipes = await repo.changeRecipes((now) => now.filter((x) => x.id !== r.id), `Delete ${r.title}`);
+    if (r.photo) repo.remove(r.photo, `Remove photo of ${r.title}`).catch(() => {});
+    if (editing?.id === r.id) start();
+    say('list-msg', `Deleted ${r.title}. It will leave the site in a minute or two.`);
+  } catch (err) { say('list-msg', err.message, true); }
+  drawList();
+};
+
+function drawCuisines() {
+  const names = new Set([...site.books.map((b) => b.cuisine), ...recipes.map((r) => r.cuisine)].filter(Boolean));
+  $('cuisines').innerHTML = [...names].map((n) => `<option value="${esc(n)}">`).join('');
+}
+
+/* Start */
+$('course').innerHTML = COURSES.map((c) => `<option>${c}</option>`).join('');
+$('art').innerHTML = '<option value="">Match the course</option>' + Object.entries(DISH_NAMES).map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
+// On GitHub Pages the address already says whose repo this is.
+const gh = location.hostname.match(/^(.+)\.github\.io$/);
+if (gh) { $('owner').value = gh[1]; if (location.pathname.split('/')[1]) $('repo').value = location.pathname.split('/')[1]; }
+showConnection();
+try {
+  site = await (await fetch('data/site.json', { cache: 'no-cache' })).json();
+  recipes = conn
+    ? await new Repo(conn).read('data/recipes.json').then((f) => f.json.recipes)
+    : (await (await fetch('data/recipes.json', { cache: 'no-cache' })).json()).recipes;
+} catch (err) {
+  if (conn) { say('connect-msg', err.message, true); $('connect').open = true; }
+  try { recipes = (await (await fetch('data/recipes.json')).json()).recipes; } catch {}
+}
+drawCuisines(); drawList();
+start(recipes.find((r) => r.id === location.hash.slice(1)));

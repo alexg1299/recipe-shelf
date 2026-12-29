@@ -1,0 +1,230 @@
+import { COURSES, buildBooks, esc, fromHash, homeBook, safeLink, search, sections, toHash } from './lib.js';
+import { bowls, crock, dish, pattern, plant } from './art.js';
+
+const $ = (s) => document.querySelector(s);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const wide = matchMedia('(min-width: 821px)');
+let site, recipes, books;
+let open = null;       // the book being read
+let at = 0;            // 0 closed cover, 1 contents, 2+ recipes
+let filter = null;
+let flight = null;     // the page turn in progress
+let owner = false;
+try { owner = !!localStorage.getItem('recipe-shelf-github'); } catch {}
+
+const picture = (r, cls = '') => r.photo
+  ? `<img class="${cls}" src="${esc(r.photo)}" alt="${esc(r.title)}" loading="lazy">`
+  : `<div class="${cls}">${dish(r)}</div>`;
+const count = (n, word = 'recipe') => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+/* ---------- Shelf ---------- */
+function drawShelf() {
+  $('#shelf').innerHTML = `<div class="decor d1">${bowls}</div>` + books.map((b, i) => `
+    <a class="spine ${esc(b.color)}" href="${toHash(b.id)}" style="--h:${[286, 304, 274, 296][i % 4]}px" aria-label="Open the ${esc(b.name)} book, ${count(b.recipes.length)}">
+      ${pattern(b.pattern, 100, 300, 40)}
+      <span class="spine-name${b.name.length > 11 ? ' long' : b.name.length > 7 ? ' mid' : ''}">${esc(b.name)}</span>
+      <span class="spine-count">${b.recipes.length}</span>
+    </a>`).join('') + `<div class="decor d2">${crock}</div><div class="decor d3">${plant}</div>`;
+}
+
+function drawChips() {
+  const used = COURSES.filter((c) => recipes.some((r) => r.course === c));
+  const chips = [['All recipes', { all: true }], ...used.map((c) => [c, { course: c }]), ['Family recipes', { origin: 'family' }], ['Good finds', { origin: 'found' }]];
+  $('#chips').innerHTML = chips.map(([t], i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#chips').onclick = (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const on = b.getAttribute('aria-pressed') === 'true';
+    filter = on ? null : chips[b.dataset.i][1];
+    for (const c of $('#chips').children) c.setAttribute('aria-pressed', String(c === b && !on));
+    drawResults();
+  };
+}
+
+function drawResults() {
+  const q = $('#q').value.trim();
+  const active = !!(q || filter);
+  $('#shelf').hidden = active;
+  $('#results').hidden = !active;
+  $('#clear').hidden = !active;
+  if (!active) { $('#found').textContent = ''; return; }
+  const hits = search(recipes, q, filter);
+  $('#found').textContent = hits.length ? count(hits.length) : '';
+  $('#results').innerHTML = hits.map((r) => {
+    const b = homeBook(books, r);
+    return `<li><a class="card ${esc(b.color)}" href="${toHash(b.id, r.id)}">${picture(r, 'card-pic')}<span class="card-text"><strong>${esc(r.title)}</strong><span>${esc([r.cuisine, r.course, r.time].filter(Boolean).join(', '))}</span></span></a></li>`;
+  }).join('') || `<li class="none">${filter?.origin === 'family' && !q
+    ? 'No family recipes yet. Mark one as a family recipe when you add it, and it will show up here.'
+    : 'Nothing matches. Try an ingredient, like “chicken”, or clear the search to see the books.'}</li>`;
+}
+
+/* ---------- Pages ---------- */
+const listed = (lines, tag, cls) => sections(lines).map((s) =>
+  `${s.title ? `<h4>${esc(s.title)}</h4>` : ''}${s.items.length ? `<${tag} class="${cls}">${s.items.map((i) => `<li>${esc(i)}</li>`).join('')}</${tag}>` : ''}`).join('');
+const pageNo = (i) => i * 2;
+
+function cover(b) {
+  return `<div class="cover ${esc(b.color)}">${pattern(b.pattern, 560, 700, 56)}<div class="plate"><span>${esc(b.name)}</span><small>${count(b.recipes.length)}</small></div></div>`;
+}
+
+function spread(b, i) {
+  if (i === 0) return { left: '', right: cover(b) };
+  if (i === 1) {
+    let last = null;
+    const rows = b.recipes.map((r, n) => {
+      const g = b.group(r);
+      const head = g !== last ? `<h3>${esc(b.cuisine && COURSES.includes(g) ? plural(g) : g)}</h3>` : '';
+      last = g;
+      return `${head}<a class="toc" href="${toHash(b.id, r.id)}">${picture(r, 'toc-pic')}<span>${esc(r.title)}</span><i></i><b>${pageNo(n + 2)}</b></a>`;
+    }).join('');
+    const star = b.recipes.find((r) => r.photo) || b.recipes[0];
+    return {
+      left: `<div class="page front"><h2>${esc(b.name)}</h2>${star ? picture(star, 'front-pic') : dish({ course: b.course }).replace('class="dish"', 'class="dish front-pic"')}<p>From ${esc(site.name)}</p></div>`,
+      right: `<div class="page"><h2 class="toc-title">Contents</h2>${rows || '<p>This book is empty. Recipes you add will be listed here.</p>'}<span class="no">3</span></div>`,
+    };
+  }
+  const r = b.recipes[i - 2];
+  const link = safeLink(r.link);
+  const from = r.sample ? 'Sample recipe' : r.origin === 'family' ? `Family recipe${r.from ? ` from ${esc(r.from)}` : ''}` : r.from ? `Found: ${esc(r.from)}` : link ? 'A good find' : '';
+  return {
+    left: `<div class="page recipe-left">${picture(r, 'photo')}<h2 tabindex="-1">${esc(r.title)}</h2>
+      <dl>${[['Serves', r.serves], ['Time', r.time], ['Course', r.course]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      ${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}
+      ${from || link ? `<p class="from">${from ? `<span class="tag">${from}</span>` : ''}${link ? ` <a href="${esc(link)}" target="_blank" rel="noopener noreferrer">See the original</a>` : ''}</p>` : ''}
+      <span class="no">${pageNo(i)}</span></div>`,
+    right: `<div class="page"><h3>Ingredients</h3>${listed(r.ingredients, 'ul', 'ing')}<h3>Steps</h3>${listed(r.steps, 'ol', 'steps')}<span class="no">${pageNo(i) + 1}</span></div>`,
+  };
+}
+const plural = (c) => ({ Main: 'Mains', Side: 'Sides', Soup: 'Soups', Dessert: 'Desserts', Drink: 'Drinks', Sauce: 'Sauces', Appetizer: 'Appetizers' })[c] || c;
+
+/* ---------- Turning pages ---------- */
+function put(s) { $('#left').innerHTML = s.left; $('#right').innerHTML = s.right; }
+
+async function turn(to, animate = true) {
+  if (flight) { flight.finish(); flight = null; }
+  const from = at, b = open;
+  at = to;
+  drawNav();
+  const next = spread(b, to);
+  const book = $('#book');
+  book.classList.toggle('closed', to === 0);
+  if (!animate || calm.matches || from === to) { put(next); resetScroll(); return; }
+
+  const cur = spread(b, from), fwd = to > from, leaf = $('#leaf');
+  const [front, back] = leaf.children;
+  if (wide.matches) {
+    front.innerHTML = fwd ? cur.right : next.right;
+    back.innerHTML = fwd ? next.left : cur.left;
+    put({ left: fwd ? cur.left : next.left, right: fwd ? next.right : cur.right });
+  } else {
+    const [top, under] = fwd ? [cur, next] : [next, cur];
+    front.innerHTML = top.left + top.right;
+    back.innerHTML = '<div class="page"></div>';
+    put(under);
+  }
+  resetScroll();
+  leaf.hidden = false;
+  const frames = [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-180deg)' }];
+  const a = leaf.animate(fwd ? frames : frames.reverse(), { duration: from === 0 ? 950 : 650, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'both' });
+  flight = a;
+  const done = () => { leaf.hidden = true; a.cancel(); };
+  a.onfinish = () => { if (flight === a) { flight = null; put(next); } done(); };
+}
+function resetScroll() {
+  $('#left').scrollTop = $('#right').scrollTop = 0;
+  if (!wide.matches) scrollTo(0, 0);
+}
+
+function drawNav() {
+  const last = open.recipes.length + 1;
+  const name = (i) => (i === 1 ? 'Contents' : open.recipes[i - 2]?.title);
+  const prev = at > 1 ? at - 1 : 0, next = at < last ? at + 1 : 0;
+  const link = (i) => (i === 1 ? toHash(open.id) : toHash(open.id, open.recipes[i - 2].id));
+  const set = (el, i, arrow) => { el.hidden = !i; if (i) { el.href = link(i); el.querySelector('span').textContent = name(i); el.setAttribute('aria-label', `${arrow} page: ${name(i)}`); } };
+  set($('#prev'), prev, 'Previous');
+  set($('#next'), next, 'Next');
+  const r = open.recipes[at - 2];
+  $('#contents').hidden = at < 2;
+  $('#contents').href = toHash(open.id);
+  $('#share').textContent = r ? 'Share recipe' : 'Share book';
+  $('#edit').hidden = !(owner && r);
+  if (r) $('#edit').href = 'add.html#' + r.id;
+  document.title = `${r ? r.title : open.name} | ${site.name}`;
+}
+
+/* ---------- Moving around ---------- */
+let cameFrom = 0;
+function route() {
+  const { book, recipe } = fromHash(location.hash);
+  const b = books.find((x) => x.id === book);
+  if (!b) {
+    if (flight) { flight.cancel(); flight = null; $('#leaf').hidden = true; }
+    const was = open;
+    open = null; at = 0;
+    $('#reader').hidden = true; $('#home').hidden = false;
+    document.title = site.name;
+    if (was) { scrollTo(0, cameFrom); document.querySelector(`.spine[href="${toHash(was.id)}"]`)?.focus({ preventScroll: true }); }
+    return;
+  }
+  const n = b.recipes.findIndex((r) => r.id === recipe);
+  const to = n < 0 ? 1 : n + 2;
+  if (open === b) { turn(to); }
+  else {
+    if (!open) cameFrom = scrollY;
+    open = b; at = 0;
+    $('#home').hidden = true; $('#reader').hidden = false;
+    $('#book').className = `book ${b.color}`;
+    put(spread(b, 0));
+    turn(to);
+  }
+  $('#where').textContent = to === 1 ? `${b.name} book, contents` : b.recipes[to - 2].title;
+}
+
+async function share() {
+  const url = location.href, btn = $('#share'), label = btn.textContent;
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({ title: document.title, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); btn.textContent = 'Link copied'; }
+  catch { btn.textContent = 'Copy the address above'; }
+  setTimeout(() => { if (open) btn.textContent = label; }, 2000);
+}
+
+addEventListener('keydown', (e) => {
+  if (!open || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight' && !$('#next').hidden) $('#next').click();
+  if (e.key === 'ArrowLeft' && !$('#prev').hidden) $('#prev').click();
+  if (e.key === 'Escape') $('#back').click();
+});
+let sx, sy;
+$('#book').addEventListener('touchstart', (e) => { sx = e.touches.length === 1 ? e.touches[0].clientX : null; sy = e.touches[0].clientY; }, { passive: true });
+$('#book').addEventListener('touchend', (e) => {
+  if (sx == null) return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) * 0.6) return;
+  const b = dx < 0 ? $('#next') : $('#prev');
+  if (!b.hidden) b.click();
+}, { passive: true });
+$('#share').onclick = share;
+$('#q').oninput = drawResults;
+$('#search').onsubmit = (e) => { e.preventDefault(); $('#q').blur(); };
+$('#clear').onclick = () => { $('#q').value = ''; filter = null; for (const c of $('#chips').children) c.setAttribute('aria-pressed', 'false'); drawResults(); $('#q').focus(); };
+
+async function load(path) {
+  const res = await fetch(path, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`${path}: ${res.status}`);
+  return res.json();
+}
+try {
+  [site, { recipes }] = await Promise.all([load('data/site.json'), load('data/recipes.json')]);
+  books = buildBooks(site, recipes);
+  $('#name').textContent = site.name;
+  $('#tagline').textContent = site.tagline;
+  drawShelf(); drawChips(); drawResults(); route();
+  addEventListener('hashchange', route);
+} catch (e) {
+  console.error(e);
+  $('#tagline').textContent = location.protocol === 'file:'
+    ? 'Opening the file directly doesn’t work. Run "npm start" in this folder, then go to http://localhost:4173.'
+    : 'The recipes didn’t load. Refresh the page to try again.';
+}

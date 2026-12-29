@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Recipe Shelf</title>
+<meta name="claude:search" content="A pastel recipe website that looks like a kitchen bookshelf. Pick a cookbook by cuisine or dessert, watch it open, and flip through illustrated recipe pages, or search every recipe by name or ingredient.">
+<meta name="description" content="Family favorites and good finds, on one little shelf.">
+<!-- Keeps the site out of search engines. Delete this line to let Google list it. -->
+<meta name="robots" content="noindex">
+<!-- The picture shown when the link is sent in a text. Change the address if yours is different. -->
+<meta property="og:title" content="Our Recipe Shelf">
+<meta property="og:description" content="Family favorites and good finds, on one little shelf.">
+<meta property="og:image" content="https://recipes.alexandragarcia.me/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbd3df">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="home">
+  <header>
+    <h1 id="name">Our Recipe Shelf</h1>
+    <p id="tagline">Family favorites and good finds. Pick a book, or search them all.</p>
+    <form id="search" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+      <input id="q" type="search" aria-label="Search all recipes" placeholder="Search a dish or ingredient" autocomplete="off">
+    </form>
+    <div id="chips" role="group" aria-label="Filter recipes"></div>
+  </header>
+  <div class="status"><span id="found" role="status"></span><button id="clear" type="button" class="text" hidden>Back to the books</button></div>
+  <nav id="shelf" aria-label="Recipe books"></nav>
+  <ul id="results" hidden></ul>
+  <footer><a href="add.html">Add a recipe</a></footer>
+</main>
+
+<main id="reader" hidden>
+  <div class="bar">
+    <a id="back" class="btn" href="#">Back to shelf</a>
+    <span class="gap"></span>
+    <a id="edit" class="btn" hidden>Edit</a>
+    <a id="contents" class="btn">Contents</a>
+    <button id="share" type="button" class="btn">Share book</button>
+  </div>
+  <p id="where" class="sr" role="status"></p>
+  <div id="book" class="book">
+    <div id="left" class="half"></div>
+    <div id="right" class="half"></div>
+    <div id="leaf" hidden aria-hidden="true" inert><div class="face"></div><div class="face back"></div></div>
+  </div>
+  <div class="bar turnbar">
+    <a id="prev" class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span></span></a>
+    <span class="gap"></span>
+    <a id="next" class="btn"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</main>
+<noscript>This recipe shelf needs JavaScript turned on.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
