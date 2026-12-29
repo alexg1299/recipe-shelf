@@ -180,3 +180,13 @@ const TOOL_ICONS = {
   'Rice cooker': '<path d="M4 10h16v7q0 4-4 4H8q-4 0-4-4zM4 10q0-6 8-6t8 6M10 4q0-1.5 2-1.5T14 4M9.500 15.5h5"/>',
 };
 export const toolIcon = (name) => `<svg class="tool" viewBox="0 0 24 24" aria-hidden="true">${TOOL_ICONS[name] || ''}</svg>`;
+
+// Small appliances for the top shelf, standing on y = 210.
+const smile = (y, k = 1, x = 0) => `<g transform="translate(${x} ${y}) scale(${k})"><circle cx="-7" r="2" fill="${INK}"/><circle cx="7" r="2" fill="${INK}"/><path d="M-3 2q3 3.5 6 0" fill="none" stroke="${INK}" stroke-width="1.7" stroke-linecap="round"/><g fill="#f79ab4" opacity=".75"><ellipse cx="-12" cy="4" rx="3" ry="2"/><ellipse cx="12" cy="4" rx="3" ry="2"/></g></g>`;
+const GADGETS = {
+  'Air fryer': `<path d="M-25 206v-38q0-18 18-18H7q18 0 18 18v38q0 4-4 4h-42q-4 0-4-4z" fill="#a5e0c8"/><path d="M-25 182h50" stroke="#6fc3a4" stroke-width="2.5"/><rect x="-10" y="186" width="20" height="5" rx="2.5" fill="#fff"/><circle cy="167" r="6" fill="#fff"/><path d="M0 167v-4" stroke="#6fc3a4" stroke-width="2.5" stroke-linecap="round"/>${smile(199)}`,
+  'Ninja Creami': `<rect x="9" y="150" width="13" height="54" fill="#8492e2"/><rect x="-22" y="138" width="44" height="24" rx="9" fill="#b7c2f8"/><circle cy="150" r="5" fill="#fff"/><rect x="-26" y="202" width="52" height="8" rx="4" fill="#b7c2f8"/><path d="M-20 178q0-11 15-13 15 2 15 13z" fill="#ff9db5"/><path d="M-20 177h30l-4 25h-22z" fill="#fff"/>${smile(188, 0.8, -5)}`,
+  Crockpot: `<rect x="-34" y="184" width="68" height="8" rx="4" fill="#ec8272"/><path d="M-28 176h56v21q0 13-13 13h-30q-13 0-13-13z" fill="#ffb0a3"/><path d="M-28 176q4-17 28-17t28 17z" fill="#fff"/><circle cy="157" r="4.5" fill="#ec8272"/>${smile(191)}`,
+  'Rice cooker': `<path d="M-27 178h54v17q0 15-15 15h-24q-15 0-15-15z" fill="#fff"/><path d="M-27 178q0-21 27-21t27 21z" fill="#ffe08a"/><rect x="-8" y="151" width="16" height="7" rx="3.5" fill="#efbf4a"/>${smile(192)}`,
+};
+export const gadget = (name) => `<svg viewBox="-36 136 72 75" aria-hidden="true">${GADGETS[name] || GADGETS['Rice cooker']}</svg>`;
