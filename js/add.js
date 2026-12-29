@@ -5,6 +5,7 @@ import { Repo, toBase64 } from './github.js';
 const $ = (id) => document.getElementById(id);
 const KEY = 'recipe-shelf-github', DRAFT = 'recipe-shelf-draft';
 const FIELDS = ['title', 'cuisine', 'course', 'from', 'link', 'serves', 'time', 'ingredients', 'steps', 'note', 'art'];
+const NEW_CUISINE = '__new__';
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
@@ -38,7 +39,7 @@ $('connect-form').onsubmit = async (e) => {
     $('token').value = '';
     const kept = store.set(KEY, conn);
     say('connect-msg', kept ? '' : 'Connected, but this browser won’t remember it after you close the page.');
-    showConnection(); drawList();
+    showConnection(); drawList(); drawCuisines();
   } catch (err) { say('connect-msg', err.message, true); }
 };
 $('forget').onclick = () => { conn = null; store.drop(KEY); showConnection(); say('connect-msg', 'Disconnected. You can also delete the key on GitHub.'); };
@@ -91,7 +92,7 @@ function fill(r = {}) {
   $(r.origin === 'found' ? 'o-found' : 'o-family').checked = true;
   if (photo) URL.revokeObjectURL(photo.url);
   photo = null; $('photo').value = ''; keepPhoto = r.photo || '';
-  drawOrigin(); drawPreview();
+  drawOrigin(); drawPreview(); syncCuisine();
 }
 function start(r) {
   editing = r || null;
@@ -175,8 +176,23 @@ $('list').onclick = async (e) => {
 
 function drawCuisines() {
   const names = new Set([...site.books.map((b) => b.cuisine), ...recipes.map((r) => r.cuisine)].filter(Boolean));
-  $('cuisines').innerHTML = [...names].map((n) => `<option value="${esc(n)}">`).join('');
+  $('cuisine-pick').innerHTML = '<option value="">Pick a cuisine</option>' + [...names].map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join('') + `<option value="${NEW_CUISINE}">Add a new cuisine...</option>`;
+  syncCuisine();
 }
+// #cuisine holds the value that is saved. It only shows when naming a new cuisine.
+function showNewCuisine(on) { $('cuisine').hidden = !on; $('cuisine').required = on; }
+function syncCuisine() {
+  const v = $('cuisine').value.trim();
+  const match = v && [...$('cuisine-pick').options].find((o) => o.value && o.value !== NEW_CUISINE && slug(o.value) === slug(v));
+  $('cuisine-pick').value = match ? match.value : v ? NEW_CUISINE : '';
+  showNewCuisine(!!v && !match);
+}
+$('cuisine-pick').oninput = () => {
+  const pick = $('cuisine-pick').value, isNew = pick === NEW_CUISINE;
+  $('cuisine').value = isNew ? '' : pick;
+  showNewCuisine(isNew);
+  if (isNew) $('cuisine').focus();
+};
 
 /* Start */
 $('course').innerHTML = COURSES.map((c) => `<option>${c}</option>`).join('');

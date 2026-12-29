@@ -53,8 +53,9 @@
     </div>
 
     <div class="two">
-      <label>Cuisine <input id="cuisine" list="cuisines" required maxlength="30" placeholder="Mexican, Filipino..."><datalist id="cuisines"></datalist>
-        <span class="hint" id="cuisine-hint">Type a new one and it gets its own book.</span></label>
+      <div><label>Cuisine <select id="cuisine-pick" required aria-describedby="cuisine-hint"></select></label>
+        <input id="cuisine" maxlength="30" aria-label="New cuisine name" placeholder="Name the new cuisine" hidden>
+        <span class="hint" id="cuisine-hint">A new cuisine gets its own book.</span></div>
       <label>Course <select id="course"></select><span class="hint">Desserts also go in the Desserts book.</span></label>
     </div>
 
@@ -74,7 +75,7 @@
 
     <label>Ingredients <span class="hint">One per line. End a line with : to make a heading, like “Sauce:”</span>
       <textarea id="ingredients" rows="9" required></textarea></label>
-    <label>Steps <span class="hint">One per line. They number themselves.</span>
+    <label>Steps <span class="hint">One per line. They number themselves. Use an ingredient’s name and its amount can show beside it.</span>
       <textarea id="steps" rows="9" required></textarea></label>
     <label>A note or story (optional) <textarea id="note" rows="3" maxlength="500"></textarea></label>
 

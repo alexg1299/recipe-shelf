@@ -1,4 +1,6 @@
 import { COURSES, buildBooks, esc, fromHash, homeBook, safeLink, search, sections, toHash } from './lib.js';
+import { stepsWithAmounts } from './amounts.js';
+import { keepAwake, onAwakeChange } from './awake.js';
 import { bowls, crock, dish, pattern, plant } from './art.js';
 
 const $ = (s) => document.querySelector(s);
@@ -10,6 +12,8 @@ let at = 0;            // 0 closed cover, 1 contents, 2+ recipes
 let filter = null;
 let flight = null;     // the page turn in progress
 let owner = false;
+const prefs = { awake: false, amounts: true };
+try { Object.assign(prefs, JSON.parse(localStorage.getItem('recipe-shelf-prefs'))); } catch {}
 try { owner = !!localStorage.getItem('recipe-shelf-github'); } catch {}
 
 const picture = (r, cls = '') => r.photo
@@ -59,8 +63,15 @@ function drawResults() {
 }
 
 /* ---------- Pages ---------- */
-const listed = (lines, tag, cls) => sections(lines).map((s) =>
-  `${s.title ? `<h4>${esc(s.title)}</h4>` : ''}${s.items.length ? `<${tag} class="${cls}">${s.items.map((i) => `<li>${esc(i)}</li>`).join('')}</${tag}>` : ''}`).join('');
+const listed = (lines, tag, cls, show = esc) => sections(lines).map((s) =>
+  `${s.title ? `<h4>${esc(s.title)}</h4>` : ''}${s.items.length ? `<${tag} class="${cls}">${s.items.map((i) => `<li>${show(i)}</li>`).join('')}</${tag}>` : ''}`).join('');
+// Steps with "(1/2 cup)" after each ingredient. The checkbox shows or hides them.
+function stepList(r) {
+  const parts = stepsWithAmounts(r.ingredients, r.steps);
+  const byText = new Map(r.steps.map((s, i) => [s, parts[i]]));
+  return listed(r.steps, 'ol', 'steps', (s) => byText.get(s).map((p) => esc(p.text) + (p.amount ? `<small class="amt"> (${esc(p.amount)})</small>` : '')).join(''));
+}
+const tick = (key, label) => `<label class="tick"><input type="checkbox" data-pref="${key}"${prefs[key] ? ' checked' : ''}> ${label}</label>`;
 const pageNo = (i) => i * 2;
 
 function cover(b) {
@@ -92,13 +103,13 @@ function spread(b, i) {
       ${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}
       ${from || link ? `<p class="from">${from ? `<span class="tag">${from}</span>` : ''}${link ? ` <a href="${esc(link)}" target="_blank" rel="noopener noreferrer">See the original</a>` : ''}</p>` : ''}
       <span class="no">${pageNo(i)}</span></div>`,
-    right: `<div class="page"><h3>Ingredients</h3>${listed(r.ingredients, 'ul', 'ing')}<h3>Steps</h3>${listed(r.steps, 'ol', 'steps')}<span class="no">${pageNo(i) + 1}</span></div>`,
+    right: `<div class="page"><div class="row"><h3>Ingredients</h3>${tick('awake', 'Keep screen on')}</div><p class="awake-msg" role="status" hidden></p>${listed(r.ingredients, 'ul', 'ing')}<div class="row"><h3>Steps</h3>${tick('amounts', 'Show amounts')}</div>${stepList(r)}<span class="no">${pageNo(i) + 1}</span></div>`,
   };
 }
 const plural = (c) => ({ Main: 'Mains', Side: 'Sides', Soup: 'Soups', Dessert: 'Desserts', Drink: 'Drinks', Sauce: 'Sauces', Appetizer: 'Appetizers' })[c] || c;
 
 /* ---------- Turning pages ---------- */
-function put(s) { $('#left').innerHTML = s.left; $('#right').innerHTML = s.right; }
+function put(s) { $('#left').innerHTML = s.left; $('#right').innerHTML = s.right; showPrefs(); }
 
 async function turn(to, animate = true) {
   if (flight) { flight.finish(); flight = null; }
@@ -152,6 +163,29 @@ function drawNav() {
   document.title = `${r ? r.title : open.name} | ${site.name}`;
 }
 
+/* ---------- Cooking settings, remembered on this device ---------- */
+let awakeNote = '';
+function showPrefs() {
+  $('#book').classList.toggle('no-amounts', !prefs.amounts);
+  for (const box of document.querySelectorAll('#right [data-pref]')) box.checked = prefs[box.dataset.pref];
+  const msg = $('#right .awake-msg');
+  if (msg) { msg.textContent = awakeNote; msg.hidden = !awakeNote; }
+}
+$('#book').addEventListener('change', (e) => {
+  const key = e.target.dataset.pref;
+  if (!key) return;
+  prefs[key] = e.target.checked;
+  try { localStorage.setItem('recipe-shelf-prefs', JSON.stringify(prefs)); } catch {}
+  if (key === 'awake') { awakeNote = ''; keepAwake(prefs.awake); }
+  showPrefs();
+});
+onAwakeChange((state) => {
+  awakeNote = !prefs.awake || state === 'on' ? '' : state === 'unsupported'
+    ? 'This browser can’t keep the screen on. Updating your phone or tablet may fix it.'
+    : 'The screen can still turn off. If Low Power Mode is on, turn it off, then tap the page to try again.';
+  showPrefs();
+});
+
 /* ---------- Moving around ---------- */
 let cameFrom = 0;
 function route() {
@@ -160,6 +194,7 @@ function route() {
   if (!b) {
     if (flight) { flight.cancel(); flight = null; $('#leaf').hidden = true; }
     const was = open;
+    keepAwake(false);
     open = null; at = 0;
     $('#reader').hidden = true; $('#home').hidden = false;
     document.title = site.name;
@@ -174,6 +209,7 @@ function route() {
     open = b; at = 0;
     $('#home').hidden = true; $('#reader').hidden = false;
     $('#book').className = `book ${b.color}`;
+    keepAwake(prefs.awake);
     put(spread(b, 0));
     turn(to);
   }

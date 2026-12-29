@@ -52,6 +52,13 @@ To rename the site, or to pick a book's color and pattern, edit `data/site.json`
 
 The main page colors are at the top of `css/style.css`.
 
+## Cooking settings
+
+Both are checkboxes on every recipe, and each phone or tablet remembers its own choice.
+
+- **Keep screen on** stops the screen from sleeping while a book is open. It needs the live `https` site and iOS or iPadOS 16.4 or newer (18.4 or newer if the site is opened from a Home Screen icon). Low Power Mode can block it.
+- **Show amounts** puts each ingredient's amount beside its first mention in the steps, worked out from the ingredient list. If a name could mean two ingredients ("sugar" when there is brown and white), it shows nothing. Name it fully in the step, or type the amount yourself, to fix that.
+
 ## Who can see it
 
 Anyone with the link. A `noindex` tag asks search engines not to list it; remove that line from `index.html` to be listed. In a public repo, the recipes and photos are public on GitHub as well, including ones you delete later, because git keeps history.
@@ -70,6 +77,8 @@ npm test    # needs Node 20 or newer
 | `index.html`, `js/app.js` | Shelf, search and the flipping book |
 | `add.html`, `js/add.js`, `js/github.js` | Add, edit and delete recipes |
 | `js/art.js` | All the drawings and book patterns |
+| `js/amounts.js` | Matches ingredients to the steps |
+| `js/awake.js` | Keeps the screen on |
 | `js/lib.js` | Sorting, searching and cleaning up text |
 | `data/`, `photos/` | Your recipes and pictures |
 
