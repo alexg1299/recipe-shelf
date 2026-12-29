@@ -30,16 +30,17 @@ function frames() {
     const [r] = pool.splice(Math.floor(Math.random() * pool.length), 1);
     if (!r) return '';
     return `<a class="decor frame ${look}" href="${toHash(homeBook(books, r).id, r.id)}" aria-label="Open ${esc(r.title)}" title="${esc(r.title)}">${picture(r, 'frame-pic')}</a>`;
-  }).join('');
+  });
 }
 
 function drawShelf() {
-  $('#shelf').innerHTML = `<div class="books"><div class="decor d1">${bowls}</div>` + books.map((b, i) => `
+  const [frame1, frame2] = frames();
+  $('#shelf').innerHTML = `<div class="books"><div class="decor d1">${bowls}</div>${frame1}` + books.map((b, i) => `
     <a class="spine ${esc(b.color)}" href="${toHash(b.id)}" style="--h:${[286, 304, 274, 296][i % 4]}px" aria-label="Open the ${esc(b.name)} book, ${count(b.recipes.length)}">
       ${pattern(b.pattern, 100, 300, 40)}
       <span class="spine-name${b.name.length > 11 ? ' long' : b.name.length > 8 ? ' slim' : b.name.length > 7 ? ' mid' : ''}">${esc(b.name)}</span>
       <span class="spine-count"><svg viewBox="-24 -22 48 45" aria-hidden="true"><path d="M0 19L-16 3q-8-10 1-18 9-6 15 3 6-9 15-3 9 8 1 18z"/></svg><b>${b.recipes.length}</b></span>
-    </a>`).join('') + `<div class="decor d2">${crock}</div><div class="decor d3">${plant}</div>${frames()}</div><div class="trinkets"></div>`;
+    </a>`).join('') + `<div class="decor d2">${crock}</div><div class="decor d3">${plant}</div>${frame2}</div><div class="trinkets"></div>`;
   new ResizeObserver(fitDecor).observe($('#shelf'));
 }
 
@@ -50,16 +51,19 @@ function fitDecor() {
   const width = $('#shelf').clientWidth;
   if (!width || width === fitted) return;
   fitted = width;
-  const row = $('.books'), [d1, ...rest] = document.querySelectorAll('.decor');
-  const last = rest.at(-1), bottom = (el) => el.getBoundingClientRect().bottom;
-  const fits = (end) => Math.abs(bottom(d1) - bottom(end)) < 20; // the round frame sits a little higher
-  row.prepend(d1); row.append(...rest);
-  last.hidden = false;
-  if (fits(last)) return;
-  last.hidden = true; // one frame may fit where two don't
-  if (fits(rest.at(-2))) return;
-  last.hidden = false;
-  $('.trinkets').append(d1, ...rest);
+  const row = $('.books'), pick = (...all) => all.map($).filter(Boolean);
+  const left = pick('.d1', '.f1'), right = pick('.d2', '.d3', '.f2'), extra = $('.f2');
+  const bottom = (el) => el.getBoundingClientRect().bottom;
+  const fits = (end) => Math.abs(bottom(left[0]) - bottom(end)) < 20; // the round frame sits a little higher
+  row.prepend(...left); row.append(...right);
+  if (extra) extra.hidden = false;
+  if (fits(right.at(-1))) return;
+  if (extra) {
+    extra.hidden = true; // one frame may fit where two don't
+    if (fits($('.d3'))) return;
+    extra.hidden = false;
+  }
+  $('.trinkets').append(...left, ...right);
 }
 
 // Decorations sway under the mouse and toss when clicked or tapped.
