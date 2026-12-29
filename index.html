@@ -22,16 +22,19 @@
   <header>
     <h1 id="name">Our Recipe Shelf</h1>
     <p id="tagline">Family favorites and good finds. Pick a book, or search them all.</p>
+  </header>
+  <div class="finder">
+    <button id="clear" type="button" class="btn" aria-label="Back to shelf" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="full">Back to shelf</span><span class="short">Shelf</span></button>
     <form id="search" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
       <input id="q" type="search" aria-label="Search all recipes" placeholder="Search a dish or ingredient" autocomplete="off">
     </form>
-    <div id="chips" role="group" aria-label="Filter recipes"></div>
-  </header>
-  <div class="status"><span id="found" role="status"></span><button id="clear" type="button" class="text" hidden>Back to the books</button></div>
+  </div>
+  <div id="chips" role="group" aria-label="Filter recipes"></div>
+  <p id="found" class="sr" role="status"></p>
   <nav id="shelf" aria-label="Recipe books"></nav>
-  <ul id="results" hidden></ul>
-  <footer><a href="add.html">Add a recipe</a></footer>
+  <div id="results" hidden></div>
+  <footer><a href="add.html"><svg class="fork" viewBox="0 0 30 130" aria-hidden="true"><path d="M15 52v70" stroke="#8f78c9" stroke-width="9" stroke-linecap="round"/><path d="M5 8v26q0 18 10 18t10-18V8M15 8v40" fill="none" stroke="#8f78c9" stroke-width="6" stroke-linecap="round"/></svg><span>Add a recipe</span><svg class="knife" viewBox="0 0 30 130" aria-hidden="true"><path d="M15 66v56" stroke="#8f78c9" stroke-width="9" stroke-linecap="round"/><path d="M10 70V10q0-6 5-5 11 6 11 34 0 20-5 31z" fill="#8f78c9"/></svg></a></footer>
 </main>
 
 <main id="reader" hidden>

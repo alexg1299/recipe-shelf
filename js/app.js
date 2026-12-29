@@ -80,13 +80,27 @@ function drawResults() {
   $('#clear').hidden = !active;
   if (!active) { $('#found').textContent = ''; return; }
   const hits = search(recipes, q, filter);
-  $('#found').textContent = hits.length ? count(hits.length) : '';
-  $('#results').innerHTML = hits.map((r) => {
-    const b = homeBook(books, r);
-    return `<li><a class="card ${esc(b.color)}" href="${toHash(b.id, r.id)}">${picture(r, 'card-pic')}<span class="card-text"><strong>${esc(r.title)}</strong><span>${esc([r.cuisine, r.course, r.time].filter(Boolean).join(', '))}</span></span></a></li>`;
-  }).join('') || `<li class="none">${filter?.origin === 'family' && !q
+  $('#found').textContent = hits.length ? `${count(hits.length)} found` : 'No recipes found';
+
+  const row = (r, facts) => {
+    const b = homeBook(books, r), page = pageNo(b.recipes.indexOf(r) + 2);
+    return `<li><a class="toc hit" href="${toHash(b.id, r.id)}">${picture(r, 'toc-pic')}<span><strong>${esc(r.title)}</strong><small>${esc(facts.filter(Boolean).join(', '))}</small></span><i></i><b aria-label="page ${page}">${page}</b></a></li>`;
+  };
+  // Browsing a tab groups recipes by book. Searching keeps the best matches first.
+  const list = q
+    ? `<ul>${hits.map((r) => row(r, [r.cuisine, r.course, r.time])).join('')}</ul>`
+    : books.map((b) => {
+      const mine = b.recipes.filter((r) => hits.includes(r) && homeBook(books, r) === b);
+      return mine.length ? `<section class="${esc(b.color)}"><h3>${esc(b.name)}</h3><ul>${mine.map((r) => row(r, [r.course, r.time])).join('')}</ul></section>` : '';
+    }).join('');
+  const tab = filter?.course ? plural(filter.course) : filter?.origin === 'family' ? 'Family recipes' : filter?.origin === 'found' ? 'Good finds' : 'All recipes';
+  const title = !q ? tab : filter && !filter.all ? `“${q}” in ${tab}` : `“${q}”`;
+  const color = books.find((b) => b.course && b.course === filter?.course)?.color || 'rose';
+  const empty = filter?.origin === 'family' && !q
     ? 'No family recipes yet. Mark one as a family recipe when you add it, and it will show up here.'
-    : 'Nothing matches. Try an ingredient, like “chicken”, or clear the search to see the books.'}</li>`;
+    : 'Nothing matches. Try an ingredient, like “chicken”, or go back to the shelf to see the books.';
+  $('#results').className = color;
+  $('#results').innerHTML = `<div class="page"><p class="hits">${count(hits.length)}</p><h2>${esc(title)}</h2>${hits.length ? list : `<p class="none">${empty}</p>`}</div>`;
 }
 
 /* ---------- Pages ---------- */
@@ -271,7 +285,7 @@ $('#book').addEventListener('touchend', (e) => {
 $('#share').onclick = share;
 $('#q').oninput = drawResults;
 $('#search').onsubmit = (e) => { e.preventDefault(); $('#q').blur(); };
-$('#clear').onclick = () => { $('#q').value = ''; filter = null; for (const c of $('#chips').children) c.setAttribute('aria-pressed', 'false'); drawResults(); $('#q').focus(); };
+$('#clear').onclick = () => { $('#q').value = ''; filter = null; for (const c of $('#chips').children) c.setAttribute('aria-pressed', 'false'); drawResults(); scrollTo(0, 0); $('.spine')?.focus({ preventScroll: true }); };
 
 async function load(path) {
   const res = await fetch(path, { cache: 'no-cache' });
