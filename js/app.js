@@ -109,7 +109,7 @@ function drawChips() {
   const tools = usedTools();
   $('#chips').innerHTML = `<button type="button" class="chip" id="all" aria-pressed="false">All recipes</button>
     <button type="button" class="chip" id="family" aria-pressed="false"><svg class="heart" viewBox="-19 -18 38 38" aria-hidden="true"><path d="M0 19L-16 3q-8-10 1-18 9-6 15 3 6-9 15-3 9 8 1 18z"/></svg>Family recipes</button>` + (tools.length ? `
-    <span class="tool-pick"><select class="chip" id="tool" aria-label="Works in"><option value="" selected disabled hidden>Works in</option>${tools.map((t) => `<option>${esc(t)}</option>`).join('')}</select><button type="button" id="tool-clear" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>` : '');
+    <span class="tool-pick"><select class="chip" id="tool" aria-label="Works in"><option value="" selected disabled hidden>Works in</option>${tools.map((t) => `<option value="${esc(t)}">${toolIcon(t)}${esc(t)}</option>`).join('')}</select><button type="button" id="tool-clear" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>` : '');
   $('#all').onclick = () => setFilter(filter?.all ? null : { all: true });
   $('#family').onclick = () => setFilter({ tool: filter?.tool, origin: filter?.origin ? '' : 'family' });
   if (!tools.length) return;
