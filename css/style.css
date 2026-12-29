@@ -138,11 +138,10 @@ dt{font-size:14px;line-height:1.3}dd{margin:0;font-weight:700;line-height:1.3}
   #right .page{padding-bottom:52px}
   #left .no,.face .page:first-child:not(:last-child) .no{display:none}
   .front{padding-top:30px}.front-pic{width:210px}
-  .photo{height:auto;aspect-ratio:4/3}
+  .photo{height:320px}
   #leaf{left:0;width:100%;bottom:auto;height:calc(100vh - 80px)}
   .face,.face.back{border-radius:12px;box-shadow:none}
   .cover{height:calc(100vh - 80px)}
-  .ing{columns:1}
   .turnbar .btn{max-width:46vw}
 }
 @media(max-width:600px){
@@ -150,6 +149,7 @@ dt{font-size:14px;line-height:1.3}dd{margin:0;font-weight:700;line-height:1.3}
   .spine{width:76px;box-shadow:inset -7px 0 0 var(--d)}
   .spine-name{font-size:31px}.spine-name.mid{font-size:29px}.spine-name.long{font-size:21px}
   .d2{display:none}
+  .ing{columns:1}.photo{height:auto;aspect-ratio:4/3}
   .bar{gap:6px}.btn{padding:4px 13px;font-size:16px}
   #chips{gap:6px}.chip{padding:0 13px}
 }
