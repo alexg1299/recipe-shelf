@@ -1,67 +1,324 @@
 {
   "recipes": [
     {
-      "id": "enchiladas-verdes", "title": "Enchiladas verdes", "cuisine": "Mexican", "course": "Main", "origin": "found", "from": "", "link": "",
-      "serves": "4", "time": "50 min", "photo": "", "art": "enchiladas", "sample": true,
+      "id": "enchiladas-verdes",
+      "title": "Enchiladas verdes",
+      "cuisine": "Mexican",
+      "course": "Main",
+      "origin": "found",
+      "from": "",
+      "link": "",
+      "serves": "4",
+      "time": "50 min",
+      "photo": "",
+      "art": "enchiladas",
+      "sample": true,
       "note": "Tart, bright and very saucy. Rotisserie chicken makes this a weeknight dinner.",
-      "ingredients": ["Salsa verde:", "1 1/2 lb tomatillos, husked and rinsed", "2 serrano chiles", "1/2 white onion", "2 garlic cloves", "1/2 cup cilantro", "1 tsp salt", "Enchiladas:", "12 corn tortillas", "3 cups cooked shredded chicken", "3 tbsp vegetable oil", "1 cup crumbled queso fresco", "1/2 cup Mexican crema", "Sliced onion and cilantro, to finish"],
-      "steps": ["Simmer the tomatillos, chiles, onion and garlic in water until the tomatillos turn olive green, about 10 minutes.", "Drain, then blend with the cilantro and salt until smooth.", "Pour the salsa into a wide pan and simmer 8 minutes to thicken a little.", "Warm the tortillas in a lightly oiled skillet, a few seconds per side, so they bend without cracking.", "Dip each tortilla in salsa, fill with chicken and roll. Set seam side down in a dish.", "Spoon the rest of the hot salsa on top and finish with crema, queso fresco, onion and cilantro. Serve right away."]
+      "ingredients": [
+        "Salsa verde:",
+        "1 1/2 lb tomatillos, husked and rinsed",
+        "2 serrano chiles",
+        "1/2 white onion",
+        "2 garlic cloves",
+        "1/2 cup cilantro",
+        "1 tsp salt",
+        "Enchiladas:",
+        "12 corn tortillas",
+        "3 cups cooked shredded chicken",
+        "3 tbsp vegetable oil",
+        "1 cup crumbled queso fresco",
+        "1/2 cup Mexican crema",
+        "Sliced onion and cilantro, to finish"
+      ],
+      "steps": [
+        "Simmer the tomatillos, chiles, onion and garlic in water until the tomatillos turn olive green, about 10 minutes.",
+        "Drain, then blend with the cilantro and salt until smooth.",
+        "Pour the salsa into a wide pan and simmer 8 minutes to thicken a little.",
+        "Warm the tortillas in a lightly oiled skillet, a few seconds per side, so they bend without cracking.",
+        "Dip each tortilla in salsa, fill with chicken and roll. Set seam side down in a dish.",
+        "Spoon the rest of the hot salsa on top and finish with crema, queso fresco, onion and cilantro. Serve right away."
+      ]
     },
     {
-      "id": "arroz-rojo", "title": "Arroz rojo", "cuisine": "Mexican", "course": "Side", "origin": "found", "from": "", "link": "",
-      "serves": "6", "time": "40 min", "photo": "", "art": "redrice", "sample": true,
+      "id": "arroz-rojo",
+      "title": "Arroz rojo",
+      "cuisine": "Mexican",
+      "course": "Side",
+      "origin": "found",
+      "from": "",
+      "link": "",
+      "serves": "6",
+      "time": "40 min",
+      "photo": "",
+      "art": "redrice",
+      "sample": true,
       "note": "Toasting the rice first is what keeps every grain separate.",
-      "ingredients": ["1 1/2 cups long-grain white rice", "3 tbsp vegetable oil", "2 roma tomatoes", "1/4 white onion", "2 garlic cloves", "2 1/2 cups chicken broth", "1 tsp salt", "1/2 cup peas and diced carrot"],
-      "steps": ["Rinse the rice until the water runs clear, then drain it very well.", "Blend the tomatoes, onion and garlic until smooth.", "Heat the oil over medium heat and stir the rice until golden, 6 to 8 minutes.", "Pour in the tomato mixture and cook until it darkens, about 3 minutes.", "Add the broth, salt and vegetables. Bring to a boil, cover and cook on low for 18 minutes.", "Take off the heat, rest 10 minutes with the lid on, then fluff with a fork."]
+      "ingredients": [
+        "1 1/2 cups long-grain white rice",
+        "3 tbsp vegetable oil",
+        "2 roma tomatoes",
+        "1/4 white onion",
+        "2 garlic cloves",
+        "2 1/2 cups chicken broth",
+        "1 tsp salt",
+        "1/2 cup peas and diced carrot"
+      ],
+      "steps": [
+        "Rinse the rice until the water runs clear, then drain it very well.",
+        "Blend the tomatoes, onion and garlic until smooth.",
+        "Heat the oil over medium heat and stir the rice until golden, 6 to 8 minutes.",
+        "Pour in the tomato mixture and cook until it darkens, about 3 minutes.",
+        "Add the broth, salt and vegetables. Bring to a boil, cover and cook on low for 18 minutes.",
+        "Take off the heat, rest 10 minutes with the lid on, then fluff with a fork."
+      ]
     },
     {
-      "id": "arroz-con-leche", "title": "Arroz con leche", "cuisine": "Mexican", "course": "Dessert", "origin": "found", "from": "", "link": "",
-      "serves": "6", "time": "45 min", "photo": "", "art": "ricepudding", "sample": true,
+      "id": "arroz-con-leche",
+      "title": "Arroz con leche",
+      "cuisine": "Mexican",
+      "course": "Dessert",
+      "origin": "found",
+      "from": "",
+      "link": "",
+      "serves": "6",
+      "time": "45 min",
+      "photo": "",
+      "art": "ricepudding",
+      "sample": true,
       "note": "Good warm from the pot and even better cold the next morning.",
-      "ingredients": ["1 cup long-grain white rice", "2 cups water", "1 cinnamon stick", "4 cups whole milk", "1 can (14 oz) sweetened condensed milk", "1/2 cup raisins", "1 tsp vanilla", "Ground cinnamon, to finish"],
-      "steps": ["Simmer the rice, water and cinnamon stick, covered, until the water is absorbed, about 15 minutes.", "Stir in the milk and cook over low heat for 15 minutes, stirring often so it doesn't catch.", "Add the condensed milk and raisins and cook 10 minutes more, until creamy. It thickens as it cools.", "Take out the cinnamon stick, stir in the vanilla and dust with cinnamon."]
+      "ingredients": [
+        "1 cup long-grain white rice",
+        "2 cups water",
+        "1 cinnamon stick",
+        "4 cups whole milk",
+        "1 can (14 oz) sweetened condensed milk",
+        "1/2 cup raisins",
+        "1 tsp vanilla",
+        "Ground cinnamon, to finish"
+      ],
+      "steps": [
+        "Simmer the rice, water and cinnamon stick, covered, until the water is absorbed, about 15 minutes.",
+        "Stir in the milk and cook over low heat for 15 minutes, stirring often so it doesn't catch.",
+        "Add the condensed milk and raisins and cook 10 minutes more, until creamy. It thickens as it cools.",
+        "Take out the cinnamon stick, stir in the vanilla and dust with cinnamon."
+      ]
     },
     {
-      "id": "chicken-adobo", "title": "Chicken adobo", "cuisine": "Filipino", "course": "Main", "origin": "found", "from": "", "link": "",
-      "serves": "4", "time": "1 hr", "photo": "", "art": "adobo", "sample": true,
+      "id": "chicken-adobo",
+      "title": "Chicken adobo",
+      "cuisine": "Filipino",
+      "course": "Main",
+      "origin": "found",
+      "from": "",
+      "link": "",
+      "serves": "4",
+      "time": "1 hr",
+      "photo": "photos/sample-adobo.jpg",
+      "art": "adobo",
+      "sample": true,
       "note": "Every house makes it differently. Let the vinegar boil before you stir so the sharpness cooks off.",
-      "ingredients": ["2 lb bone-in chicken thighs and drumsticks", "1/2 cup soy sauce", "1/2 cup cane or white vinegar", "1 head garlic, crushed", "3 bay leaves", "1 tsp whole black peppercorns", "1 cup water", "1 tbsp brown sugar", "2 tbsp vegetable oil", "Steamed rice, to serve"],
-      "steps": ["Marinate the chicken in the soy sauce and half the garlic in the fridge for 30 minutes.", "Heat the oil and brown the chicken on both sides. Add the rest of the garlic for the last minute.", "Add the marinade, water, bay leaves and peppercorns. Pour in the vinegar and let it boil for 3 minutes without stirring.", "Cover and simmer 30 minutes, until the chicken is tender and reaches 165°F.", "Uncover, stir in the sugar and cook until the sauce is glossy, about 10 minutes. Serve over rice."]
+      "ingredients": [
+        "2 lb bone-in chicken thighs and drumsticks",
+        "1/2 cup soy sauce",
+        "1/2 cup cane or white vinegar",
+        "1 head garlic, crushed",
+        "3 bay leaves",
+        "1 tsp whole black peppercorns",
+        "1 cup water",
+        "1 tbsp brown sugar",
+        "2 tbsp vegetable oil",
+        "Steamed rice, to serve"
+      ],
+      "steps": [
+        "Marinate the chicken in the soy sauce and half the garlic in the fridge for 30 minutes.",
+        "Heat the oil and brown the chicken on both sides. Add the rest of the garlic for the last minute.",
+        "Add the marinade, water, bay leaves and peppercorns. Pour in the vinegar and let it boil for 3 minutes without stirring.",
+        "Cover and simmer 30 minutes, until the chicken is tender and reaches 165°F.",
+        "Uncover, stir in the sugar and cook until the sauce is glossy, about 10 minutes. Serve over rice."
+      ],
+      "photos": [
+        {
+          "src": "photos/sample-adobo.jpg",
+          "caption": "Your photo goes here"
+        },
+        {
+          "src": "photos/sample-rice.jpg",
+          "caption": "You can add up to four"
+        },
+        {
+          "src": "photos/sample-card.jpg",
+          "caption": "A handwritten card works too"
+        }
+      ]
     },
     {
-      "id": "pancit-bihon", "title": "Pancit bihon", "cuisine": "Filipino", "course": "Main", "origin": "found", "from": "", "link": "",
-      "serves": "6", "time": "40 min", "photo": "", "art": "noodles", "sample": true,
+      "id": "pancit-bihon",
+      "title": "Pancit bihon",
+      "cuisine": "Filipino",
+      "course": "Main",
+      "origin": "found",
+      "from": "",
+      "link": "",
+      "serves": "6",
+      "time": "40 min",
+      "photo": "",
+      "art": "noodles",
+      "sample": true,
       "note": "Birthday noodles for a long life, so don't cut them.",
-      "ingredients": ["8 oz bihon (thin rice noodles)", "1/2 lb chicken thigh, thinly sliced", "2 tbsp vegetable oil", "1 onion, sliced", "4 garlic cloves, minced", "2 carrots, cut in matchsticks", "2 cups shredded cabbage", "1 cup green beans, sliced", "2 1/2 cups chicken broth", "1/4 cup soy sauce", "Black pepper", "Calamansi or lemon wedges"],
-      "steps": ["Soak the noodles in warm water for 10 minutes, then drain.", "Cook the onion and garlic in the oil until soft. Add the chicken and cook through.", "Add the carrots and green beans, then the cabbage. Stir-fry 3 minutes and scoop everything onto a plate.", "Pour the broth and soy sauce into the pan and bring to a boil. Add the noodles and toss until they soak up the liquid.", "Return the vegetables and chicken, toss, and season with pepper. Serve with calamansi."]
+      "ingredients": [
+        "8 oz bihon (thin rice noodles)",
+        "1/2 lb chicken thigh, thinly sliced",
+        "2 tbsp vegetable oil",
+        "1 onion, sliced",
+        "4 garlic cloves, minced",
+        "2 carrots, cut in matchsticks",
+        "2 cups shredded cabbage",
+        "1 cup green beans, sliced",
+        "2 1/2 cups chicken broth",
+        "1/4 cup soy sauce",
+        "Black pepper",
+        "Calamansi or lemon wedges"
+      ],
+      "steps": [
+        "Soak the noodles in warm water for 10 minutes, then drain.",
+        "Cook the onion and garlic in the oil until soft. Add the chicken and cook through.",
+        "Add the carrots and green beans, then the cabbage. Stir-fry 3 minutes and scoop everything onto a plate.",
+        "Pour the broth and soy sauce into the pan and bring to a boil. Add the noodles and toss until they soak up the liquid.",
+        "Return the vegetables and chicken, toss, and season with pepper. Serve with calamansi."
+      ]
     },
     {
-      "id": "leche-flan", "title": "Leche flan", "cuisine": "Filipino", "course": "Dessert", "origin": "found", "from": "", "link": "",
-      "serves": "8", "time": "1 hr, plus chilling", "photo": "", "art": "flan", "sample": true,
+      "id": "leche-flan",
+      "title": "Leche flan",
+      "cuisine": "Filipino",
+      "course": "Dessert",
+      "origin": "found",
+      "from": "",
+      "link": "",
+      "serves": "8",
+      "time": "1 hr, plus chilling",
+      "photo": "",
+      "art": "flan",
+      "sample": true,
       "note": "Stir gently instead of whisking. Fewer bubbles means a smoother flan.",
-      "ingredients": ["3/4 cup sugar", "3 tbsp water", "10 egg yolks", "1 can (14 oz) sweetened condensed milk", "1 can (12 oz) evaporated milk", "1 tsp vanilla"],
-      "steps": ["Melt the sugar and water over medium heat until amber. Carefully pour into a llanera or loaf pan and tilt to coat. The caramel is extremely hot.", "Gently stir the yolks, both milks and vanilla until combined.", "Strain the mixture into the pan and cover tightly with foil.", "Steam over gently simmering water for 35 to 45 minutes, until set with a slight wobble in the middle.", "Cool, then chill at least 4 hours. Run a knife around the edge and flip onto a plate."]
+      "ingredients": [
+        "3/4 cup sugar",
+        "3 tbsp water",
+        "10 egg yolks",
+        "1 can (14 oz) sweetened condensed milk",
+        "1 can (12 oz) evaporated milk",
+        "1 tsp vanilla"
+      ],
+      "steps": [
+        "Melt the sugar and water over medium heat until amber. Carefully pour into a llanera or loaf pan and tilt to coat. The caramel is extremely hot.",
+        "Gently stir the yolks, both milks and vanilla until combined.",
+        "Strain the mixture into the pan and cover tightly with foil.",
+        "Steam over gently simmering water for 35 to 45 minutes, until set with a slight wobble in the middle.",
+        "Cool, then chill at least 4 hours. Run a knife around the edge and flip onto a plate."
+      ]
     },
     {
-      "id": "baked-mac-and-cheese", "title": "Baked mac and cheese", "cuisine": "American", "course": "Main", "origin": "found", "from": "", "link": "",
-      "serves": "8", "time": "50 min", "photo": "", "art": "mac", "sample": true,
+      "id": "baked-mac-and-cheese",
+      "title": "Baked mac and cheese",
+      "cuisine": "American",
+      "course": "Main",
+      "origin": "found",
+      "from": "",
+      "link": "",
+      "serves": "8",
+      "time": "50 min",
+      "photo": "",
+      "art": "mac",
+      "sample": true,
       "note": "Grate the cheese yourself. The bagged kind doesn't melt as smoothly.",
-      "ingredients": ["1 lb elbow macaroni", "6 tbsp butter", "1/3 cup flour", "4 cups whole milk, warmed", "1 tsp dry mustard", "1 tsp salt", "4 cups grated sharp cheddar", "1 cup grated Monterey Jack", "Topping:", "1 cup panko", "2 tbsp melted butter"],
-      "steps": ["Heat the oven to 375°F and butter a 9 x 13 inch dish.", "Boil the macaroni 2 minutes less than the package says, then drain.", "Melt the butter, whisk in the flour and cook 1 minute. Slowly whisk in the milk and simmer until thick, about 5 minutes.", "Off the heat, stir in the mustard, salt and all the cheese but one handful.", "Fold in the macaroni and pour into the dish. Top with the last of the cheese and the buttered panko.", "Bake 25 minutes, until bubbling and golden."]
+      "ingredients": [
+        "1 lb elbow macaroni",
+        "6 tbsp butter",
+        "1/3 cup flour",
+        "4 cups whole milk, warmed",
+        "1 tsp dry mustard",
+        "1 tsp salt",
+        "4 cups grated sharp cheddar",
+        "1 cup grated Monterey Jack",
+        "Topping:",
+        "1 cup panko",
+        "2 tbsp melted butter"
+      ],
+      "steps": [
+        "Heat the oven to 375°F and butter a 9 x 13 inch dish.",
+        "Boil the macaroni 2 minutes less than the package says, then drain.",
+        "Melt the butter, whisk in the flour and cook 1 minute. Slowly whisk in the milk and simmer until thick, about 5 minutes.",
+        "Off the heat, stir in the mustard, salt and all the cheese but one handful.",
+        "Fold in the macaroni and pour into the dish. Top with the last of the cheese and the buttered panko.",
+        "Bake 25 minutes, until bubbling and golden."
+      ]
     },
     {
-      "id": "skillet-cornbread", "title": "Skillet cornbread", "cuisine": "American", "course": "Side", "origin": "found", "from": "", "link": "",
-      "serves": "8", "time": "35 min", "photo": "", "art": "cornbread", "sample": true,
+      "id": "skillet-cornbread",
+      "title": "Skillet cornbread",
+      "cuisine": "American",
+      "course": "Side",
+      "origin": "found",
+      "from": "",
+      "link": "",
+      "serves": "8",
+      "time": "35 min",
+      "photo": "",
+      "art": "cornbread",
+      "sample": true,
       "note": "A hot skillet gives it the crisp edge.",
-      "ingredients": ["1 1/4 cups cornmeal", "3/4 cup flour", "2 tbsp sugar", "2 tsp baking powder", "1/2 tsp baking soda", "1 tsp salt", "1 1/2 cups buttermilk", "2 eggs", "6 tbsp butter"],
-      "steps": ["Put a 10 inch cast-iron skillet in the oven and heat to 425°F.", "Whisk the dry ingredients in one bowl and the buttermilk and eggs in another.", "Melt the butter in the hot skillet, swirl, then pour most of it into the buttermilk.", "Stir wet into dry until just combined. A few lumps are fine.", "Pour into the hot skillet and bake 18 to 22 minutes, until a toothpick comes out clean."]
+      "ingredients": [
+        "1 1/4 cups cornmeal",
+        "3/4 cup flour",
+        "2 tbsp sugar",
+        "2 tsp baking powder",
+        "1/2 tsp baking soda",
+        "1 tsp salt",
+        "1 1/2 cups buttermilk",
+        "2 eggs",
+        "6 tbsp butter"
+      ],
+      "steps": [
+        "Put a 10 inch cast-iron skillet in the oven and heat to 425°F.",
+        "Whisk the dry ingredients in one bowl and the buttermilk and eggs in another.",
+        "Melt the butter in the hot skillet, swirl, then pour most of it into the buttermilk.",
+        "Stir wet into dry until just combined. A few lumps are fine.",
+        "Pour into the hot skillet and bake 18 to 22 minutes, until a toothpick comes out clean."
+      ]
     },
     {
-      "id": "chocolate-chip-cookies", "title": "Chocolate chip cookies", "cuisine": "American", "course": "Dessert", "origin": "found", "from": "", "link": "",
-      "serves": "24 cookies", "time": "30 min", "photo": "", "art": "cookies", "sample": true,
+      "id": "chocolate-chip-cookies",
+      "title": "Chocolate chip cookies",
+      "cuisine": "American",
+      "course": "Dessert",
+      "origin": "found",
+      "from": "",
+      "link": "",
+      "serves": "24 cookies",
+      "time": "30 min",
+      "photo": "",
+      "art": "cookies",
+      "sample": true,
       "note": "Take them out while the middles still look a little underdone.",
-      "ingredients": ["2 1/4 cups flour", "1 tsp baking soda", "1 tsp salt", "1 cup soft butter", "3/4 cup brown sugar", "3/4 cup white sugar", "2 eggs", "2 tsp vanilla", "2 cups chocolate chips"],
-      "steps": ["Heat the oven to 375°F and line two baking sheets.", "Mix the flour, baking soda and salt in a small bowl.", "Beat the butter and both sugars until fluffy, about 3 minutes. Beat in the eggs and vanilla.", "Stir in the flour mixture, then the chocolate chips.", "Scoop onto the sheets, leaving 2 inches between them, and bake 9 to 11 minutes.", "Cool 5 minutes on the sheet before moving."]
+      "ingredients": [
+        "2 1/4 cups flour",
+        "1 tsp baking soda",
+        "1 tsp salt",
+        "1 cup soft butter",
+        "3/4 cup brown sugar",
+        "3/4 cup white sugar",
+        "2 eggs",
+        "2 tsp vanilla",
+        "2 cups chocolate chips"
+      ],
+      "steps": [
+        "Heat the oven to 375°F and line two baking sheets.",
+        "Mix the flour, baking soda and salt in a small bowl.",
+        "Beat the butter and both sugars until fluffy, about 3 minutes. Beat in the eggs and vanilla.",
+        "Stir in the flour mixture, then the chocolate chips.",
+        "Scoop onto the sheets, leaving 2 inches between them, and bake 9 to 11 minutes.",
+        "Cool 5 minutes on the sheet before moving."
+      ]
     }
   ]
 }

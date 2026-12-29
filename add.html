@@ -42,15 +42,17 @@
   <form id="recipe" class="panel ube">
     <label>Recipe name <input id="title" required maxlength="90"></label>
 
-    <div class="photo-row">
-      <div id="preview"></div>
-      <div>
-        <label for="photo">Photo</label>
-        <input id="photo" type="file" accept="image/*">
-        <button id="no-photo" class="text" type="button" hidden>Remove photo</button>
-        <label id="art-label">No photo? Pick a drawing <select id="art"></select></label>
+    <fieldset class="photos">
+      <legend>Photos</legend>
+      <p class="hint" id="photo-hint">Add up to 4: the dish, a handwritten recipe card, the cook. The thumbnail goes on top, and it’s the one shown in contents, searches and the picture frames.</p>
+      <ul id="shots"></ul>
+      <div class="photo-row" id="no-shots">
+        <div id="preview"></div>
+        <label>No photos yet? Pick a drawing <select id="art"></select></label>
       </div>
-    </div>
+      <input id="photo" type="file" accept="image/*" multiple aria-label="Add photos" aria-describedby="photo-hint">
+      <p id="photo-msg" class="msg" role="status"></p>
+    </fieldset>
 
     <div class="two">
       <div><label>Cuisine <select id="cuisine-pick" required aria-describedby="cuisine-hint"></select></label>

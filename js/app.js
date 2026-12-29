@@ -1,4 +1,4 @@
-import { COURSES, buildBooks, esc, fromHash, homeBook, safeLink, search, sections, toHash } from './lib.js';
+import { COURSES, buildBooks, esc, fromHash, homeBook, photosOf, safeLink, search, sections, toHash } from './lib.js';
 import { stepsWithAmounts } from './amounts.js';
 import { keepAwake, onAwakeChange } from './awake.js';
 import { bowls, crock, dish, pattern, plant } from './art.js';
@@ -22,13 +22,24 @@ const picture = (r, cls = '') => r.photo
 const count = (n, word = 'recipe') => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /* ---------- Shelf ---------- */
+// Two picture frames show different dishes each visit: real photos once two recipes have them.
+function frames() {
+  const real = recipes.filter((r) => r.photo);
+  const pool = [...(real.length > 1 ? real : recipes)];
+  return ['f1 rose', 'f2 sky'].map((look) => {
+    const [r] = pool.splice(Math.floor(Math.random() * pool.length), 1);
+    if (!r) return '';
+    return `<a class="decor frame ${look}" href="${toHash(homeBook(books, r).id, r.id)}" aria-label="Open ${esc(r.title)}" title="${esc(r.title)}">${picture(r, 'frame-pic')}</a>`;
+  }).join('');
+}
+
 function drawShelf() {
   $('#shelf').innerHTML = `<div class="books"><div class="decor d1">${bowls}</div>` + books.map((b, i) => `
     <a class="spine ${esc(b.color)}" href="${toHash(b.id)}" style="--h:${[286, 304, 274, 296][i % 4]}px" aria-label="Open the ${esc(b.name)} book, ${count(b.recipes.length)}">
       ${pattern(b.pattern, 100, 300, 40)}
       <span class="spine-name${b.name.length > 11 ? ' long' : b.name.length > 7 ? ' mid' : ''}">${esc(b.name)}</span>
       <span class="spine-count">${b.recipes.length}</span>
-    </a>`).join('') + `<div class="decor d2">${crock}</div><div class="decor d3">${plant}</div></div><div class="trinkets"></div>`;
+    </a>`).join('') + `<div class="decor d2">${crock}</div><div class="decor d3">${plant}</div>${frames()}</div><div class="trinkets"></div>`;
   new ResizeObserver(fitDecor).observe($('#shelf'));
 }
 
@@ -39,14 +50,20 @@ function fitDecor() {
   const width = $('#shelf').clientWidth;
   if (!width || width === fitted) return;
   fitted = width;
-  const row = $('.books'), [d1, d2, d3] = ['.d1', '.d2', '.d3'].map($);
-  row.prepend(d1); row.append(d2, d3);
-  const bottom = (el) => el.getBoundingClientRect().bottom;
-  if (Math.abs(bottom(d1) - bottom(d3)) > 2) $('.trinkets').append(d1, d2, d3);
+  const row = $('.books'), [d1, ...rest] = document.querySelectorAll('.decor');
+  const last = rest.at(-1), bottom = (el) => el.getBoundingClientRect().bottom;
+  const fits = (end) => Math.abs(bottom(d1) - bottom(end)) < 20; // the round frame sits a little higher
+  row.prepend(d1); row.append(...rest);
+  last.hidden = false;
+  if (fits(last)) return;
+  last.hidden = true; // one frame may fit where two don't
+  if (fits(rest.at(-2))) return;
+  last.hidden = false;
+  $('.trinkets').append(d1, ...rest);
 }
 
 // Decorations sway under the mouse and toss when clicked or tapped.
-const decorOf = (e) => e.target.closest?.('.decor');
+const decorOf = (e) => e.target.closest?.('.decor:not(.frame)');
 $('#shelf').addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') decorOf(e)?.classList.add('dance'); });
 $('#shelf').addEventListener('click', (e) => { if (!calm.matches) decorOf(e)?.classList.add('toss'); });
 // Finish the sway before stopping, so nothing snaps back.
@@ -119,6 +136,17 @@ function cover(b) {
   return `<div class="cover ${esc(b.color)}">${pattern(b.pattern, 560, 700, 56)}<div class="plate"><span>${esc(b.name)}</span><small>${count(b.recipes.length)}</small></div></div>`;
 }
 
+// Photos are a little stack of taped-in prints: one on top, the rest peeking out.
+function prints(r) {
+  const list = photosOf(r), n = list.length;
+  if (!n) return `<div class="prints"><div class="print" data-pos="0"><div class="shot">${dish(r)}</div></div></div>`;
+  const top = Math.max(0, list.findIndex((p) => p.src === r.photo));
+  return `<div class="prints" data-top="${top}">${list.map((p, i) => {
+    const pos = (i - top + n) % n;
+    return `<button type="button" class="print" data-pos="${pos}"${pos ? ' tabindex="-1" aria-hidden="true"' : ''} aria-label="See the whole photo${p.caption ? `: ${esc(p.caption)}` : ''}"><img class="shot" src="${esc(p.src)}" alt=""><span class="cap">${esc(p.caption || '')}</span></button>`;
+  }).join('')}${n > 1 ? `<button type="button" class="flip" aria-label="Next photo"><span>${top + 1} of ${n}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>` : ''}</div>`;
+}
+
 function spread(b, i) {
   if (i === 0) return { left: '', right: cover(b) };
   if (i === 1) {
@@ -139,7 +167,7 @@ function spread(b, i) {
   const link = safeLink(r.link);
   const from = r.sample ? 'Sample recipe' : r.origin === 'family' ? `Family recipe${r.from ? ` from ${esc(r.from)}` : ''}` : r.from ? `Found: ${esc(r.from)}` : link ? 'A good find' : '';
   return {
-    left: `<div class="page recipe-left">${picture(r, 'photo')}<h2 tabindex="-1">${esc(r.title)}</h2>
+    left: `<div class="page recipe-left">${prints(r)}<h2 tabindex="-1">${esc(r.title)}</h2>
       <dl>${[['Serves', r.serves], ['Time', r.time], ['Course', r.course]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       ${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}
       ${from || link ? `<p class="from">${from ? `<span class="tag">${from}</span>` : ''}${link ? ` <a href="${esc(link)}" target="_blank" rel="noopener noreferrer">See the original</a>` : ''}</p>` : ''}
@@ -204,6 +232,48 @@ function drawNav() {
   document.title = `${r ? r.title : open.name} | ${site.name}`;
 }
 
+/* ---------- Photos ---------- */
+function flipPhoto(pile, step) {
+  const all = [...pile.querySelectorAll('.print')], n = all.length;
+  if (n < 2) return;
+  const old = all[pile.dataset.top], top = (Number(pile.dataset.top) + step + n) % n;
+  const was = getComputedStyle(old).transform;
+  pile.dataset.top = top;
+  all.forEach((el, i) => {
+    const pos = (i - top + n) % n;
+    el.dataset.pos = pos; el.tabIndex = pos ? -1 : 0;
+    if (pos) el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden');
+  });
+  pile.querySelector('.flip span').textContent = `${top + 1} of ${n}`;
+  if (!calm.matches) old.animate([
+    { transform: was, zIndex: 9 },
+    { transform: `translateX(${step > 0 ? -38 : 38}%) rotate(${step > 0 ? -9 : 9}deg)`, zIndex: 9, offset: 0.5 },
+    { transform: `translateX(${step > 0 ? -38 : 38}%) rotate(${step > 0 ? -9 : 9}deg)`, zIndex: 0, offset: 0.501 },
+    { zIndex: 0 },
+  ], { duration: 420, easing: 'ease-in-out' });
+  $('#where').textContent = `Photo ${top + 1} of ${n}`;
+}
+let big = [], bigAt = 0;
+function showBig(i) {
+  bigAt = (i + big.length) % big.length;
+  $('#big').src = big[bigAt].src;
+  $('#big').alt = big[bigAt].caption || 'Recipe photo';
+  $('#big-cap').textContent = big[bigAt].caption || '';
+  $('#big-no').textContent = big.length > 1 ? `${bigAt + 1} of ${big.length}` : '';
+  for (const id of ['#big-prev', '#big-next']) $(id).hidden = big.length < 2;
+}
+$('#big-prev').onclick = () => showBig(bigAt - 1);
+$('#big-next').onclick = () => showBig(bigAt + 1);
+$('#big-close').onclick = () => $('#viewer').close();
+$('#viewer').onclick = (e) => { if (e.target === $('#viewer')) $('#viewer').close(); };
+$('#book').addEventListener('click', (e) => {
+  const pile = e.target.closest('.prints');
+  if (!pile || !open) return;
+  const print = e.target.closest('button.print');
+  if (e.target.closest('.flip') || (print && print.dataset.pos !== '0')) return flipPhoto(pile, 1);
+  if (print) { big = photosOf(open.recipes[at - 2]); showBig(Number(pile.dataset.top)); $('#viewer').showModal(); }
+});
+
 /* ---------- Cooking settings, remembered on this device ---------- */
 let awakeNote = '';
 function showPrefs() {
@@ -232,6 +302,7 @@ let cameFrom = 0;
 function route() {
   const { book, recipe } = fromHash(location.hash);
   const b = books.find((x) => x.id === book);
+  $('#viewer').close();
   if (!b) {
     if (flight) { flight.cancel(); flight = null; $('#leaf').hidden = true; }
     const was = open;
@@ -270,6 +341,11 @@ async function share() {
 }
 
 addEventListener('keydown', (e) => {
+  if ($('#viewer').open) {
+    if (e.key === 'ArrowRight') showBig(bigAt + 1);
+    if (e.key === 'ArrowLeft') showBig(bigAt - 1);
+    return;
+  }
   if (!open || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === 'ArrowRight' && !$('#next').hidden) $('#next').click();
   if (e.key === 'ArrowLeft' && !$('#prev').hidden) $('#prev').click();
@@ -281,6 +357,8 @@ $('#book').addEventListener('touchend', (e) => {
   if (sx == null) return;
   const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
   if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) * 0.6) return;
+  const pile = e.target.closest?.('.prints');
+  if (pile?.querySelector('.flip')) return flipPhoto(pile, dx < 0 ? 1 : -1); // on a stack, swipe through photos
   const b = dx < 0 ? $('#next') : $('#prev');
   if (!b.hidden) b.click();
 }, { passive: true });

@@ -26,6 +26,10 @@ export function safeLink(url) {
   } catch { return ''; }
 }
 
+// A recipe holds up to 4 photos: [{ src, caption }]. `photo` is the one used as the thumbnail.
+export const MAX_PHOTOS = 4;
+export const photosOf = (r) => (r?.photos?.length ? r.photos : r?.photo ? [{ src: r.photo, caption: '' }] : []);
+
 const courseRank = (c) => { const i = COURSES.indexOf(c); return i < 0 ? 99 : i; };
 
 // A book is a cuisine or a course, so one recipe can sit in two books.

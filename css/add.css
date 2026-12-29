@@ -14,6 +14,11 @@ details[open] summary::after{transform:rotate(-135deg)}
 fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 24px}legend{padding:0}
 .panel .pick{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500}
 .pick input{width:22px;height:22px;accent-color:var(--pink)}
+.photos{display:grid;gap:12px}
+#shots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:14px}#shots:empty{display:none}
+#shots li{border:2px solid var(--c);border-radius:14px;padding:10px}
+#shots img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:8px}
+#shots .bar{justify-content:space-between;margin-top:6px}
 .photo-row{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:center}
 #preview{aspect-ratio:4/3;border-radius:14px;overflow:hidden}#preview img{width:100%;height:100%;object-fit:cover;display:block}
 #photo{margin:6px 0;max-width:100%}#photo::file-selector-button{min-height:44px;border:0;border-radius:22px;padding:0 18px;margin-right:10px;background:var(--c);color:var(--ink);font-weight:700;cursor:pointer}

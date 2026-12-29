@@ -1,4 +1,4 @@
-import { COURSES, buildBooks, esc, homeBook, safeLink, slug, toHash, toIngredients, toSteps, uniqueId } from './lib.js';
+import { COURSES, MAX_PHOTOS, buildBooks, esc, homeBook, photosOf, safeLink, slug, toHash, toIngredients, toSteps, uniqueId } from './lib.js';
 import { DISH_NAMES, dish } from './art.js';
 import { Repo, toBase64 } from './github.js';
 
@@ -14,8 +14,8 @@ const store = {
 
 let recipes = [], site = { books: [] };
 let editing = null;      // the recipe being changed
-let photo = null;        // { bytes, url } for a newly picked photo
-let keepPhoto = '';      // the photo already saved on the recipe
+let shots = [];          // up to 4 photos
+let thumb = null;        // the one in `shots` used as the thumbnail
 let conn = store.get(KEY);
 
 const say = (id, text, bad = false) => { $(id).textContent = text; $(id).classList.toggle('bad', bad); };
@@ -44,15 +44,37 @@ $('connect-form').onsubmit = async (e) => {
 };
 $('forget').onclick = () => { conn = null; store.drop(KEY); showConnection(); say('connect-msg', 'Disconnected. You can also delete the key on GitHub.'); };
 
-/* Photo */
-function drawPreview() {
-  const src = photo?.url || keepPhoto;
-  $('preview').innerHTML = src ? `<img src="${esc(src)}" alt="Your photo">` : dish({ art: $('art').value, course: $('course').value });
-  $('no-photo').hidden = !src;
-  $('art-label').hidden = !!src;
+/* Photos */
+// Each is { src, caption } once saved, or { url, bytes, caption } when newly picked.
+function drawPreview() { $('preview').innerHTML = dish({ art: $('art').value, course: $('course').value }); }
+function drawShots() {
+  $('shots').innerHTML = shots.map((p, i) => `<li data-i="${i}"><img src="${esc(p.url || p.src)}" alt="Photo ${i + 1}">
+    <label>Caption (optional) <input id="cap-${i}" maxlength="60" value="${esc(p.caption)}"></label>
+    <div class="bar"><label class="pick"><input type="radio" name="thumb" id="thumb-${i}"${p === thumb ? ' checked' : ''}> Thumbnail</label><button type="button" class="btn" aria-label="Remove photo ${i + 1}">Remove</button></div></li>`).join('');
+  $('no-shots').hidden = shots.length > 0;
+  $('photo').hidden = shots.length >= MAX_PHOTOS;
 }
-function dropPhoto() { if (photo) URL.revokeObjectURL(photo.url); photo = null; keepPhoto = ''; $('photo').value = ''; drawPreview(); }
-$('no-photo').onclick = dropPhoto;
+function setShots(list, thumbSrc) {
+  for (const p of shots) if (p.url) URL.revokeObjectURL(p.url);
+  shots = list.map((p) => ({ src: p.src, caption: p.caption || '' }));
+  thumb = shots.find((p) => p.src === thumbSrc) || shots[0] || null;
+  $('photo').value = ''; say('photo-msg', '');
+  drawShots();
+}
+const shotOf = (el) => shots[el.closest('li').dataset.i];
+$('shots').addEventListener('input', (e) => {
+  if (e.target.name === 'thumb') thumb = shotOf(e.target);
+  else shotOf(e.target).caption = e.target.value;
+});
+$('shots').onclick = (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const p = shotOf(b);
+  if (p.url) URL.revokeObjectURL(p.url);
+  shots = shots.filter((x) => x !== p);
+  if (thumb === p) thumb = shots[0] || null;
+  say('photo-msg', ''); drawShots(); drawPreview();
+};
 
 // Redrawing shrinks big phone photos and leaves out their hidden location data.
 async function shrink(file) {
@@ -72,14 +94,22 @@ async function shrink(file) {
   } finally { URL.revokeObjectURL(url); }
 }
 $('photo').onchange = async () => {
-  const file = $('photo').files[0];
-  if (!file) return;
-  try {
-    const next = await shrink(file);
-    if (photo) URL.revokeObjectURL(photo.url);
-    photo = next; say('save-msg', '');
-  } catch { $('photo').value = ''; say('save-msg', 'This browser can’t open that photo. Save it as a JPG or PNG and pick it again.', true); }
-  drawPreview();
+  const picked = [...$('photo').files], room = MAX_PHOTOS - shots.length, into = shots;
+  let bad = 0;
+  $('save').disabled = true;
+  say('photo-msg', picked.length ? 'Getting the photos ready...' : '');
+  for (const file of picked.slice(0, room)) {
+    try { into.push({ ...(await shrink(file)), caption: '' }); } catch { bad++; }
+  }
+  $('save').disabled = false;
+  if (into !== shots) return; // another recipe was opened meanwhile
+  thumb ||= shots[0] || null;
+  $('photo').value = '';
+  const notes = [];
+  if (picked.length > room) notes.push(`A recipe holds ${MAX_PHOTOS} photos, so the extra ones were left out.`);
+  if (bad) notes.push('This browser can’t open one of those photos. Save it as a JPG or PNG and pick it again.');
+  say('photo-msg', notes.join(' '), notes.length > 0);
+  drawShots();
 };
 
 /* Form */
@@ -90,8 +120,7 @@ function fill(r = {}) {
   for (const f of FIELDS) $(f).value = Array.isArray(r[f]) ? r[f].join('\n') : r[f] || '';
   if (!$('course').value) $('course').value = 'Main';
   $(r.origin === 'found' ? 'o-found' : 'o-family').checked = true;
-  if (photo) URL.revokeObjectURL(photo.url);
-  photo = null; $('photo').value = ''; keepPhoto = r.photo || '';
+  setShots(photosOf(r), r.photo);
   drawOrigin(); drawPreview(); syncCuisine();
 }
 function start(r) {
@@ -118,16 +147,16 @@ $('recipe').onsubmit = async (e) => {
   const repo = new Repo(conn), old = editing;
   $('save').disabled = true;
   try {
-    entry.photo = keepPhoto;
-    if (photo) {
-      say('save-msg', 'Uploading the photo...');
-      if (!photo.path) { // already set when an earlier try got this far
-        const path = `photos/${slug(v.title)}-${Date.now().toString(36)}.jpg`;
-        await repo.write(path, toBase64(photo.bytes), `Add photo for ${v.title}`);
-        photo.path = path;
-      }
-      entry.photo = photo.path;
+    const list = [...shots], top = thumb;
+    for (const [i, p] of list.entries()) {
+      if (p.src) continue; // already on GitHub, maybe from an earlier try
+      say('save-msg', `Uploading photo ${i + 1} of ${list.length}...`);
+      const path = `photos/${slug(v.title)}-${Date.now().toString(36)}${i}.jpg`;
+      await repo.write(path, toBase64(p.bytes), `Add photo for ${v.title}`);
+      p.src = path;
     }
+    entry.photos = list.map((p) => ({ src: p.src, caption: p.caption.trim() }));
+    entry.photo = top?.src || '';
     say('save-msg', 'Saving the recipe...');
     let id;
     recipes = await repo.changeRecipes((now) => {
@@ -138,7 +167,7 @@ $('recipe').onsubmit = async (e) => {
       id = uniqueId(v.title, now.map((r) => r.id));
       return [...now, { id, ...entry }];
     }, `${old ? 'Update' : 'Add'} ${v.title}`);
-    if (old?.photo && old.photo !== entry.photo) repo.remove(old.photo, `Remove old photo of ${v.title}`).catch(() => {});
+    tidy(repo, photosOf(old).filter((p) => !entry.photos.some((x) => x.src === p.src)), v.title);
     if (!old) store.drop(DRAFT);
     history.replaceState(null, '', location.pathname);
     start(); drawList(); drawCuisines();
@@ -147,6 +176,11 @@ $('recipe').onsubmit = async (e) => {
     say('save-msg', err.message + ' Nothing you typed was lost.', true);
   } finally { $('save').disabled = false; }
 };
+
+// Clear out photos the recipe no longer uses. One at a time, because GitHub refuses overlapping commits.
+async function tidy(repo, photos, title) {
+  for (const p of photos) await repo.remove(p.src, `Remove old photo of ${title}`).catch(() => {});
+}
 
 /* List */
 function drawList() {
@@ -167,7 +201,7 @@ $('list').onclick = async (e) => {
   try {
     const repo = new Repo(conn);
     recipes = await repo.changeRecipes((now) => now.filter((x) => x.id !== r.id), `Delete ${r.title}`);
-    if (r.photo) repo.remove(r.photo, `Remove photo of ${r.title}`).catch(() => {});
+    tidy(repo, photosOf(r), r.title);
     if (editing?.id === r.id) start();
     say('list-msg', `Deleted ${r.title}. It will leave the site in a minute or two.`);
   } catch (err) { say('list-msg', err.message, true); }

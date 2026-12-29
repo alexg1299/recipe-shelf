@@ -1,4 +1,5 @@
 @font-face{font-family:"Cherry Bomb One";src:url(../fonts/cherry-bomb-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Gaegu";font-weight:700;src:url(../fonts/gaegu.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Zen Maru Gothic";font-weight:500;src:url(../fonts/zen-maru-500.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Zen Maru Gothic";font-weight:700;src:url(../fonts/zen-maru-700.woff2) format("woff2");font-display:swap}
 
@@ -73,6 +74,12 @@ header p{margin:10px auto 20px;max-width:34em;text-wrap:balance}
   100%{transform:translateY(0) rotate(var(--t))}
 }
 .d1{width:170px;margin-right:22px}.d2{width:120px;margin-left:26px}.d3{width:136px;margin-left:12px}
+.frame{position:relative;display:block;background:#fff;border:9px solid var(--c);padding:5px;transition:transform .2s ease-out;transform-origin:50% 100%}
+.frame:hover{transform:rotate(-4deg)}
+.frame-pic{display:block;width:100%;height:100%;object-fit:cover;overflow:hidden;border-radius:inherit}
+.f1{width:114px;height:138px;border-radius:12px;margin-left:12px}.f1 .frame-pic{border-radius:3px}
+.f2{width:98px;height:98px;border-radius:50%;margin-left:4px;margin-bottom:61px}
+.f2::after{content:"";position:absolute;left:50%;bottom:-18px;width:52px;height:11px;margin-left:-26px;border-radius:6px 6px 0 0;background:var(--d)}
 .trinkets .decor{margin-left:0;margin-right:0}
 
 .dish{display:block;width:100%;height:100%}
@@ -113,7 +120,7 @@ footer a:hover{text-decoration:underline}
 @media(max-width:420px){#reader .bar:first-child{gap:5px}#reader .bar:first-child .btn{padding:4px 10px 4px 8px;gap:4px}#reader .bar:first-child svg{width:18px}}
 .book{position:relative;display:grid;grid-template-columns:1fr 1fr;height:min(760px,calc(100vh - 152px));min-height:460px;perspective:2400px;border-radius:18px}
 .book::before{content:"";position:absolute;inset:-10px -12px;border-radius:22px;background:var(--c);box-shadow:inset 0 -8px 0 var(--d)}
-.half{position:relative;overflow:auto;overscroll-behavior:contain;background:var(--paper);scrollbar-width:thin;scrollbar-color:var(--c) transparent}
+.half{position:relative;overflow:hidden auto;overscroll-behavior:contain;background:var(--paper);scrollbar-width:thin;scrollbar-color:var(--c) transparent}
 #left{border-radius:12px 0 0 12px;box-shadow:inset -22px 0 22px -22px #4b2c5055}
 #right{border-radius:0 12px 12px 0;box-shadow:inset 22px 0 22px -22px #4b2c5055}
 .page{position:relative;min-height:100%;padding:30px 34px 48px;background:inherit}
@@ -145,7 +152,27 @@ footer a:hover{text-decoration:underline}
 .toc-pic{width:58px;height:46px;border-radius:10px;overflow:hidden;object-fit:cover;flex:none}
 .toc i{flex:1;min-width:16px;border-bottom:4px dotted var(--c);margin-top:8px}
 
-.photo{display:block;width:100%;height:clamp(200px,40vh,330px);object-fit:cover;border-radius:16px;overflow:hidden;margin-bottom:20px}
+/* Taped-in photos. All prints share one spot, so four take the room of one */
+.prints{--h:clamp(170px,36vh,300px);display:grid;position:relative;margin:4px 6px 26px}
+.print{grid-area:1/1;position:relative;display:block;width:100%;padding:9px 9px 0;border:0;border-radius:4px;background:#fff;color:inherit;text-align:center;box-shadow:0 2px 9px #4b2c5038;transition:transform .3s ease-out}
+button.print{cursor:pointer}
+.print::before,.print::after{content:"";position:absolute;top:-9px;width:74px;height:23px;background:repeating-linear-gradient(90deg,#ffffff80 0 6px,transparent 6px 12px),var(--c);opacity:.92}
+.print::before{left:-16px;transform:rotate(-32deg)}.print::after{right:-16px;transform:rotate(32deg)}
+.print[data-pos="0"]{z-index:4;transform:rotate(-1.4deg)}
+.print[data-pos="1"]{z-index:3;transform:rotate(2.6deg)}
+.print[data-pos="2"]{z-index:2;transform:rotate(-3.8deg)}
+.print[data-pos="3"]{z-index:1;transform:rotate(4.6deg)}
+.print:not([data-pos="0"])::before,.print:not([data-pos="0"])::after{display:none}
+.shot{display:block;width:100%;height:var(--h);object-fit:cover;overflow:hidden;border-radius:2px;margin-bottom:9px}
+.cap{display:block;font:700 23px/1.15 "Gaegu",var(--text);overflow-wrap:anywhere}
+.print .cap:not(:empty){padding:0 6px 8px}
+.flip{position:absolute;z-index:5;right:14px;top:calc(var(--h) - 38px);display:flex;align-items:center;gap:4px;height:36px;padding:0 8px 0 14px;border:0;border-radius:18px;background:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.flip::after{content:"";position:absolute;inset:-6px}
+.flip svg{width:18px;fill:none;stroke:var(--pink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#viewer{border:0;border-radius:16px;padding:14px;background:#fff;color:var(--ink);width:fit-content;max-width:min(94vw,1000px);max-height:94vh;max-height:94dvh}
+#viewer::backdrop{background:#4b2c50cc}
+#big{display:block;max-width:100%;max-height:calc(94vh - 150px);margin:auto;border-radius:4px}
+#big-cap{margin:10px 0;text-align:center}#viewer .btn{background:#fbe6ed}#viewer .bar{margin-top:10px;font-weight:700}
 dl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 dl div{background:var(--c);border-radius:12px;padding:6px 14px}
 dt{font-size:14px;line-height:1.3}dd{margin:0;font-weight:700;line-height:1.3}
@@ -178,7 +205,7 @@ dt{font-size:14px;line-height:1.3}dd{margin:0;font-weight:700;line-height:1.3}
   #right .page{padding-bottom:52px}
   #left .no,.face .page:first-child:not(:last-child) .no{display:none}
   .front{padding-top:30px}.front-pic{width:210px}
-  .photo{height:320px}
+  .prints{--h:280px}
   #leaf{left:0;width:100%;bottom:auto;height:calc(100vh - 80px)}
   .face,.face.back{border-radius:12px;box-shadow:none}
   .cover{height:calc(100vh - 80px)}
@@ -187,17 +214,19 @@ dt{font-size:14px;line-height:1.3}dd{margin:0;font-weight:700;line-height:1.3}
 @media(max-width:600px){
   .books{gap:0 4px;padding:0 6px}
   #results{width:calc(100% - 32px);margin-top:28px;box-shadow:0 0 0 8px var(--c),0 6px 0 8px var(--d)}#results .page{padding:20px 16px 26px}.toc.hit{min-height:70px;gap:11px}.hit .toc-pic{width:68px;height:54px}
-  .trinkets{height:226px;gap:18px}.d1{width:128px}.d2{width:88px}.d3{width:102px}
+  .trinkets{height:206px;gap:12px}.d1{width:98px}.d2{width:72px}.d3{width:84px}.f1{width:80px;height:98px;border-width:7px;padding:4px}.f2{display:none}
   .spine{width:76px;box-shadow:inset -7px 0 0 var(--d)}
   .spine-name{font-size:31px}.spine-name.mid{font-size:29px}.spine-name.long{font-size:21px}
-  .ing{columns:1}.photo{height:auto;aspect-ratio:4/3}
+  .ing{columns:1}.prints{--h:calc((100vw - 90px)*.62);margin:2px 2px 20px}.print{padding:7px 7px 0}.shot{margin-bottom:7px}.cap{font-size:21px}
+  .print[data-pos="0"]{transform:rotate(-1deg)}.print[data-pos="1"]{transform:rotate(1.9deg)}.print[data-pos="2"]{transform:rotate(-2.6deg)}.print[data-pos="3"]{transform:rotate(3.2deg)}
+  .print::before,.print::after{width:58px;height:19px;top:-8px}.print::before{left:-12px}.print::after{right:-12px}
   .bar{gap:6px}.btn{padding:4px 13px;font-size:16px}
   .finder{gap:8px}#clear,#back{padding:4px 13px 4px 9px}#clear .full,#back .full{display:none}#clear .short,#back .short{display:inline}
   #chips{gap:6px}.chip{padding:0 13px}
 }
-@media(max-height:500px) and (min-width:601px){.photo{height:190px}}
+@media(max-height:500px) and (min-width:601px){.prints{--h:170px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{
   body{background:#fff}.bar,#leaf,.book::before,.no,.tick,.awake-msg{display:none!important}
-  .book{display:block;height:auto}.half{overflow:visible;box-shadow:none!important}.page{padding:0 0 12px;min-height:0}.photo{height:240px;width:320px}
+  .book{display:block;height:auto}.half{overflow:visible;box-shadow:none!important}.page{padding:0 0 12px;min-height:0}.prints{--h:220px;width:320px}.print:not([data-pos="0"]),.flip{display:none}
 }

@@ -57,6 +57,17 @@
     <a id="next" class="btn"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
   </div>
 </main>
+<dialog id="viewer" aria-label="Photo">
+  <img id="big" alt="">
+  <p id="big-cap" class="cap"></p>
+  <div class="bar">
+    <button id="big-prev" type="button" class="btn" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="big-no" role="status"></span>
+    <button id="big-next" type="button" class="btn" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <span class="gap"></span>
+    <button id="big-close" type="button" class="btn">Close</button>
+  </div>
+</dialog>
 <noscript>This recipe shelf needs JavaScript turned on.</noscript>
 <script type="module" src="js/app.js"></script>
 </body>

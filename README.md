@@ -35,6 +35,7 @@ Open `/add.html` (there is a link at the bottom of the shelf) and follow the ste
 
 - The key stays in that browser. Anyone can open the add page, but nobody can save without a key.
 - Keys expire. When yours does, make a new one and connect again.
+- Each recipe holds up to 4 photos, with captions. The one you mark as the thumbnail goes on top of the stack and is used in contents, searches and the picture frames on the shelf.
 - Photos are shrunk before uploading, and their location data is left out.
 - Changes appear once your host finishes deploying, usually a minute or two.
 
@@ -82,4 +83,4 @@ npm test    # needs Node 20 or newer
 | `js/lib.js` | Sorting, searching and cleaning up text |
 | `data/`, `photos/` | Your recipes and pictures |
 
-Fonts: Cherry Bomb One and Zen Maru Gothic, both under the SIL Open Font License (see `fonts/`).
+Fonts: Cherry Bomb One, Zen Maru Gothic and Gaegu (photo captions), all under the SIL Open Font License (see `fonts/`).

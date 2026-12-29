@@ -52,10 +52,16 @@ test('a save that collides retries on the newest copy', async () => {
   assert.deepEqual(out.map((r) => r.id), ['x', 'new']);
   assert.equal(saved[0].sha, 's1');
 });
+test('recipes saved with a single photo still work', () => {
+  assert.deepEqual(L.photosOf({ photo: 'photos/a.jpg' }), [{ src: 'photos/a.jpg', caption: '' }]);
+  assert.deepEqual(L.photosOf({ photo: '', photos: [] }), []);
+});
 test('saved recipes are complete', () => {
   assert.equal(new Set(recipes.map((r) => r.id)).size, recipes.length);
   for (const r of recipes) {
     assert.ok(r.id && r.title && r.cuisine && r.ingredients.length && r.steps.length, r.title);
-    if (r.photo) assert.ok(existsSync(new URL('../' + r.photo, import.meta.url)), r.photo);
+    for (const p of L.photosOf(r)) assert.ok(existsSync(new URL('../' + p.src, import.meta.url)), p.src);
+    if (r.photo) assert.ok(L.photosOf(r).some((p) => p.src === r.photo), r.title);
+    assert.ok(L.photosOf(r).length <= L.MAX_PHOTOS);
   }
 });
