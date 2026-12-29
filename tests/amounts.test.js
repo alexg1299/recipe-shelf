@@ -35,6 +35,10 @@ test('respects amounts already written, and parts', () => {
   assert.deepEqual(run(['1 cup sugar'], 'Add 1/4 cup sugar.', 'Add the rest of the sugar.'), ['Add 1/4 cup sugar.', 'Add the rest of the sugar.']);
   assert.deepEqual(run(['1 head garlic'], 'Add half the garlic.'), ['Add half the garlic (1 head total).']);
 });
+test('chunks and scoops', () => {
+  assert.deepEqual(run(['2 cups ripe mango chunks'], 'Blend the mango.'), ['Blend the mango (2 cups).']);
+  assert.equal(amount('4 scoops ube ice cream'), '4 scoops');
+});
 test('never changes the words of a step', () => {
   const s = 'Añade the jalapeños, then <stir> & rest.';
   assert.equal(stepsWithAmounts(['2 jalapeños'], [s])[0].map((p) => p.text).join(''), s);

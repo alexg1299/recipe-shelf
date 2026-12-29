@@ -3,7 +3,7 @@
 
 const NUM = String.raw`(?:\d+\s+\d+\/\d+|\d+\s*[¼½¾⅓⅔⅛⅜⅝⅞]|\d+\/\d+|\d*\.\d+|\d+|[¼½¾⅓⅔⅛⅜⅝⅞])`;
 const RANGE = String.raw`${NUM}(?:\s*(?:-|–|to|or)\s*${NUM})?`;
-const UNIT = String.raw`(?:cups?|c|tablespoons?|tbsps?|tbs|teaspoons?|tsps?|fluid ounces?|fl\.? oz|ounces?|oz|pounds?|lbs?|kilograms?|kg|grams?|g|milligrams?|mg|milliliters?|ml|liters?|litres?|l|quarts?|qts?|pints?|pts?|gallons?|cans?|jars?|packages?|packets?|pkgs?|pks?|bags?|boxes|box|bottles?|cloves?|heads?|sticks?|bunch(?:es)?|sprigs?|stalks?|slices?|pieces?|inch(?:es)?|pinch(?:es)?|dash(?:es)?|handfuls?|splash(?:es)?|drops?|knobs?)`;
+const UNIT = String.raw`(?:cups?|c|tablespoons?|tbsps?|tbs|teaspoons?|tsps?|fluid ounces?|fl\.? oz|ounces?|oz|pounds?|lbs?|kilograms?|kg|grams?|g|milligrams?|mg|milliliters?|ml|liters?|litres?|l|quarts?|qts?|pints?|pts?|gallons?|cans?|jars?|packages?|packets?|pkgs?|pks?|bags?|boxes|box|bottles?|cloves?|heads?|sticks?|bunch(?:es)?|sprigs?|stalks?|slices?|pieces?|inch(?:es)?|pinch(?:es)?|dash(?:es)?|handfuls?|splash(?:es)?|drops?|knobs?|scoops?)`;
 const PAREN = String.raw`(?:\s*\([^)]*\))?`;
 const ONE = String.raw`${RANGE}${PAREN}(?:[\s-]*(?:(?:small|medium|large|heaping|level)\s+)?${UNIT}\b\.?${PAREN})?`;
 const AMOUNT = new RegExp(String.raw`^(?:about\s+)?((?:${ONE}(?:\s*(?:\+|plus|and)\s*${ONE})?)|(?:an?\s+(?:(?:small|large|big|good)\s+)?${UNIT}\b))\s*(?:of\s+)?(.*)$`, 'i');
@@ -60,6 +60,8 @@ function namesFor(ing) {
     if (!both) {
       add(all.filter((w) => !DESCRIBE.has(w)), 0);
       for (let i = 1; i < all.length; i++) add(all.slice(i), 1);
+      // "mango chunks" is just "mango" once it's in the steps
+      if (/^(?:chunk|cube|piece|wedge)$/.test(all.at(-1))) add(all.slice(0, -1).filter((w) => !DESCRIBE.has(w)), 1);
     }
     const meat = all.find((w) => MEAT.has(w));
     if (meat && all.some((w) => CUT.has(w))) add([meat], 1);

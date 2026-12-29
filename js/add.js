@@ -1,4 +1,4 @@
-import { COURSES, CUISINE_THEMES, MAX_PHOTOS, buildBooks, esc, homeBook, photosOf, safeLink, slug, toHash, toIngredients, toSteps, uniqueId } from './lib.js';
+import { COURSES, TOOLS, CUISINE_THEMES, MAX_PHOTOS, buildBooks, esc, homeBook, photosOf, safeLink, slug, toHash, toIngredients, toSteps, uniqueId } from './lib.js';
 import { DISH_NAMES, dish } from './art.js';
 import { Repo, toBase64 } from './github.js';
 
@@ -113,6 +113,8 @@ $('photo').onchange = async () => {
 };
 
 /* Form */
+const toolBoxes = () => [...document.querySelectorAll('[name=tool]')];
+const tools = () => toolBoxes().filter((b) => b.checked).map((b) => b.value);
 const origin = () => document.querySelector('[name=origin]:checked').value;
 function drawOrigin() { $('from-label').textContent = origin() === 'family' ? 'Whose recipe is it?' : 'Where did you find it?'; $('from').placeholder = origin() === 'family' ? 'Grandma, Tía, Tita...' : 'A website, book or friend'; }
 
@@ -120,6 +122,7 @@ function fill(r = {}) {
   for (const f of FIELDS) $(f).value = Array.isArray(r[f]) ? r[f].join('\n') : r[f] || '';
   if (!$('course').value) $('course').value = 'Main';
   $(r.origin === 'found' ? 'o-found' : 'o-family').checked = true;
+  for (const box of toolBoxes()) box.checked = !!r.tools?.includes(box.value);
   setShots(photosOf(r), r.photo);
   drawOrigin(); drawPreview(); syncCuisine();
 }
@@ -133,7 +136,7 @@ function start(r) {
 }
 $('recipe').addEventListener('input', () => {
   drawOrigin(); drawPreview();
-  if (!editing) store.set(DRAFT, { ...Object.fromEntries(FIELDS.map((f) => [f, $(f).value])), origin: origin() });
+  if (!editing) store.set(DRAFT, { ...Object.fromEntries(FIELDS.map((f) => [f, $(f).value])), origin: origin(), tools: tools() });
 });
 $('fresh').onclick = () => { history.replaceState(null, '', location.pathname); start(); scrollTo(0, 0); };
 
@@ -143,7 +146,7 @@ $('recipe').onsubmit = async (e) => {
   const v = Object.fromEntries(FIELDS.map((f) => [f, $(f).value.trim()]));
   if (v.link && !safeLink(v.link)) return say('save-msg', 'That link doesn’t look right. It should start with https://', true);
   const known = [...site.books.map((b) => b.cuisine), ...recipes.map((r) => r.cuisine)].find((c) => c && slug(c) === slug(v.cuisine));
-  const entry = { ...v, cuisine: known || v.cuisine, origin: origin(), ingredients: toIngredients(v.ingredients), steps: toSteps(v.steps) };
+  const entry = { ...v, cuisine: known || v.cuisine, origin: origin(), tools: tools(), ingredients: toIngredients(v.ingredients), steps: toSteps(v.steps) };
   const repo = new Repo(conn), old = editing;
   $('save').disabled = true;
   try {
@@ -232,6 +235,7 @@ $('cuisine-pick').oninput = () => {
 };
 
 /* Start */
+$('tools').insertAdjacentHTML('beforeend', Object.keys(TOOLS).map((t) => `<label class="pick"><input type="checkbox" name="tool" id="tool-${slug(t)}" value="${t}"> ${t}</label>`).join(''));
 $('course').innerHTML = COURSES.map((c) => `<option>${c}</option>`).join('');
 $('art').innerHTML = '<option value="">Match the course</option>' + Object.entries(DISH_NAMES).map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
 // On GitHub Pages the address already says whose repo this is.

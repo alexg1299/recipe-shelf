@@ -7,13 +7,13 @@ details[open] summary::after{transform:rotate(-135deg)}
 .panel form,#recipe{display:grid;gap:18px}
 .panel p,.panel ol{margin:0}.panel ol{padding-left:22px}
 .panel label,legend{display:block;font-weight:700}
-.panel input:not([type=radio],[type=file]),.panel select,.panel textarea{display:block;width:100%;margin-top:5px;min-height:48px;padding:10px 14px;border:2px solid #a98bb0;border-radius:12px;background:#fff;font-weight:500}
+.panel input:not([type=radio],[type=checkbox],[type=file]),.panel select,.panel textarea{display:block;width:100%;margin-top:5px;min-height:48px;padding:10px 14px;border:2px solid #a98bb0;border-radius:12px;background:#fff;font-weight:500}
 .panel textarea{resize:vertical;line-height:1.5}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 .hint{display:block;font-weight:500;font-size:15px;color:var(--soft);line-height:1.4;margin-top:3px}
 fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 24px}legend{padding:0}
 .panel .pick{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500}
-.pick input{width:22px;height:22px;accent-color:var(--pink)}
+.panel .pick{white-space:nowrap}.pick input{flex:none;margin:0;width:22px;height:22px;accent-color:var(--pink)}
 .photos{display:grid;gap:12px}
 #shots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:14px}#shots:empty{display:none}
 #shots li{border:2px solid var(--c);border-radius:14px;padding:10px}

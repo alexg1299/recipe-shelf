@@ -87,7 +87,14 @@
         "Heat the oil over medium heat and stir the rice until golden, 6 to 8 minutes.",
         "Pour in the tomato mixture and cook until it darkens, about 3 minutes.",
         "Add the broth, salt and vegetables. Bring to a boil, cover and cook on low for 18 minutes.",
-        "Take off the heat, rest 10 minutes with the lid on, then fluff with a fork."
+        "Take off the heat, rest 10 minutes with the lid on, then fluff with a fork.",
+        "In the rice cooker:",
+        "Do steps 1 to 4 in a pan. Toasting the rice there is what gives it its flavor.",
+        "Move it all to the rice cooker with the broth, salt and vegetables, and stir once.",
+        "Run the white rice setting, then rest 10 minutes with the lid closed and fluff."
+      ],
+      "tools": [
+        "Rice cooker"
       ]
     },
     {
@@ -152,7 +159,11 @@
         "Heat the oil and brown the chicken on both sides. Add the rest of the garlic for the last minute.",
         "Add the marinade, water, bay leaves and peppercorns. Pour in the vinegar and let it boil for 3 minutes without stirring.",
         "Cover and simmer 30 minutes, until the chicken is tender and reaches 165°F.",
-        "Uncover, stir in the sugar and cook until the sauce is glossy, about 10 minutes. Serve over rice."
+        "Uncover, stir in the sugar and cook until the sauce is glossy, about 10 minutes. Serve over rice.",
+        "In the Crockpot:",
+        "Leave out the vegetable oil and use only 1/2 cup of water. Put everything but the sugar in the pot.",
+        "Cook on low 6 to 7 hours or high 3 to 4 hours, until the chicken reaches 165°F and is very tender.",
+        "Stir in the sugar. For a thicker sauce, simmer it in a pan for a few minutes before serving."
       ],
       "photos": [
         {
@@ -167,6 +178,9 @@
           "src": "photos/sample-card.jpg",
           "caption": "A handwritten card works too"
         }
+      ],
+      "tools": [
+        "Crockpot"
       ]
     },
     {
@@ -454,6 +468,339 @@
         "Strain into a pitcher if you like it without pulp.",
         "Stir in the rest of the water, the sugar and the lime juice until the sugar dissolves.",
         "Taste, chill and serve over ice."
+      ]
+    },
+    {
+      "id": "beef-bulgogi",
+      "title": "Beef bulgogi",
+      "cuisine": "Korean",
+      "course": "Main",
+      "origin": "found",
+      "tools": [
+        "Air fryer"
+      ],
+      "from": "",
+      "link": "",
+      "serves": "4",
+      "time": "25 min, plus marinating",
+      "photo": "",
+      "art": "bulgogi",
+      "sample": true,
+      "note": "Freeze the beef for 30 minutes first and it is much easier to slice thin.",
+      "ingredients": [
+        "1 1/2 lb ribeye or sirloin, sliced very thin",
+        "1/3 cup soy sauce",
+        "2 tbsp brown sugar",
+        "1/2 Asian pear, grated",
+        "4 garlic cloves, minced",
+        "1 tsp grated ginger",
+        "1 tbsp sesame oil",
+        "3 green onions, sliced",
+        "1 tbsp vegetable oil",
+        "Toasted sesame seeds",
+        "Rice and lettuce leaves, to serve"
+      ],
+      "steps": [
+        "Mix the soy sauce, brown sugar, pear, garlic, ginger and sesame oil.",
+        "Add the beef and half the green onions. Marinate in the fridge for 1 to 4 hours.",
+        "Heat the vegetable oil in a big skillet over high heat.",
+        "Lift the beef out of the marinade and cook in batches, 2 to 3 minutes each, until browned at the edges.",
+        "Top with sesame seeds and the rest of the green onions. Serve with rice and lettuce for wrapping.",
+        "In the air fryer:",
+        "Heat to 400°F and shake the extra marinade off the beef.",
+        "Spread it in a thin layer and cook 6 to 8 minutes in batches, shaking the basket halfway, until browned."
+      ]
+    },
+    {
+      "id": "chicken-spaghetti",
+      "title": "Chicken spaghetti",
+      "cuisine": "American",
+      "course": "Main",
+      "origin": "found",
+      "tools": [
+        "Crockpot"
+      ],
+      "from": "",
+      "link": "",
+      "serves": "8",
+      "time": "1 hr",
+      "photo": "",
+      "art": "spaghetti",
+      "sample": true,
+      "note": "A cheesy, a little spicy casserole that feeds a crowd.",
+      "ingredients": [
+        "12 oz spaghetti",
+        "3 cups cooked shredded chicken",
+        "2 tbsp butter",
+        "1 small onion, diced",
+        "1 bell pepper, diced",
+        "1 can (10.5 oz) cream of mushroom soup",
+        "1 can (10 oz) diced tomatoes with green chiles",
+        "1/2 cup chicken broth",
+        "2 cups shredded cheddar",
+        "Salt and black pepper"
+      ],
+      "steps": [
+        "Heat the oven to 350°F and grease a 9 x 13 inch dish.",
+        "Boil the spaghetti 2 minutes less than the package says, then drain.",
+        "Cook the onion and bell pepper in the butter until soft.",
+        "Stir in the soup, diced tomatoes, broth and half the cheddar until melted.",
+        "Fold in the spaghetti and chicken, season, and spread in the dish. Top with the rest of the cheddar.",
+        "Bake 25 to 30 minutes, until bubbling.",
+        "In the Crockpot:",
+        "Start with 1 1/2 lb raw chicken breasts instead of cooked. Put them in the pot with the onion, bell pepper, soup, tomatoes and broth.",
+        "Cook on low 4 to 6 hours, until the chicken reaches 165°F, then shred it.",
+        "Stir in the cheddar and freshly boiled spaghetti right before serving."
+      ]
+    },
+    {
+      "id": "lumpiang-shanghai",
+      "title": "Lumpiang Shanghai",
+      "cuisine": "Filipino",
+      "course": "Appetizer",
+      "origin": "found",
+      "tools": [
+        "Air fryer"
+      ],
+      "from": "",
+      "link": "",
+      "serves": "40 pieces",
+      "time": "1 hr",
+      "photo": "",
+      "art": "lumpia",
+      "sample": true,
+      "note": "Roll a double batch and freeze half on a tray, uncooked, for the next party.",
+      "ingredients": [
+        "1 lb ground pork",
+        "1 carrot, finely grated",
+        "1 small onion, finely chopped",
+        "4 garlic cloves, minced",
+        "2 green onions, sliced",
+        "1 egg",
+        "1 tbsp soy sauce",
+        "1 tsp salt",
+        "1/2 tsp black pepper",
+        "40 small lumpia wrappers",
+        "Oil, for frying",
+        "Sweet chili sauce, to serve"
+      ],
+      "steps": [
+        "Mix everything but the wrappers, frying oil and chili sauce.",
+        "Lay a thin line of filling along one edge of a wrapper. Roll it up tight and seal the end with water.",
+        "Heat about 1 inch of oil to 350°F.",
+        "Fry in batches, turning, until golden and the filling reaches 160°F, about 5 to 6 minutes.",
+        "Drain on a rack and serve hot with sweet chili sauce.",
+        "In the air fryer:",
+        "Heat to 375°F and brush the rolls lightly with oil.",
+        "Cook in a single layer for 10 to 12 minutes, turning halfway, until crisp and the filling reaches 160°F."
+      ]
+    },
+    {
+      "id": "limeade",
+      "title": "Limeade",
+      "cuisine": "American",
+      "course": "Drink",
+      "origin": "found",
+      "tools": [
+        "Ninja Creami"
+      ],
+      "from": "",
+      "link": "",
+      "serves": "6",
+      "time": "15 min",
+      "photo": "",
+      "art": "limeade",
+      "sample": true,
+      "note": "Dissolving the sugar in hot water first means no crunchy sugar at the bottom.",
+      "ingredients": [
+        "1 cup fresh lime juice, about 8 limes",
+        "1 cup sugar",
+        "1 cup hot water",
+        "4 cups cold water",
+        "1 pinch salt",
+        "Ice and lime slices, to serve"
+      ],
+      "steps": [
+        "Stir the sugar into the hot water until it dissolves.",
+        "Mix with the lime juice, cold water and salt in a pitcher.",
+        "Taste, and add more water if it is too strong. Serve over ice with lime slices.",
+        "In the Ninja Creami:",
+        "Pour limeade without ice into a pint, up to the max fill line. Freeze it flat for 24 hours.",
+        "Run the Sorbet program. If it looks crumbly, add a tablespoon of limeade and Re-spin."
+      ]
+    },
+    {
+      "id": "halo-halo",
+      "title": "Halo-halo",
+      "cuisine": "Filipino",
+      "course": "Dessert",
+      "origin": "found",
+      "tools": [],
+      "from": "",
+      "link": "",
+      "serves": "4",
+      "time": "20 min",
+      "photo": "",
+      "art": "halohalo",
+      "sample": true,
+      "note": "The name means mix-mix, so dig to the bottom and stir it all up.",
+      "ingredients": [
+        "4 cups shaved ice",
+        "1 cup evaporated milk",
+        "1/2 cup sweetened red beans",
+        "1/2 cup nata de coco, drained",
+        "1/2 cup kaong (sugar palm fruit), drained",
+        "1/2 cup sweetened jackfruit",
+        "1/2 cup sweetened saba bananas",
+        "4 small slices leche flan",
+        "4 tbsp ube halaya",
+        "4 scoops ube ice cream",
+        "Pinipig or crisped rice, to finish"
+      ],
+      "steps": [
+        "Chill 4 tall glasses.",
+        "Divide the red beans, nata de coco, kaong, jackfruit and bananas between the glasses.",
+        "Pack the shaved ice on top.",
+        "Pour the evaporated milk over the ice.",
+        "Top each with leche flan, ube halaya and ube ice cream. Sprinkle with pinipig and serve right away."
+      ]
+    },
+    {
+      "id": "creami-ube-ice-cream",
+      "title": "Ube ice cream",
+      "cuisine": "Filipino",
+      "course": "Dessert",
+      "origin": "found",
+      "tools": [
+        "Ninja Creami"
+      ],
+      "from": "",
+      "link": "",
+      "serves": "4",
+      "time": "15 min, plus 24 hr freezing",
+      "photo": "",
+      "art": "icecream",
+      "sample": true,
+      "note": "Lovely on its own, and even better on top of halo-halo.",
+      "ingredients": [
+        "1 tbsp cream cheese, softened",
+        "1/3 cup sugar",
+        "2 tsp ube extract",
+        "3/4 cup heavy cream",
+        "3/4 cup whole milk",
+        "2 tbsp ube halaya"
+      ],
+      "steps": [
+        "Whisk the cream cheese, sugar and ube extract into a paste.",
+        "Slowly whisk in the cream and milk until the sugar dissolves, then whisk in the ube halaya until smooth.",
+        "Pour into a Creami pint, no higher than the max fill line. Put on the lid and freeze it flat for 24 hours.",
+        "Take off the lid, set the pint in the machine and run the Ice Cream program.",
+        "If it looks crumbly, add a tablespoon of milk and Re-spin."
+      ]
+    },
+    {
+      "id": "creami-mango-sorbet",
+      "title": "Mango chile sorbet",
+      "cuisine": "Mexican",
+      "course": "Dessert",
+      "origin": "found",
+      "tools": [
+        "Ninja Creami"
+      ],
+      "from": "",
+      "link": "",
+      "serves": "4",
+      "time": "10 min, plus 24 hr freezing",
+      "photo": "",
+      "art": "sorbet",
+      "sample": true,
+      "note": "Tastes like mango con chile from a fruit cart.",
+      "ingredients": [
+        "2 cups ripe mango chunks",
+        "1/3 cup water",
+        "3 tbsp sugar",
+        "1 tbsp lime juice",
+        "Chile-lime seasoning, to finish"
+      ],
+      "steps": [
+        "Blend the mango, water, sugar and lime juice until completely smooth.",
+        "Pour into a Creami pint, no higher than the max fill line. Put on the lid and freeze it flat for 24 hours.",
+        "Take off the lid, set the pint in the machine and run the Sorbet program.",
+        "If it looks crumbly, add a tablespoon of water and Re-spin.",
+        "Scoop and sprinkle with chile-lime seasoning."
+      ]
+    },
+    {
+      "id": "loco-moco",
+      "title": "Loco moco",
+      "cuisine": "Hawaiian",
+      "course": "Main",
+      "origin": "found",
+      "tools": [],
+      "from": "",
+      "link": "",
+      "serves": "4",
+      "time": "35 min",
+      "photo": "",
+      "art": "locomoco",
+      "sample": true,
+      "note": "Rice, a burger patty, brown gravy and an egg. Break the yolk and let it run into everything.",
+      "ingredients": [
+        "Patties:",
+        "1 lb ground beef",
+        "1/4 cup panko",
+        "1 tsp Worcestershire sauce",
+        "1/2 tsp salt",
+        "Gravy:",
+        "2 tbsp butter",
+        "1 small onion, thinly sliced",
+        "2 tbsp flour",
+        "2 cups beef broth",
+        "1 tbsp soy sauce",
+        "To serve:",
+        "4 cups hot cooked white rice",
+        "4 eggs",
+        "2 green onions, sliced"
+      ],
+      "steps": [
+        "Mix the ground beef, panko, Worcestershire sauce and salt, and shape into 4 thin patties.",
+        "Cook the patties in a hot skillet, 3 to 4 minutes per side, until they reach 160°F. Move them to a plate.",
+        "Melt the butter in the same skillet and cook the onion until soft and golden.",
+        "Stir in the flour for 1 minute. Slowly whisk in the broth and soy sauce and simmer until thick, about 4 minutes.",
+        "Fry the eggs in another pan the way you like them.",
+        "Scoop the rice into bowls. Top with a patty, lots of gravy, an egg and the green onions."
+      ]
+    },
+    {
+      "id": "creami-pineapple-whip",
+      "title": "Pineapple Dole Whip",
+      "cuisine": "Hawaiian",
+      "course": "Dessert",
+      "origin": "found",
+      "tools": [
+        "Ninja Creami"
+      ],
+      "from": "",
+      "link": "",
+      "serves": "4",
+      "time": "10 min, plus 24 hr freezing",
+      "photo": "",
+      "art": "whip",
+      "sample": true,
+      "note": "A homemade version of the theme park favorite. Use canned pineapple, because fresh pineapple can turn milk bitter.",
+      "ingredients": [
+        "1 1/2 cups canned pineapple chunks in juice, drained",
+        "1/4 cup juice from the can",
+        "1/3 cup canned coconut milk or heavy cream",
+        "1 tbsp sugar",
+        "1 tsp lemon juice"
+      ],
+      "steps": [
+        "Blend the pineapple, juice from the can, coconut milk, sugar and lemon juice until completely smooth.",
+        "Pour into a Creami pint, no higher than the max fill line. Put on the lid and freeze it flat for 24 hours.",
+        "Take off the lid, set the pint in the machine and run the Sorbet program.",
+        "Add a tablespoon of pineapple juice and Re-spin until it is soft and creamy.",
+        "Pipe or scoop it into cups and eat it right away."
       ]
     }
   ]

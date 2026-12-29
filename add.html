@@ -61,6 +61,10 @@
       <label>Course <select id="course"></select><span class="hint">Everything but mains and sides also goes in a book for its course, like Soups or Drinks.</span></label>
     </div>
 
+    <fieldset id="tools">
+      <legend>Works in (optional)</legend>
+    </fieldset>
+
     <fieldset>
       <legend>Where is it from?</legend>
       <label class="pick"><input type="radio" name="origin" value="family" id="o-family" checked> Family recipe</label>
@@ -77,7 +81,7 @@
 
     <label>Ingredients <span class="hint">One per line. End a line with : to make a heading, like “Sauce:”</span>
       <textarea id="ingredients" rows="9" required></textarea></label>
-    <label>Steps <span class="hint">One per line. They number themselves. Use an ingredient’s name and its amount can show beside it.</span>
+    <label>Steps <span class="hint">One per line. They number themselves. Use an ingredient’s name and its amount can show beside it. For another way to cook it, add a heading like “In the air fryer:” and put those steps under it.</span>
       <textarea id="steps" rows="9" required></textarea></label>
     <label>A note or story (optional) <textarea id="note" rows="3" maxlength="500"></textarea></label>
 

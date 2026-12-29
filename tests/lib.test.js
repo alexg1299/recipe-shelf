@@ -41,6 +41,13 @@ test('search ignores accents and looks in ingredients', () => {
   assert.equal(L.search(r, 'PILONCILLO').length, 1);
   assert.equal(L.search(r, 'cafe soup').length, 0);
 });
+test('appliance tags filter, and other spellings find them', () => {
+  const r = [{ title: 'Lumpia', tools: ['Air fryer'] }, { title: 'Stew', tools: ['Crockpot'] }, { title: 'Toast' }];
+  assert.deepEqual(L.search(r, '', { tool: 'Air fryer' }).map((x) => x.title), ['Lumpia']);
+  assert.equal(L.search(r, 'airfryer').length, 1);
+  assert.equal(L.search(r, 'slow cooker').length, 1);
+  for (const x of recipes) for (const t of x.tools || []) assert.ok(L.TOOLS[t], t);
+});
 test('ids are safe in links and never repeat', () => {
   assert.equal(L.uniqueId("Tía's Jalapeño Dip!", []), 'tias-jalapeno-dip');
   assert.equal(L.uniqueId('Flan', ['flan', 'flan-2']), 'flan-3');

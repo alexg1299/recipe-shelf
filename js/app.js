@@ -1,7 +1,7 @@
-import { COURSES, buildBooks, esc, fromHash, homeBook, photosOf, safeLink, search, sections, toHash } from './lib.js';
+import { COURSES, TOOLS, buildBooks, esc, fromHash, homeBook, photosOf, safeLink, search, sections, toHash } from './lib.js';
 import { stepsWithAmounts } from './amounts.js';
 import { keepAwake, onAwakeChange } from './awake.js';
-import { bowls, crock, dish, pattern, plant } from './art.js';
+import { bowls, crock, dish, pattern, plant, toolIcon } from './art.js';
 
 const $ = (s) => document.querySelector(s);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -80,18 +80,22 @@ $('#shelf').addEventListener('animationend', (e) => {
 });
 
 function drawChips() {
-  const used = COURSES.filter((c) => recipes.some((r) => r.course === c));
-  const chips = [['All recipes', { all: true }], ...used.map((c) => [c, { course: c }]), ['Family recipes', { origin: 'family' }], ['Good finds', { origin: 'found' }]];
-  $('#chips').innerHTML = chips.map(([t], i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="false">${t}</button>`).join('');
+  const courses = COURSES.filter((c) => recipes.some((r) => r.course === c));
+  const tools = Object.keys(TOOLS).filter((t) => recipes.some((r) => r.tools?.includes(t)));
+  const chips = [['All recipes', { all: true }], ...courses.map((c) => [c, { course: c }]), ['Family recipes', { origin: 'family' }], ['Good finds', { origin: 'found' }], ...tools.map((t) => [t, { tool: t }])];
+  const button = ([name, f]) => `<button type="button" class="chip" data-i="${chips.findIndex((c) => c[1] === f)}" aria-pressed="false">${f.tool ? toolIcon(name) : ''}${name}</button>`;
+  $('#chips').innerHTML = `<div class="chip-row">${chips.filter((c) => !c[1].tool).map(button).join('')}</div>` +
+    (tools.length ? `<div class="chip-row" role="group" aria-label="Works in"><span class="chip-label" aria-hidden="true">Works in</span>${chips.filter((c) => c[1].tool).map(button).join('')}</div>` : '');
   $('#chips').onclick = (e) => {
     const b = e.target.closest('button');
     if (!b) return;
     const on = b.getAttribute('aria-pressed') === 'true';
     filter = on ? null : chips[b.dataset.i][1];
-    for (const c of $('#chips').children) c.setAttribute('aria-pressed', String(c === b && !on));
+    pressChip(on ? null : b);
     drawResults();
   };
 }
+const pressChip = (b) => document.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
 
 function drawResults() {
   const q = $('#q').value.trim();
@@ -114,9 +118,9 @@ function drawResults() {
       const mine = b.recipes.filter((r) => hits.includes(r) && homeBook(books, r) === b);
       return mine.length ? `<section class="${esc(b.color)}"><h3>${esc(b.name)}</h3><ul>${mine.map((r) => row(r, [r.course, r.time])).join('')}</ul></section>` : '';
     }).join('');
-  const tab = filter?.course ? plural(filter.course) : filter?.origin === 'family' ? 'Family recipes' : filter?.origin === 'found' ? 'Good finds' : 'All recipes';
+  const tab = filter?.tool ? filter.tool : filter?.course ? plural(filter.course) : filter?.origin === 'family' ? 'Family recipes' : filter?.origin === 'found' ? 'Good finds' : 'All recipes';
   const title = !q ? tab : filter && !filter.all ? `“${q}” in ${tab}` : `“${q}”`;
-  const color = books.find((b) => b.course && b.course === filter?.course)?.color || 'rose';
+  const color = books.find((b) => b.course && b.course === filter?.course)?.color || TOOLS[filter?.tool]?.color || 'rose';
   const empty = filter?.origin === 'family' && !q
     ? 'No family recipes yet. Mark one as a family recipe when you add it, and it will show up here.'
     : 'Nothing matches. Try an ingredient, like “chicken”, or go back to the shelf to see the books.';
@@ -173,6 +177,7 @@ function spread(b, i) {
   return {
     left: `<div class="page recipe-left">${prints(r)}<h2 tabindex="-1">${esc(r.title)}</h2>
       <dl>${[['Serves', r.serves], ['Time', r.time], ['Course', r.course]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      ${r.tools?.length ? `<p class="works"><b>Works in</b>${r.tools.map((t) => `<span>${toolIcon(t)}${esc(t)}</span>`).join('')}</p>` : ''}
       ${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}
       ${from || link ? `<p class="from">${from ? `<span class="tag">${from}</span>` : ''}${link ? ` <a href="${esc(link)}" target="_blank" rel="noopener noreferrer">See the original</a>` : ''}</p>` : ''}
       <span class="no">${pageNo(i)}</span></div>`,
@@ -369,7 +374,7 @@ $('#book').addEventListener('touchend', (e) => {
 $('#share').onclick = share;
 $('#q').oninput = drawResults;
 $('#search').onsubmit = (e) => { e.preventDefault(); $('#q').blur(); };
-$('#clear').onclick = () => { $('#q').value = ''; filter = null; for (const c of $('#chips').children) c.setAttribute('aria-pressed', 'false'); drawResults(); scrollTo(0, 0); $('.spine')?.focus({ preventScroll: true }); };
+$('#clear').onclick = () => { $('#q').value = ''; filter = null; pressChip(null); drawResults(); scrollTo(0, 0); $('.spine')?.focus({ preventScroll: true }); };
 
 async function load(path) {
   const res = await fetch(path, { cache: 'no-cache' });

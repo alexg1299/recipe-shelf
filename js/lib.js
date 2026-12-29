@@ -2,6 +2,14 @@
 
 export const COURSES = ['Breakfast', 'Appetizer', 'Snack', 'Soup', 'Salad', 'Main', 'Side', 'Bread', 'Dessert', 'Drink', 'Sauce'];
 
+// Appliances a recipe can be tagged with. `also` holds other words people search for.
+export const TOOLS = {
+  'Air fryer': { color: 'coral', also: 'airfryer air-fryer' },
+  'Ninja Creami': { color: 'periwinkle', also: 'ice cream maker' },
+  Crockpot: { color: 'marigold', also: 'crock pot crock-pot slow cooker' },
+  'Rice cooker': { color: 'mint', also: 'ricecooker' },
+};
+
 // Ready-made book designs: [color, pattern]. Colors are in css/style.css, patterns in js/art.js.
 export const CUISINE_THEMES = {
   Mexican: ['mint', 'papel'], Filipino: ['ube', 'parol'], American: ['sky', 'gingham'],
@@ -93,7 +101,8 @@ export function search(recipes, query, filter) {
   return recipes.filter((r) => {
     if (filter?.course && r.course !== filter.course) return false;
     if (filter?.origin && r.origin !== filter.origin) return false;
-    const text = plain([r.title, r.cuisine, r.course, r.from, r.note, ...(r.ingredients || [])].join(' '));
+    if (filter?.tool && !r.tools?.includes(filter.tool)) return false;
+    const text = plain([r.title, r.cuisine, r.course, r.from, r.note, ...(r.ingredients || []), ...(r.tools || []).flatMap((t) => [t, TOOLS[t]?.also])].join(' '));
     return words.every((w) => text.includes(w));
   }).sort((a, b) => {
     const hit = (r) => (words.length && words.every((w) => plain(r.title).includes(w)) ? 0 : 1);

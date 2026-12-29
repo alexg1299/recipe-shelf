@@ -48,6 +48,8 @@ Each recipe has a **cuisine** and a **course**. Books are just views of those la
 - **Cuisine books** appear when a recipe uses that cuisine. Seventeen have their own design: Mexican, Filipino, American, Italian, French, Spanish, Greek, Mediterranean, Indian, Chinese, Japanese, Korean, Thai, Vietnamese, Caribbean, Hawaiian and Southern. Any other name you type gets a color and pattern that never change.
 - **Category books** appear when a recipe uses that course: Breakfast, Appetizers, Snacks, Soups, Salads, Breads, Desserts, Drinks and Sauces. Mains and sides stay in their cuisine books.
 
+A recipe can also be tagged with what it **works in**: Air fryer, Ninja Creami, Crockpot or Rice cooker. Each tag gets a tab on the shelf page once a recipe uses it. To add another appliance, add a line to `TOOLS` in `js/lib.js` and an icon to `TOOL_ICONS` in `js/art.js`.
+
 To rename the site, or to choose a book's look yourself, edit `data/site.json`. Books listed there always show, even when empty, and their look wins over the built-in one:
 
 - `color`: `mint`, `ube`, `sky`, `butter`, `peach`, `rose`, `coral`, `aqua`, `sage`, `orchid`, `marigold`, `periwinkle`
