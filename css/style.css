@@ -153,7 +153,7 @@ footer a:hover{text-decoration:underline}
 .toc i{flex:1;min-width:16px;border-bottom:4px dotted var(--c);margin-top:8px}
 
 /* Taped-in photos. All prints share one spot, so four take the room of one */
-.prints{--h:clamp(170px,36vh,300px);display:grid;position:relative;margin:4px 6px 26px}
+.prints{--h:clamp(170px,36vh,300px);isolation:isolate;display:grid;position:relative;margin:4px 6px 26px}
 .print{grid-area:1/1;position:relative;display:block;width:100%;padding:9px 9px 0;border:0;border-radius:4px;background:#fff;color:inherit;text-align:center;box-shadow:0 2px 9px #4b2c5038;transition:transform .3s ease-out}
 button.print{cursor:pointer}
 .print::before,.print::after{content:"";position:absolute;top:-9px;width:74px;height:23px;background:repeating-linear-gradient(90deg,#ffffff80 0 6px,transparent 6px 12px),var(--c);opacity:.92}
