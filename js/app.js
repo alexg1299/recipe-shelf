@@ -37,9 +37,18 @@ function frames() {
 // They take turns hopping. Tapping one shows what works in it.
 function gadgets() {
   const tools = usedTools();
-  return tools.length ? `<div class="gadgets">${tools.map((t, i) => `<button type="button" class="gadget ${TOOLS[t].color}" style="--wait:${1 + i * 1.2}s" data-tool="${esc(t)}" aria-label="Recipes that work in: ${esc(t)}">
+  return tools.length ? `<div class="gadgets">${tools.map((t) => `<button type="button" class="gadget ${TOOLS[t].color}" data-tool="${esc(t)}" aria-label="Recipes that work in: ${esc(t)}">
     <span class="sign"><svg viewBox="0 0 28 13" aria-hidden="true"><path d="M1 13L14 1l13 12"/></svg><span>${esc(TOOLS[t].short || t)}</span></span>${gadget(t)}</button>`).join('')}</div>` : '';
 }
+// One appliance hops (about 1 second), then 2 seconds of rest before the next.
+let hopper = 0;
+setInterval(() => {
+  const all = document.querySelectorAll('.gadget');
+  if (!all.length || calm.matches || document.hidden || !all[0].offsetParent) return;
+  const g = all[hopper++ % all.length];
+  g.classList.add('hop');
+  setTimeout(() => g.classList.remove('hop'), 2300);
+}, 3000);
 $('#shelf').addEventListener('click', (e) => {
   const g = e.target.closest('.gadget');
   if (!g) return;

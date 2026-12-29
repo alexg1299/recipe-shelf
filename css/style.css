@@ -88,14 +88,15 @@ select.chip option{background:#fff;color:var(--ink)}
 .gadgets::after{content:"";position:absolute;inset:auto 0 0;height:9px;border-radius:5px;background:#fff;box-shadow:0 4px 0 #e9a9bd}
 .gadget{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:88px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gadget::before{content:"";position:absolute;z-index:1;top:-3px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--d)}
-.sign{display:block;margin-bottom:8px;transform-origin:50% 0;animation:swing 16s ease-in-out var(--wait) infinite}
+.sign{display:block;margin-bottom:8px;transform-origin:50% 0}
 .sign svg{display:block;width:28px;height:13px;margin:0 auto -2px;fill:none;stroke:#d99a62;stroke-width:1.8}
 .sign span{display:block;padding:1px 9px 2px;border:2px solid var(--d);border-radius:7px;background:#fffaf0;font:700 17px/1.15 "Gaegu",var(--text);white-space:nowrap}
-.appliance{display:block;height:73px;transform-origin:50% 100%;overflow:visible;animation:hop 16s ease-in-out var(--wait) infinite}
+.appliance{display:block;height:73px;transform-origin:50% 100%;overflow:visible}
 .gadget:is(:hover,:focus-visible) :is(.sign,.appliance){--r:5deg;animation:sway .8s ease-in-out infinite}
-/* One quick hop, then a long rest */
-@keyframes hop{0%,6%,100%{transform:none}1.2%{transform:scaleY(.92)}2.8%{transform:translateY(-10px) rotate(5deg)}4.8%{transform:scaleY(.94)}}
-@keyframes swing{0%,2%,13%,100%{transform:none}4%{transform:rotate(9deg)}6%{transform:rotate(-7deg)}8.3%{transform:rotate(4deg)}10.6%{transform:rotate(-2deg)}}
+/* js/app.js picks whose turn it is */
+.hop .appliance{animation:hop 1s ease-in-out}.hop .sign{animation:swing 2.2s ease-in-out}
+@keyframes hop{0%,100%{transform:none}20%{transform:scaleY(.92)}47%{transform:translateY(-10px) rotate(5deg)}80%{transform:scaleY(.94)}}
+@keyframes swing{0%,15%,100%{transform:none}30%{transform:rotate(9deg)}46%{transform:rotate(-7deg)}64%{transform:rotate(4deg)}82%{transform:rotate(-2deg)}}
 /* The decorations move down here when they don't fit beside the books */
 .trinkets{flex-wrap:nowrap;height:276px;gap:26px}.trinkets:empty{display:none}
 /* The padding keeps names and hearts in the middle of the front, not counting the darker edge */
