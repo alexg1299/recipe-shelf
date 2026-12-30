@@ -1,10 +1,10 @@
-import { COURSES, TOOLS, CUISINE_THEMES, MAX_PHOTOS, buildBooks, esc, homeBook, photosOf, safeLink, slug, toHash, toIngredients, toSteps, uniqueId } from './lib.js';
+import { addTimes, COURSES, TOOLS, CUISINE_THEMES, MAX_PHOTOS, buildBooks, esc, homeBook, photosOf, safeLink, slug, toHash, toIngredients, toSteps, uniqueId } from './lib.js';
 import { DISH_NAMES, dish } from './art.js';
 import { Repo, toBase64 } from './github.js';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'recipe-shelf-github', DRAFT = 'recipe-shelf-draft';
-const FIELDS = ['title', 'cuisine', 'course', 'from', 'link', 'serves', 'time', 'ingredients', 'steps', 'note', 'art'];
+const FIELDS = ['title', 'cuisine', 'course', 'from', 'link', 'serves', 'prep', 'cook', 'time', 'ingredients', 'steps', 'note', 'art'];
 const NEW_CUISINE = '__new__';
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
@@ -127,6 +127,19 @@ function drawOrigin() {
   $('from-label').textContent = origin() === 'family' ? 'Whose recipe is it?' : 'Where did you find it?'; $('from').placeholder = origin() === 'family' ? 'Grandma, Tía, Tita...' : 'A website, book or friend';
 }
 
+// The total follows prep and cook until you type your own, like "1 hr, plus chilling".
+let added = '';
+function drawTime() {
+  added = addTimes($('prep').value, $('cook').value);
+  const own = added && $('time').value.trim() !== added;
+  $('time-hint').textContent = own ? `Prep and cook add up to ${added}. Your total stays as you typed it.` : 'Prep and cook add up by themselves. If you only know the total, just fill in that.';
+}
+function addUp() {
+  const time = $('time').value.trim();
+  if (!time || time === added) $('time').value = addTimes($('prep').value, $('cook').value);
+}
+for (const id of ['prep', 'cook', 'time']) $(id).onchange = () => { if (/^\d+$/.test($(id).value.trim())) $(id).value = $(id).value.trim() + ' min'; drawTime(); };
+
 function fill(r = {}) {
   for (const f of FIELDS) $(f).value = Array.isArray(r[f]) ? r[f].join('\n') : r[f] || '';
   if (!$('course').value) $('course').value = 'Main';
@@ -134,7 +147,7 @@ function fill(r = {}) {
   for (const box of toolBoxes()) box.checked = !!r.tools?.includes(box.value);
   $('memory').checked = !!r.memory;
   setShots(photosOf(r), r.photo);
-  drawOrigin(); drawPreview(); syncCuisine();
+  drawOrigin(); drawPreview(); syncCuisine(); drawTime();
 }
 function start(r) {
   editing = r || null;
@@ -144,7 +157,9 @@ function start(r) {
   fill(r || store.get(DRAFT) || {});
   say('save-msg', '');
 }
-$('recipe').addEventListener('input', () => {
+$('recipe').addEventListener('input', (e) => {
+  if (e.target.id === 'prep' || e.target.id === 'cook') addUp();
+  drawTime();
   drawOrigin(); drawPreview();
   if (!editing) store.set(DRAFT, { ...Object.fromEntries(FIELDS.map((f) => [f, $(f).value])), origin: origin(), tools: tools(), memory: isHers() });
 });

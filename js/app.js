@@ -195,6 +195,8 @@ function prints(r) {
   }).join('')}${n > 1 ? `<button type="button" class="flip" aria-label="Next photo"><span>${top + 1} of ${n}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>` : ''}</div>`;
 }
 
+const facts = (list) => list.filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+
 function spread(b, i) {
   if (i === 0) return { left: '', right: cover(b) };
   if (i === 1) {
@@ -214,10 +216,11 @@ function spread(b, i) {
   const r = b.recipes[i - 2];
   const link = safeLink(r.link);
   const hers = r.memory && site.memorial;
+  const split = r.prep || r.cook; // some recipes only have a total
   const from = r.origin === 'family' ? `Family recipe${r.from ? ` from ${esc(r.from)}` : ''}` : r.from ? `Found: ${esc(r.from)}` : link ? 'A good find' : '';
   return {
     left: `<div class="page recipe-left">${prints(r)}<h2 tabindex="-1">${esc(r.title)}</h2>
-      <div class="facts"><dl>${[['Serves', r.serves], ['Time', r.time], ['Course', r.course]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${awakeButton()}</div><p class="awake-msg" role="status" hidden></p>
+      <div class="facts"><dl>${facts([['Serves', r.serves], ['Time', split ? '' : r.time], ['Course', r.course]])}</dl>${awakeButton()}${split ? `<dl class="times">${facts([['Prep', r.prep], ['Cook', r.cook], ['Total', r.time]])}</dl>` : ''}</div><p class="awake-msg" role="status" hidden></p>
       ${r.tools?.length ? `<p class="works"><b>Works in</b>${r.tools.map((t) => `<span>${toolIcon(t)}${esc(t)}</span>`).join('')}</p>` : ''}
       ${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}
       ${from || link || hers ? `<p class="from">${hers ? `<a class="tag hers" href="#${MEMORY}">${roseMark}From ${esc(site.memorial.call)}, with love</a>` : from ? `<span class="tag">${from}</span>` : ''}${link ? ` <a href="${esc(link)}" target="_blank" rel="noopener noreferrer">See the original</a>` : ''}</p>` : ''}

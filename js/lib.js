@@ -61,6 +61,22 @@ export function memoryOf(recipes) {
   return { recipes: hers, cards: hers.flatMap((r) => photosOf(r).filter((p) => p.card).map((p) => ({ src: p.src, caption: p.caption || r.title }))) };
 }
 
+// "1 hr 20 min", "1 1/2 hours" or "45" to minutes. Anything it can't be sure of, like "20-30 min", gives null.
+export function toMinutes(text) {
+  const t = plain(text).trim().replace(/\s*([¼½¾])/g, (_, f) => ` ${{ '¼': '1/4', '½': '1/2', '¾': '3/4' }[f]}`).trim();
+  const n = '(\\d+ \\d/\\d|\\d/\\d|\\d*\\.\\d+|\\d+)';
+  const m = t && t.match(new RegExp(`^(?:${n}\\s*(?:hours?|hrs?|h)\\.?)?(?:\\s*(?:and\\s+)?${n}\\s*(?:minutes?|mins?|m)?\\.?)?$`));
+  if (!m) return null;
+  const value = (s) => (s || '0').split(' ').reduce((sum, p) => { const [a, b = 1] = p.split('/'); return sum + a / b; }, 0);
+  return Math.round(value(m[1]) * 60 + value(m[2])) || null;
+}
+export const sayTime = (min) => [min >= 60 && `${Math.floor(min / 60)} hr`, min % 60 && `${min % 60} min`].filter(Boolean).join(' ');
+// Prep and cook added together, or '' if either one can't be read.
+export function addTimes(prep, cook) {
+  const parts = [prep, cook].filter((t) => String(t ?? '').trim()).map(toMinutes);
+  return parts.length && !parts.includes(null) ? sayTime(parts.reduce((a, b) => a + b)) : '';
+}
+
 const courseRank = (c) => { const i = COURSES.indexOf(c); return i < 0 ? 99 : i; };
 
 // Any cuisine without a ready-made design gets one from its name, so it always looks the same.
