@@ -10,7 +10,16 @@ details[open] summary::after{transform:rotate(-135deg)}
 .panel input:not([type=radio],[type=checkbox],[type=file]),.panel select,.panel textarea{display:block;width:100%;margin-top:5px;min-height:48px;padding:10px 14px;border:2px solid #a98bb0;border-radius:12px;background:#fff;font-weight:500}
 .panel textarea{resize:vertical;line-height:1.5}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-.four{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+/* The times read as a sum: prep + cook + waiting = total */
+.sum{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:end;margin-top:18px}
+.sum label{position:relative;width:110px;white-space:nowrap}
+#serves{width:110px}#serves,#prep,#cook,#wait,#time{padding-inline:8px}
+/* A typed total like "25 min, plus marinating" gets the room it needs */
+@supports(field-sizing:content){.sum label:last-child{width:auto;min-width:110px;max-width:100%}#time{field-sizing:content;width:auto;min-width:110px;max-width:100%}}
+.sum label+label::before{content:"+";position:absolute;left:-20px;bottom:0;width:20px;text-align:center;font-size:20px;line-height:48px}
+.sum label:last-child::before{content:"="}
+#time:read-only{background:#f3eefb;border-color:var(--c)}
+@media(max-width:600px){.sum{padding-left:20px}}
 .hint{display:block;font-weight:500;font-size:15px;color:var(--soft);line-height:1.4;margin-top:3px}
 fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 24px}legend{padding:0}
 .panel .pick{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500}
@@ -30,4 +39,4 @@ fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 24px}le
 #list{list-style:none;margin:10px 0 0;padding:0}
 #list li{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:2px solid var(--line)}
 #list li span{flex:1}#list small{display:block;color:var(--soft);font-size:15px}
-@media(max-width:600px){.four{grid-template-columns:1fr 1fr;gap:14px}.two,.photo-row{grid-template-columns:1fr}.panel{padding:18px 16px}#list .btn{padding:4px 12px}}
+@media(max-width:600px){.two,.photo-row{grid-template-columns:1fr}.panel{padding:18px 16px}#list .btn{padding:4px 12px}}

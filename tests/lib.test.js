@@ -99,7 +99,8 @@ test('prep and cook times add up, and unclear times are left alone', () => {
   for (const [t, n] of [['45', 45], ['45 min', 45], ['1 hr 20 min', 80], ['1 hour and 5 minutes', 65], ['1 1/2 hrs', 90], ['1½ hr', 90], ['½ hour', 30], ['1.5 h', 90], ['1h30m', 90], ['20-30 min', null], ['overnight', null], ['1 hr, plus chilling', null], ['', null]]) assert.equal(L.toMinutes(t), n, t);
   assert.equal(L.addTimes('15 min', '45 min'), '1 hr');
   assert.equal(L.addTimes('20 min', '1 hr 30 min'), '1 hr 50 min');
+  assert.equal(L.addTimes('15 min', '45 min', '4 hr'), '5 hr');
   assert.equal(L.addTimes('10 min', ''), '10 min');
   assert.equal(L.addTimes('10 min', 'overnight'), '');
-  for (const r of recipes) if (r.prep) assert.ok(r.time.startsWith(L.addTimes(r.prep, r.cook)), r.title);
+  for (const r of recipes) if (r.prep) assert.ok(r.time.startsWith(L.addTimes(r.prep, r.cook, r.wait)), r.title);
 });

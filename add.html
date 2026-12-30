@@ -76,11 +76,14 @@
       <label>Link to the original (optional) <input id="link" type="url" placeholder="https://"></label>
     </div>
     <div>
-      <div class="four">
+      <div class="two">
         <label>Serves <input id="serves" maxlength="30" placeholder="4"></label>
-        <label>Prep time <input id="prep" maxlength="30" placeholder="15 min"></label>
-        <label>Cook time <input id="cook" maxlength="30" placeholder="30 min"></label>
-        <label>Total time <input id="time" maxlength="40" placeholder="45 min" aria-describedby="time-hint"></label>
+      </div>
+      <div class="sum">
+        <label>Prep time <input id="prep" maxlength="30" placeholder="- min"></label>
+        <label>Cook time <input id="cook" maxlength="30" placeholder="- min"></label>
+        <label>Waiting time <input id="wait" maxlength="30" placeholder="- min" aria-describedby="time-hint"></label>
+        <label>Total time <input id="time" maxlength="40" placeholder="- min" aria-describedby="time-hint"></label>
       </div>
       <span class="hint" id="time-hint"></span>
     </div>

@@ -1,4 +1,4 @@
-import { COURSES, MEMORY, TOOLS, buildBooks, esc, fromHash, homeBook, memoryOf, photosOf, safeLink, search, sections, toHash } from './lib.js';
+import { addTimes, COURSES, MEMORY, TOOLS, buildBooks, esc, fromHash, homeBook, memoryOf, photosOf, safeLink, search, sections, toHash } from './lib.js';
 import { stepsWithAmounts } from './amounts.js';
 import { keepAwake, onAwakeChange } from './awake.js';
 import { bouquet, bowls, crock, dish, gadget, garland, keepsakes, pattern, plant, roseMark, screenIcon, toolIcon } from './art.js';
@@ -196,6 +196,11 @@ function prints(r) {
 }
 
 const facts = (list) => list.filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+// Under the boxes: "(20 min prep + 30 min cook)". Some recipes only have a total.
+function timeParts(r) {
+  const parts = [r.prep && `${esc(r.prep)} prep`, r.cook && `${esc(r.cook)} cook`, r.wait && `${esc(r.wait)} waiting`].filter(Boolean);
+  return parts.length ? `<small class="parts">${parts.map((p, i) => `<span>${i ? '+ ' : '('}${p}${i === parts.length - 1 ? ')' : ''}</span>`).join(' ')}</small>` : '';
+}
 
 function spread(b, i) {
   if (i === 0) return { left: '', right: cover(b) };
@@ -216,11 +221,10 @@ function spread(b, i) {
   const r = b.recipes[i - 2];
   const link = safeLink(r.link);
   const hers = r.memory && site.memorial;
-  const split = r.prep || r.cook; // some recipes only have a total
   const from = r.origin === 'family' ? `Family recipe${r.from ? ` from ${esc(r.from)}` : ''}` : r.from ? `Found: ${esc(r.from)}` : link ? 'A good find' : '';
   return {
     left: `<div class="page recipe-left">${prints(r)}<h2 tabindex="-1">${esc(r.title)}</h2>
-      <div class="facts"><dl>${facts([['Serves', r.serves], ['Time', split ? '' : r.time], ['Course', r.course]])}</dl>${awakeButton()}${split ? `<dl class="times">${facts([['Prep', r.prep], ['Cook', r.cook], ['Total', r.time]])}</dl>` : ''}</div><p class="awake-msg" role="status" hidden></p>
+      <div class="facts"><div><dl>${facts([['Serves', r.serves], [r.prep || r.cook || r.wait ? 'Total time' : 'Time', addTimes(r.prep, r.cook, r.wait) || r.time], ['Course', r.course]])}</dl>${timeParts(r)}</div>${awakeButton()}</div><p class="awake-msg" role="status" hidden></p>
       ${r.tools?.length ? `<p class="works"><b>Works in</b>${r.tools.map((t) => `<span>${toolIcon(t)}${esc(t)}</span>`).join('')}</p>` : ''}
       ${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}
       ${from || link || hers ? `<p class="from">${hers ? `<a class="tag hers" href="#${MEMORY}">${roseMark}From ${esc(site.memorial.call)}, with love</a>` : from ? `<span class="tag">${from}</span>` : ''}${link ? ` <a href="${esc(link)}" target="_blank" rel="noopener noreferrer">See the original</a>` : ''}</p>` : ''}

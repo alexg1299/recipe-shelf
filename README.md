@@ -6,28 +6,24 @@ Plain HTML, CSS and JavaScript: no build step, no packages, no database. Recipes
 
 ## 1. Put it on GitHub
 
-This folder is already a git repo. With the GitHub CLI:
+This folder is already a git repo. The easiest way is [GitHub Desktop](https://desktop.github.com): **File, Add local repository**, pick this folder, then **Publish repository**. Name it `recipe-shelf`. It can stay private.
+
+With the GitHub CLI instead:
 
 ```sh
-gh repo create recipe-shelf --public --source . --push
+gh repo create recipe-shelf --private --source . --push
 ```
 
-Or make an empty `recipe-shelf` repo on github.com, then:
+## 2. Put it online with Cloudflare Pages
 
-```sh
-git remote add origin https://github.com/YOUR-USERNAME/recipe-shelf.git
-git push -u origin main
-```
+1. In the Cloudflare dashboard, open **Workers & Pages** and choose **Create application**.
+2. At the bottom of that page, follow the link to **Pages**, then **Import an existing Git repository**. (The main option there makes a Worker, which needs extra setup.)
+3. Pick the `recipe-shelf` repo and choose **Begin setup**.
+4. Production branch: `main`. Framework preset: None. Build command: `exit 0`. Build output directory: `/`.
+5. Deploy, and check the `.pages.dev` address it gives you.
+6. In the project, open **Custom domains**, choose **Set up a custom domain**, enter `recipes.alexandragarcia.me` and confirm. Cloudflare adds the DNS record. Don't add it yourself first, or the address can show a 522 error.
 
-## 2. Put it online at recipes.alexandragarcia.me
-
-Use whichever host your portfolio is on.
-
-**Vercel, Netlify or Cloudflare Pages:** import the repo as a new project. Framework: none (Vercel calls it "Other"). Build command: empty. Output folder: the repo root. Then add `recipes.alexandragarcia.me` under the project's domains, and add the DNS record it shows you.
-
-**GitHub Pages:** in the repo, go to Settings, Pages. Deploy from a branch, `main`, `/ (root)`. Add a DNS record of type `CNAME`, name `recipes`, value `YOUR-USERNAME.github.io`. Enter `recipes.alexandragarcia.me` as the custom domain, then turn on Enforce HTTPS. On a free GitHub plan the repo has to be public.
-
-None of this touches your portfolio site. If you choose another address, change it in the `og:image` line of `index.html` too.
+None of this touches your portfolio site. If you choose another address, change it in the `og:image` line of `index.html` too. Any other static host works as well: no build command, and the repo root as the output folder.
 
 ## 3. Add recipes
 
@@ -40,6 +36,8 @@ Open `/add.html` (there is a link at the bottom of the shelf) and follow the ste
 - Changes appear once your host finishes deploying, usually a minute or two.
 
 Delete the sample recipes from the same page when you are ready.
+
+Fill in prep, cook or waiting time (like chilling or marinating) and the total adds itself up. If you only know the total, fill in just that.
 
 ## How the books work
 
@@ -69,7 +67,7 @@ Every recipe has both, and each phone or tablet remembers its own choice.
 
 ## Who can see it
 
-Anyone with the link. A `noindex` tag asks search engines not to list it; remove that line from `index.html` to be listed. In a public repo, the recipes and photos are public on GitHub as well, including ones you delete later, because git keeps history.
+Anyone with the link. A `noindex` tag asks search engines not to list it; remove that line from `index.html` to be listed. Keeping the repo private doesn't hide the site, but it does keep old and deleted recipes and photos out of view, because git keeps history.
 
 ## Run it on your computer
 

@@ -1,10 +1,10 @@
-import { addTimes, COURSES, TOOLS, CUISINE_THEMES, MAX_PHOTOS, buildBooks, esc, homeBook, photosOf, safeLink, slug, toHash, toIngredients, toSteps, uniqueId } from './lib.js';
+import { addTimes, toMinutes, COURSES, TOOLS, CUISINE_THEMES, MAX_PHOTOS, buildBooks, esc, homeBook, photosOf, safeLink, slug, toHash, toIngredients, toSteps, uniqueId } from './lib.js';
 import { DISH_NAMES, dish } from './art.js';
 import { Repo, toBase64 } from './github.js';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'recipe-shelf-github', DRAFT = 'recipe-shelf-draft';
-const FIELDS = ['title', 'cuisine', 'course', 'from', 'link', 'serves', 'prep', 'cook', 'time', 'ingredients', 'steps', 'note', 'art'];
+const FIELDS = ['title', 'cuisine', 'course', 'from', 'link', 'serves', 'prep', 'cook', 'wait', 'time', 'ingredients', 'steps', 'note', 'art'];
 const NEW_CUISINE = '__new__';
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
@@ -127,18 +127,24 @@ function drawOrigin() {
   $('from-label').textContent = origin() === 'family' ? 'Whose recipe is it?' : 'Where did you find it?'; $('from').placeholder = origin() === 'family' ? 'Grandma, Tía, Tita...' : 'A website, book or friend';
 }
 
-// The total follows prep and cook until you type your own, like "1 hr, plus chilling".
-let added = '';
+// The total is always the sum of its parts. It can only be typed when all the parts are empty.
+const PARTS = ['prep', 'cook', 'wait'];
+let typed = ''; // a total typed by hand, put back if the parts are cleared
 function drawTime() {
-  added = addTimes($('prep').value, $('cook').value);
-  const own = added && $('time').value.trim() !== added;
-  $('time-hint').textContent = own ? `Prep and cook add up to ${added}. Your total stays as you typed it.` : 'Prep and cook add up by themselves. If you only know the total, just fill in that.';
+  const box = $('time'), split = PARTS.some((id) => $(id).value.trim());
+  for (const id of PARTS) {
+    const v = $(id).value.trim();
+    $(id).setCustomValidity(v && toMinutes(v) === null ? 'Write this like 20 min or 1 hr 30 min, or leave it empty.' : '');
+  }
+  if (split) box.value = addTimes(...PARTS.map((id) => $(id).value));
+  else if (box.readOnly) box.value = typed;
+  else typed = box.value;
+  box.readOnly = split;
+  $('time-hint').textContent = split
+    ? 'The total adds itself up. Write times like 20 min or 1 hr 30 min. Waiting is for things like chilling or marinating.'
+    : 'Fill in prep, cook or waiting (like chilling or marinating) and the total adds itself up. If you only know the total, fill in just that.';
 }
-function addUp() {
-  const time = $('time').value.trim();
-  if (!time || time === added) $('time').value = addTimes($('prep').value, $('cook').value);
-}
-for (const id of ['prep', 'cook', 'time']) $(id).onchange = () => { if (/^\d+$/.test($(id).value.trim())) $(id).value = $(id).value.trim() + ' min'; drawTime(); };
+for (const id of [...PARTS, 'time']) $(id).onchange = () => { if (/^\d+$/.test($(id).value.trim())) $(id).value = $(id).value.trim() + ' min'; drawTime(); };
 
 function fill(r = {}) {
   for (const f of FIELDS) $(f).value = Array.isArray(r[f]) ? r[f].join('\n') : r[f] || '';
@@ -147,6 +153,7 @@ function fill(r = {}) {
   for (const box of toolBoxes()) box.checked = !!r.tools?.includes(box.value);
   $('memory').checked = !!r.memory;
   setShots(photosOf(r), r.photo);
+  typed = ''; $('time').readOnly = false;
   drawOrigin(); drawPreview(); syncCuisine(); drawTime();
 }
 function start(r) {
@@ -158,7 +165,6 @@ function start(r) {
   say('save-msg', '');
 }
 $('recipe').addEventListener('input', (e) => {
-  if (e.target.id === 'prep' || e.target.id === 'cook') addUp();
   drawTime();
   drawOrigin(); drawPreview();
   if (!editing) store.set(DRAFT, { ...Object.fromEntries(FIELDS.map((f) => [f, $(f).value])), origin: origin(), tools: tools(), memory: isHers() });

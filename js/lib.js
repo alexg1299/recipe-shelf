@@ -71,9 +71,9 @@ export function toMinutes(text) {
   return Math.round(value(m[1]) * 60 + value(m[2])) || null;
 }
 export const sayTime = (min) => [min >= 60 && `${Math.floor(min / 60)} hr`, min % 60 && `${min % 60} min`].filter(Boolean).join(' ');
-// Prep and cook added together, or '' if either one can't be read.
-export function addTimes(prep, cook) {
-  const parts = [prep, cook].filter((t) => String(t ?? '').trim()).map(toMinutes);
+// Prep, cook and waiting added together, or '' if any of them can't be read.
+export function addTimes(...times) {
+  const parts = times.filter((t) => String(t ?? '').trim()).map(toMinutes);
   return parts.length && !parts.includes(null) ? sayTime(parts.reduce((a, b) => a + b)) : '';
 }
 
