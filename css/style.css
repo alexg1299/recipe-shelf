@@ -179,12 +179,21 @@ footer a:hover .fork{transform:rotate(-8deg)}footer a:hover .knife{transform:rot
 footer a:focus-visible{border-radius:50%;outline-color:var(--ink)}
 footer a:hover{text-decoration:underline}
 
-/* Grandma: her photo on the shelf stays still, and tapping it opens her page */
+/* Grandma: her photo stays still. Point at it and the flowers turn and the candle flickers; tapping opens her page */
 .gold{display:block;overflow:hidden;background:#fffdfb;border:7px solid #d8b56a;border-radius:9px;padding:5px;line-height:0}
 .gold img,.gold svg{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
 .memory{position:relative;display:block;width:172px;aspect-ratio:172/150;margin-left:-8px;margin-right:12px}
 .memory .gold{position:absolute;left:16.5%;bottom:0;width:64%;height:92%}
 .keepsakes{position:absolute;inset:0;width:100%;height:100%}
+.bloom{animation:bloom 7s linear infinite}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flame 1.3s ease-in-out infinite}
+.glow{transform-box:fill-box;transform-origin:50% 50%;animation:glow 1.3s ease-in-out infinite}
+.keepsakes :is(.bloom,.flame,.glow){animation-play-state:paused} /* pausing, so nothing jumps when you move away */
+.memory:focus-visible :is(.bloom,.flame,.glow){animation-play-state:running}
+@media(hover:hover){.memory:hover :is(.bloom,.flame,.glow){animation-play-state:running}}
+@keyframes bloom{to{transform:rotate(360deg)}}
+@keyframes flame{0%,100%{transform:none}20%{transform:rotate(-7deg) scale(.94,1.1)}45%{transform:rotate(6deg) scale(1.05,.92)}70%{transform:rotate(-4deg) scale(.96,1.14)}}
+@keyframes glow{0%,100%{transform:none}30%{transform:scale(1.1)}60%{transform:scale(.95)}}
 .rose-mark{width:20px;height:20px;vertical-align:-4px;overflow:visible}
 .tag.hers{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:2px 14px 2px 9px;color:var(--ink);background:#fff}
 .tag.hers .rose-mark{width:24px;height:24px}
