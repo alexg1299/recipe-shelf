@@ -214,7 +214,7 @@ function spread(b, i) {
   const r = b.recipes[i - 2];
   const link = safeLink(r.link);
   const hers = r.memory && site.memorial;
-  const from = r.sample ? 'Sample recipe' : r.origin === 'family' ? `Family recipe${r.from ? ` from ${esc(r.from)}` : ''}` : r.from ? `Found: ${esc(r.from)}` : link ? 'A good find' : '';
+  const from = r.origin === 'family' ? `Family recipe${r.from ? ` from ${esc(r.from)}` : ''}` : r.from ? `Found: ${esc(r.from)}` : link ? 'A good find' : '';
   return {
     left: `<div class="page recipe-left">${prints(r)}<h2 tabindex="-1">${esc(r.title)}</h2>
       <div class="facts"><dl>${[['Serves', r.serves], ['Time', r.time], ['Course', r.course]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${awakeButton()}</div><p class="awake-msg" role="status" hidden></p>
