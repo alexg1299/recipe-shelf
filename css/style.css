@@ -37,9 +37,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 #home{min-height:100vh;display:flex;flex-direction:column}
 /* The storefront: a striped awning with the shop sign hanging from it */
 header{text-align:center;margin-bottom:24px}
-.awning{position:relative;z-index:1;height:60px;border-top:7px solid var(--pink);
+.awning{position:relative;z-index:1;height:67px;border-top:7px solid var(--pink);
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='60'%3E%3Cpath d='M0 0h88v37a22 22 0 0 1-44 0 22 22 0 0 1-44 0z' fill='%23e3a3b8'/%3E%3Cpath d='M0 0h44v31a22 22 0 0 1-44 0z' fill='%23f58ba4'/%3E%3Cpath d='M44 0h44v31a22 22 0 0 1-44 0z' fill='%23fff'/%3E%3C/svg%3E") 50% 0 repeat-x}
-.hang{position:relative;width:fit-content;max-width:calc(100% - 20px);margin:-34px auto 0;padding-top:52px;transform-origin:50% 0;animation:settle 6s ease-in-out .4s}
+.hang{position:relative;width:fit-content;max-width:calc(100% - 20px);margin:-41px auto 0;padding-top:52px;transform-origin:50% 0;animation:settle 6s ease-in-out .4s}
 .hang::before{content:"";position:absolute;inset:0 46px auto;height:64px;border:solid #d99a62;border-width:0 4px}
 .shop-sign{position:relative;padding:20px 46px 17px;border:4px solid var(--cloth);border-radius:24px;box-shadow:0 7px 0 #e9a9bd;
   background:radial-gradient(circle at 44px 10px,var(--pink) 4px,transparent 4.6px),radial-gradient(circle at calc(100% - 44px) 10px,var(--pink) 4px,transparent 4.6px),#fffaf0}
@@ -291,8 +291,8 @@ dt{font-size:14px;line-height:1.3}dd{margin:0;font-weight:700;line-height:1.3}
 }
 @media(max-width:600px){
   header{margin-bottom:18px}
-  .awning{height:46px;border-top-width:6px;background-size:66px 45px}
-  .hang{margin-top:-28px;padding-top:38px}.hang::before{inset-inline:30px;height:48px;border-width:0 3px}
+  .awning{height:51px;border-top-width:6px;background-size:66px 45px}
+  .hang{margin-top:-33px;padding-top:38px}.hang::before{inset-inline:30px;height:48px;border-width:0 3px}
   .shop-sign{padding:15px 14px 11px;border-width:3px;border-radius:19px;box-shadow:0 5px 0 #e9a9bd;background:radial-gradient(circle at 28px 8px,var(--pink) 3px,transparent 3.6px),radial-gradient(circle at calc(100% - 28px) 8px,var(--pink) 3px,transparent 3.6px),#fffaf0}
   .shop-sign::before{inset:3px;border-width:2px;border-radius:13px;clip-path:polygon(0 0,16px 0,16px 11px,36px 11px,36px 0,calc(100% - 36px) 0,calc(100% - 36px) 11px,calc(100% - 16px) 11px,calc(100% - 16px) 0,100% 0,100% 100%,0 100%)}
   #name{font-size:clamp(29px,9.6vw,40px);-webkit-text-stroke-width:8px}#tagline{margin-top:3px;font-size:clamp(17px,5.3vw,21px)}
