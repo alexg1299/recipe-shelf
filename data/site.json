@@ -1,6 +1,13 @@
 {
   "name": "Cocina & Kusina",
   "tagline": "Family Favorites and Good Finds",
+  "memorial": {
+    "call": "Grandma",
+    "name": "",
+    "years": "",
+    "photo": "",
+    "words": "A few words about her will go here: what she loved to cook, what her kitchen smelled like, something she always said."
+  },
   "books": [
     { "id": "mexican", "name": "Mexican", "cuisine": "Mexican", "color": "mint", "pattern": "papel" },
     { "id": "filipino", "name": "Filipino", "cuisine": "Filipino", "color": "ube", "pattern": "parol" },

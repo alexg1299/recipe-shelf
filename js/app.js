@@ -1,7 +1,7 @@
-import { COURSES, TOOLS, buildBooks, esc, fromHash, homeBook, photosOf, safeLink, search, sections, toHash } from './lib.js';
+import { COURSES, MEMORY, TOOLS, buildBooks, esc, fromHash, homeBook, memoryOf, photosOf, safeLink, search, sections, toHash } from './lib.js';
 import { stepsWithAmounts } from './amounts.js';
 import { keepAwake, onAwakeChange } from './awake.js';
-import { bowls, crock, dish, gadget, pattern, plant, screenIcon, toolIcon } from './art.js';
+import { bouquet, bowls, crock, dish, gadget, garland, keepsakes, pattern, plant, roseMark, screenIcon, toolIcon } from './art.js';
 
 const $ = (s) => document.querySelector(s);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -19,14 +19,20 @@ try { owner = !!localStorage.getItem('recipe-shelf-github'); } catch {}
 const picture = (r, cls = '') => r.photo
   ? `<img class="${cls}" src="${esc(r.photo)}" alt="${esc(r.title)}" loading="lazy">`
   : `<div class="${cls}">${dish(r)}</div>`;
+// A small rose marks each of Grandma's recipes.
+const mark = (r) => (r.memory && site.memorial ? ` ${roseMark}` : '');
+const portrait = (m, alt) => (m.photo ? `<img src="${esc(m.photo)}" alt="${esc(alt)}">` : bouquet);
 const count = (n, word = 'recipe') => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /* ---------- Shelf ---------- */
-// Two picture frames show different dishes each visit: real photos once two recipes have them.
+// Picture frames show different dishes each visit: real photos once two recipes have them.
+// Grandma's photo takes the place of the first one.
 function frames() {
   const real = recipes.filter((r) => r.photo);
   const pool = [...(real.length > 1 ? real : recipes)];
-  return ['f1 rose', 'f2 sky'].map((look) => {
+  const m = site.memorial;
+  return ['f1 rose', 'f2 sky'].map((look, i) => {
+    if (!i && m) return `<a class="decor memory" href="#${MEMORY}" aria-label="Remembering ${esc(m.name || m.call)}" title="Remembering ${esc(m.call)}"><span class="gold">${portrait(m, '')}</span>${keepsakes}</a>`;
     const [r] = pool.splice(Math.floor(Math.random() * pool.length), 1);
     if (!r) return '';
     return `<a class="decor frame ${look}" href="${toHash(homeBook(books, r).id, r.id)}" aria-label="Open ${esc(r.title)}" title="${esc(r.title)}">${picture(r, 'frame-pic')}</a>`;
@@ -76,7 +82,7 @@ function fitDecor() {
   if (!width || width === fitted) return;
   fitted = width;
   const row = $('.books'), pick = (...all) => all.map($).filter(Boolean);
-  const left = pick('.d1', '.f1'), right = pick('.d2', '.d3', '.f2'), extra = $('.f2');
+  const left = pick('.d1', '.f1', '.memory'), right = pick('.d2', '.d3', '.f2'), extra = $('.f2');
   const bottom = (el) => el.getBoundingClientRect().bottom;
   const fits = (end) => Math.abs(bottom(left[0]) - bottom(end)) < 20; // the round frame sits a little higher
   row.prepend(...left); row.append(...right);
@@ -91,7 +97,7 @@ function fitDecor() {
 }
 
 // Decorations sway under the mouse and toss when clicked or tapped.
-const decorOf = (e) => e.target.closest?.('.decor:not(.frame)');
+const decorOf = (e) => e.target.closest?.('.decor:not(.frame, .memory)');
 $('#shelf').addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') decorOf(e)?.classList.add('dance'); });
 $('#shelf').addEventListener('click', (e) => { if (!calm.matches) decorOf(e)?.classList.add('toss'); });
 // Finish the sway before stopping, so nothing snaps back.
@@ -126,6 +132,12 @@ function setFilter(next) {
   drawResults();
 }
 
+// One line of a contents page, for results and Grandma's page
+function row(r, facts) {
+  const b = homeBook(books, r), page = pageNo(b.recipes.indexOf(r) + 2);
+  return `<li><a class="toc hit" href="${toHash(b.id, r.id)}">${picture(r, 'toc-pic')}<span><strong>${esc(r.title)}${mark(r)}</strong><small>${esc(facts.filter(Boolean).join(', '))}</small></span><i></i><b aria-label="page ${page}">${page}</b></a></li>`;
+}
+
 function drawResults() {
   const q = $('#q').value.trim();
   const active = !!(q || filter);
@@ -136,10 +148,6 @@ function drawResults() {
   const hits = search(recipes, q, filter);
   $('#found').textContent = hits.length ? `${count(hits.length)} found` : 'No recipes found';
 
-  const row = (r, facts) => {
-    const b = homeBook(books, r), page = pageNo(b.recipes.indexOf(r) + 2);
-    return `<li><a class="toc hit" href="${toHash(b.id, r.id)}">${picture(r, 'toc-pic')}<span><strong>${esc(r.title)}</strong><small>${esc(facts.filter(Boolean).join(', '))}</small></span><i></i><b aria-label="page ${page}">${page}</b></a></li>`;
-  };
   // Browsing a tab groups recipes by book. Searching keeps the best matches first.
   const list = q
     ? `<ul>${hits.map((r) => row(r, [r.cuisine, r.course, r.time])).join('')}</ul>`
@@ -195,7 +203,7 @@ function spread(b, i) {
       const g = b.group(r);
       const head = g !== last ? `<h3>${esc(b.cuisine && COURSES.includes(g) ? plural(g) : g)}</h3>` : '';
       last = g;
-      return `${head}<a class="toc" href="${toHash(b.id, r.id)}">${picture(r, 'toc-pic')}<span>${esc(r.title)}</span><i></i><b>${pageNo(n + 2)}</b></a>`;
+      return `${head}<a class="toc" href="${toHash(b.id, r.id)}">${picture(r, 'toc-pic')}<span>${esc(r.title)}${mark(r)}</span><i></i><b>${pageNo(n + 2)}</b></a>`;
     }).join('');
     const star = b.recipes.find((r) => r.photo) || b.recipes[0];
     return {
@@ -205,18 +213,33 @@ function spread(b, i) {
   }
   const r = b.recipes[i - 2];
   const link = safeLink(r.link);
+  const hers = r.memory && site.memorial;
   const from = r.sample ? 'Sample recipe' : r.origin === 'family' ? `Family recipe${r.from ? ` from ${esc(r.from)}` : ''}` : r.from ? `Found: ${esc(r.from)}` : link ? 'A good find' : '';
   return {
     left: `<div class="page recipe-left">${prints(r)}<h2 tabindex="-1">${esc(r.title)}</h2>
       <div class="facts"><dl>${[['Serves', r.serves], ['Time', r.time], ['Course', r.course]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${awakeButton()}</div><p class="awake-msg" role="status" hidden></p>
       ${r.tools?.length ? `<p class="works"><b>Works in</b>${r.tools.map((t) => `<span>${toolIcon(t)}${esc(t)}</span>`).join('')}</p>` : ''}
       ${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}
-      ${from || link ? `<p class="from">${from ? `<span class="tag">${from}</span>` : ''}${link ? ` <a href="${esc(link)}" target="_blank" rel="noopener noreferrer">See the original</a>` : ''}</p>` : ''}
+      ${from || link || hers ? `<p class="from">${hers ? `<a class="tag hers" href="#${MEMORY}">${roseMark}From ${esc(site.memorial.call)}, with love</a>` : from ? `<span class="tag">${from}</span>` : ''}${link ? ` <a href="${esc(link)}" target="_blank" rel="noopener noreferrer">See the original</a>` : ''}</p>` : ''}
       <span class="no">${pageNo(i)}</span></div>`,
     right: `<div class="page"><h3>Ingredients</h3>${listed(r.ingredients, 'ul', 'ing')}<div class="row"><h3>Steps</h3>${tick('amounts', 'Show amounts')}</div>${stepList(r)}<span class="no">${pageNo(i) + 1}</span></div>`,
   };
 }
 const plural = (c) => ({ Main: 'Mains', Side: 'Sides', Soup: 'Soups', Dessert: 'Desserts', Drink: 'Drinks', Sauce: 'Sauces', Appetizer: 'Appetizers', Snack: 'Snacks', Salad: 'Salads', Bread: 'Breads' })[c] || c;
+
+/* ---------- Remembering Grandma ---------- */
+function drawMemory() {
+  const m = site.memorial, hers = memoryOf(recipes);
+  $('#memory-page').innerHTML = `<div class="her"><div class="gold">${portrait(m, m.name || m.call)}</div>${garland}
+      <p>In loving memory of</p><h1 tabindex="-1">${esc(m.name || m.call)}</h1>${m.years ? `<p>${esc(m.years)}</p>` : ''}</div>
+    <div>${m.words ? `<p class="words">${esc(m.words)}</p>` : ''}
+      <h2>Her recipes</h2>${hers.recipes.length ? `<ul>${hers.recipes.map((r) => row(r, [r.cuisine, r.course])).join('')}</ul>` : '<p>Recipes marked as hers will show up here.</p>'}
+      <h2>In her handwriting</h2>${hers.cards.length ? `<div class="cards">${hers.cards.map((p, i) => `<button type="button" data-i="${i}" aria-label="See the whole card: ${esc(p.caption)}"><img src="${esc(p.src)}" alt="" loading="lazy"><span class="cap">${esc(p.caption)}</span></button>`).join('')}</div>` : '<p>Photos of her recipe cards will show up here.</p>'}</div>`;
+}
+$('#memory').addEventListener('click', (e) => {
+  const card = e.target.closest('.cards button');
+  if (card) { big = memoryOf(recipes).cards; showBig(Number(card.dataset.i)); $('#viewer').showModal(); }
+});
 
 /* ---------- Turning pages ---------- */
 function put(s) { $('#left').innerHTML = s.left; $('#right').innerHTML = s.right; showPrefs(); }
@@ -362,23 +385,31 @@ function route() {
   const { book, recipe } = fromHash(location.hash);
   const b = books.find((x) => x.id === book);
   $('#viewer').close();
-  if (!b) {
+  const memory = !!site.memorial && book === MEMORY;
+  if (!$('#home').hidden) cameFrom = scrollY;
+  if (!b || memory) {
     if (flight) { flight.cancel(); flight = null; $('#leaf').hidden = true; }
-    const was = open;
+    const was = open ? `.spine[href="${toHash(open.id)}"]` : $('#memory').hidden ? '' : '.memory';
     keepAwake(false);
     open = null; at = 0;
-    $('#reader').hidden = true; $('#home').hidden = false;
+    $('#reader').hidden = true; $('#home').hidden = memory; $('#memory').hidden = !memory;
+    if (memory) {
+      drawMemory();
+      document.title = `Remembering ${site.memorial.call} | ${site.name}`;
+      scrollTo(0, 0);
+      $('#memory h1').focus({ preventScroll: true });
+      return;
+    }
     document.title = site.name;
-    if (was) { scrollTo(0, cameFrom); document.querySelector(`.spine[href="${toHash(was.id)}"]`)?.focus({ preventScroll: true }); }
+    if (was) { scrollTo(0, cameFrom); document.querySelector(was)?.focus({ preventScroll: true }); }
     return;
   }
   const n = b.recipes.findIndex((r) => r.id === recipe);
   const to = n < 0 ? 1 : n + 2;
   if (open === b) { turn(to); }
   else {
-    if (!open) cameFrom = scrollY;
     open = b; at = 0;
-    $('#home').hidden = true; $('#reader').hidden = false;
+    $('#home').hidden = $('#memory').hidden = true; $('#reader').hidden = false;
     $('#book').className = `book ${b.color}`;
     keepAwake(prefs.awake);
     put(spread(b, 0));
@@ -405,6 +436,7 @@ addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') showBig(bigAt - 1);
     return;
   }
+  if (e.key === 'Escape' && !$('#memory').hidden) $('#memory .home').click();
   if (!open || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === 'ArrowRight' && !$('#next').hidden) $('#next').click();
   if (e.key === 'ArrowLeft' && !$('#prev').hidden) $('#prev').click();

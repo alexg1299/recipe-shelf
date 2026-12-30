@@ -88,3 +88,9 @@ test('saved recipes are complete', () => {
     assert.ok(L.photosOf(r).length <= L.MAX_PHOTOS);
   }
 });
+
+test('the remembering page gathers her recipes and only the photos marked as her handwriting', () => {
+  const m = L.memoryOf([{ title: 'B', memory: true, photos: [{ src: 'dish.jpg' }, { src: 'card.jpg', card: true }] }, { title: 'A', memory: true }, { title: 'C', photos: [{ src: 'x.jpg', card: true }] }]);
+  assert.deepEqual(m.recipes.map((r) => r.title), ['A', 'B']);
+  assert.deepEqual(m.cards, [{ src: 'card.jpg', caption: 'B' }]);
+});

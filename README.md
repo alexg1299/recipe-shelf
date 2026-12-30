@@ -78,6 +78,17 @@ npm start   # http://localhost:4173 (uses Python 3)
 npm test    # needs Node 20 or newer
 ```
 
+## Grandma's page
+
+Her photo on the shelf opens `#remembering`. Fill in the `memorial` part of `data/site.json`:
+
+- `call`: what you called her, like Grandma, Lola or Abuela. It shows in "From Grandma, with love".
+- `name`, `years`: shown on her page. Leave them empty to hide them. The site is public, so years are safer than full dates.
+- `photo`: put the picture in `photos/`, then write its path, like `photos/grandma.jpg`. Until then the frame shows her roses and hibiscus.
+- `words`: a few lines about her. Use `\n` for a new line. **Replace the placeholder before you share the site.**
+
+When you add a recipe, tick "One of Grandma's recipes" and it gets a rose and joins her page. On each photo you can tick "Her handwriting" to show it there too. To take the page away, delete the `memorial` part.
+
 ## Files
 
 | Path | What it is |

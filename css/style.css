@@ -93,11 +93,11 @@ select.chip option{background:#fff;color:var(--ink)}
   select option:focus-visible{outline-offset:-3px;border-radius:12px}
   select option::checkmark{color:var(--pink);order:1;margin-left:auto}
 }
-#clear,#back,#end{flex:none;height:44px;border-radius:22px;background:var(--pink);color:#fff;padding:4px 16px 4px 12px;white-space:nowrap;box-shadow:0 4px 0 #e9a9bd}
-#clear svg,#back svg,#end svg{width:20px;stroke-width:2.4;transition:transform .2s ease-out}
-#clear:hover svg,#back:hover svg,#end:hover svg{transform:rotate(-10deg)}
-#clear .short,#back .short{display:none}
-#clear:hover,#back:hover,#end:hover{background:#9c264d}
+#clear,#back,#end,#memory .home{flex:none;height:44px;border-radius:22px;background:var(--pink);color:#fff;padding:4px 16px 4px 12px;white-space:nowrap;box-shadow:0 4px 0 #e9a9bd}
+#clear svg,#back svg,#end svg,#memory .home svg{width:20px;stroke-width:2.4;transition:transform .2s ease-out}
+#clear:hover svg,#back:hover svg,#end:hover svg,#memory .home:hover svg{transform:rotate(-10deg)}
+#clear .short,#back .short,#memory .home .short{display:none}
+#clear:hover,#back:hover,#end:hover,#memory .home:hover{background:#9c264d}
 .text{border:0;background:none;color:var(--pink);text-decoration:underline;min-height:44px;cursor:pointer;font-weight:700}
 
 /* One shelf tile repeats, so extra books start a new shelf */
@@ -178,6 +178,28 @@ footer a svg{position:absolute;top:14px;width:20px;height:85px;transition:transf
 footer a:hover .fork{transform:rotate(-8deg)}footer a:hover .knife{transform:rotate(8deg)}
 footer a:focus-visible{border-radius:50%;outline-color:var(--ink)}
 footer a:hover{text-decoration:underline}
+
+/* Grandma: her photo on the shelf stays still, and tapping it opens her page */
+.gold{display:block;overflow:hidden;background:#fffdfb;border:7px solid #d8b56a;border-radius:9px;padding:5px;line-height:0}
+.gold img,.gold svg{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
+.memory{position:relative;display:block;width:172px;aspect-ratio:172/150;margin-left:-8px;margin-right:12px}
+.memory .gold{position:absolute;left:16.5%;bottom:0;width:64%;height:92%}
+.keepsakes{position:absolute;inset:0;width:100%;height:100%}
+.rose-mark{width:20px;height:20px;vertical-align:-4px;overflow:visible}
+.tag.hers{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:2px 14px 2px 9px;color:var(--ink);background:#fff}
+.tag.hers .rose-mark{width:24px;height:24px}
+#memory{max-width:1060px;margin:auto;padding:16px 28px 40px}
+#memory-page{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:start;margin:26px 0 0;padding:44px 46px 48px;background:var(--paper);border-radius:14px;box-shadow:0 0 0 11px var(--c),0 8px 0 11px var(--d)}
+.her{text-align:center}.her p{margin:0}
+.her .gold{width:min(230px,74%);aspect-ratio:4/5;margin:0 auto;border-width:11px;padding:8px;border-radius:12px}
+.garland{display:block;width:min(290px,96%);margin:-34px auto 10px;position:relative}
+#memory h1{margin:2px 0 4px;padding:0;font-size:clamp(34px,4.4vw,50px);color:inherit;-webkit-text-stroke:0;overflow-wrap:break-word}#memory h1:focus{outline:0}
+#memory h2{margin:26px 0 4px;font-size:28px}
+#memory ul{list-style:none;margin:0;padding:0}
+.words{margin:0;font:700 25px/1.35 "Gaegu",var(--text);white-space:pre-line}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:12px}
+.cards button{padding:8px 8px 6px;border:0;border-radius:4px;background:#fff;color:inherit;box-shadow:0 2px 9px #4b2c5038;cursor:pointer}
+.cards img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px;margin-bottom:6px}
 
 /* Open book */
 #reader{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:16px;max-width:1200px;margin:auto}
@@ -298,7 +320,8 @@ dt{font-size:14px;line-height:1.3}dd{margin:0;font-weight:700;line-height:1.3}
   #name{font-size:clamp(29px,9.6vw,40px);-webkit-text-stroke-width:8px}#tagline{margin-top:3px;font-size:clamp(17px,5.3vw,21px)}
   .books{gap:0 4px;padding:0 6px}
   #results{width:calc(100% - 32px);margin-top:28px;box-shadow:0 0 0 8px var(--c),0 6px 0 8px var(--d)}#results .page{padding:20px 16px 26px}.toc.hit{min-height:70px;gap:11px}.hit .toc-pic{width:68px;height:54px}
-  .trinkets{height:206px;gap:12px}.d1{width:98px}.d2{width:72px}.d3{width:84px}.f1{width:80px;height:98px;border-width:7px;padding:4px}.f2{display:none}
+  .trinkets{height:206px;gap:12px}.d1{width:98px}.d2{width:72px}.d3{width:84px}.f1{width:80px;height:98px;border-width:7px;padding:4px}.f2{display:none}.memory{width:112px}.memory .gold{border-width:4px;padding:3px}
+  #memory{padding:10px 14px 28px}#memory-page{grid-template-columns:1fr;gap:18px;padding:24px 18px 28px;margin:16px 8px;box-shadow:0 0 0 8px var(--c),0 6px 0 8px var(--d)}#memory .hit{min-height:70px;gap:11px}
   .spine{width:76px;padding-right:7px;box-shadow:inset -7px 0 0 var(--d)}
   .spine-name{font-size:31px}.spine-name.mid{font-size:29px}.spine-name.slim{font-size:23px}.spine-name.long{font-size:19px}
   .facts{gap:8px 5px}dl{gap:5px}dl div{padding:6px 10px}.awake{gap:3px;padding:4px 9px 4px 4px;font-size:16px}.screen{width:28px}
@@ -306,7 +329,7 @@ dt{font-size:14px;line-height:1.3}dd{margin:0;font-weight:700;line-height:1.3}
   .print[data-pos="0"]{transform:rotate(-1deg)}.print[data-pos="1"]{transform:rotate(1.9deg)}.print[data-pos="2"]{transform:rotate(-2.6deg)}.print[data-pos="3"]{transform:rotate(3.2deg)}
   .print::before,.print::after{width:58px;height:19px;top:-8px}.print::before{left:-12px}.print::after{right:-12px}
   .bar{gap:6px}.btn{padding:4px 13px;font-size:16px}
-  .finder{gap:8px}#clear,#back,#end{padding:4px 13px 4px 9px}#clear .full,#back .full{display:none}#clear .short,#back .short{display:inline}
+  .finder{gap:8px}#clear,#back,#end,#memory .home{padding:4px 13px 4px 9px}#clear .full,#back .full,#memory .home .full{display:none}#clear .short,#back .short,#memory .home .short{display:inline}
   #chips{gap:6px;margin-top:16px;padding:0 8px}.chip{padding:0 10px;gap:4px}.heart{width:14px;height:14px}select.chip{width:6.3em;padding:0 25px 0 10px}
   .gadgets{gap:0;width:100%;padding:4px 6px 9px;margin-bottom:8px}.gadget{flex:1;width:auto}.appliance{height:58px;max-width:100%}.sign{margin-bottom:6px}.sign span{padding:0 7px 1px;font-size:16px}
 }

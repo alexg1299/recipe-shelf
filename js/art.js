@@ -207,3 +207,25 @@ export const gadget = (name) => `<svg class="appliance" viewBox="-43 -73 86 73" 
 export const screenIcon = (awake) => `<svg class="screen" viewBox="0 0 34 34" aria-hidden="true"><rect x="8" y="2.5" width="18" height="29" rx="4.5" fill="${INK}"/><rect x="10.2" y="5.5" width="13.6" height="22" rx="2" fill="${awake ? '#d9f3e8' : '#a89bc4'}"/><rect x="15" y="28.7" width="4" height="1.3" rx=".6" fill="#fff"/>${awake
   ? `<g fill="${INK}"><circle cx="13.8" cy="14.5" r="1.7"/><circle cx="20.2" cy="14.5" r="1.7"/></g><path d="M14.5 18.5q2.5 2.8 5 0" stroke="${INK}" stroke-width="1.5" fill="none" stroke-linecap="round"/><g fill="#f79ab4"><circle cx="12" cy="18" r="1.4"/><circle cx="22" cy="18" r="1.4"/></g>`
   : `<g stroke="${INK}" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12.3 15.5q1.5 1.6 3 0M18.7 15.5q1.5 1.6 3 0M16 20h2"/><path d="M27.5 4h4l-4 5h4" stroke-width="1.6"/></g>`}</svg>`;
+
+/* ---------- Grandma's flowers: roses and hibiscus ---------- */
+const around = (n, r, f, turn = 0) => Array.from({ length: n }, (_, i) => {
+  const a = (i / n) * Math.PI * 2 - Math.PI / 2 + turn;
+  return f((r * Math.cos(a)).toFixed(1), (r * Math.sin(a)).toFixed(1), (i * 360) / n);
+}).join('');
+const at = (x, y, k, r, art) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${art}</g>`;
+const roseArt = around(5, 9.5, (x, y) => `<circle cx="${x}" cy="${y}" r="9.5" fill="#e36f8e" stroke="#c9506f" stroke-width="1.2"/>`) +
+  '<circle r="12.500" fill="#e36f8e"/>' + around(5, 5.5, (x, y) => `<circle cx="${x}" cy="${y}" r="6.5" fill="#f193aa" stroke="#d55f7e" stroke-width="1.1"/>`, 0.63) +
+  '<circle r="6.500" fill="#f7adbf"/><path d="M-4.500 1.500a4.800 4.800 0 1 1 7.500 2.700M-1.800 1a2.200 2.200 0 1 1 3.200 1.300" fill="none" stroke="#c9506f" stroke-width="1.500" stroke-linecap="round"/>';
+const hibiscusArt = around(5, 0, (x, y, d) => `<path transform="rotate(${d})" d="M0 0C-9-5-14-14-10.500-20q3-4.500 6-2.500 2-4 4.500-1.500 2.500-2.500 4.500 1.500 3-2 6 2.500C14-14 9-5 0 0z" fill="#ff9a86" stroke="#ea7467" stroke-width="1.200" stroke-linejoin="round"/><path transform="rotate(${d})" d="M0-5v-10" stroke="#ea7467" stroke-width="1.300" stroke-linecap="round"/>`) +
+  '<circle r="6" fill="#c93f5c"/><path d="M0 0Q7-4 13-14" fill="none" stroke="#ffe9a8" stroke-width="2.600" stroke-linecap="round"/><g fill="#ffc64d"><circle cx="13.500" cy="-15" r="2.300"/><circle cx="9.500" cy="-13" r="1.800"/><circle cx="14" cy="-10" r="1.800"/><circle cx="9.500" cy="-6.500" r="1.500"/></g>';
+const sprig = (x, y, r, k = 1) => at(x, y, k, r, '<path d="M0 0Q12-12 27 0 12 11 0 0z" fill="#8cc49a"/><path d="M3 0h17" stroke="#6aa97b" stroke-width="1.500" stroke-linecap="round"/>');
+
+// The small mark beside each of her recipes
+export const roseMark = `<svg class="rose-mark" viewBox="-20 -20 40 40" aria-hidden="true">${roseArt}</svg>`;
+// Shown in the frame until there is a photo of her
+export const bouquet = `<svg viewBox="0 0 100 124" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="124" fill="#f3eefb"/><g fill="none" stroke="#6aa97b" stroke-width="3" stroke-linecap="round"><path d="M50 108Q44 82 31 58M50 108V50M50 108Q56 84 70 62"/></g>${sprig(46, 90, 200, 0.8)}${sprig(54, 92, -24, 0.8)}${at(30, 54, 0.95, -14, hibiscusArt)}${at(71, 58, 0.85, 0, roseArt)}${at(50, 32, 0.8, 0, roseArt)}${at(53, 74, 0.72, 20, hibiscusArt)}<path d="M41 98h18l-4 9 6 11H39l6-11z" fill="#cbb7f2"/></svg>`;
+// Flowers and a candle beside her photo on the shelf
+export const keepsakes = `<svg class="keepsakes" viewBox="0 0 172 150" aria-hidden="true">${sprig(30, 138, 205, 0.8)}${sprig(56, 140, -12, 0.9)}${sprig(24, 118, 250, 0.8)}${at(24, 111, 0.82, -12, hibiscusArt)}${at(20, 136, 0.72, 0, roseArt)}${at(46, 134, 0.8, 0, roseArt)}<g transform="translate(152 150)"><circle cy="-55" r="20" fill="#fff3c4" opacity=".8"/><path d="M0-68q9 11 0 19-9-8 0-19z" fill="#ffc64d"/><path d="M0-50v8" stroke="${INK}" stroke-width="2"/><rect x="-12" y="-42" width="24" height="38" rx="4" fill="#fffdfb"/><rect x="-18" y="-6" width="36" height="6" rx="3" fill="#d8b56a"/></g></svg>`;
+// The garland under her photo on her page
+export const garland = `<svg class="garland" viewBox="0 0 260 74" aria-hidden="true">${sprig(36, 40, 190)}${sprig(224, 40, -10)}${sprig(60, 54, 160)}${sprig(200, 54, 20)}${sprig(104, 50, 150, 0.9)}${sprig(158, 50, 30, 0.9)}${at(48, 38, 0.95, 0, roseArt)}${at(212, 38, 0.95, 0, roseArt)}${at(88, 44, 1.02, -16, hibiscusArt)}${at(172, 44, 1.02, 14, hibiscusArt)}${at(130, 42, 1.25, 0, roseArt)}</svg>`;
