@@ -823,6 +823,38 @@
         "Add a tablespoon of pineapple juice and Re-spin until it is soft and creamy.",
         "Pipe or scoop it into cups and eat it right away."
       ]
+    },
+    {
+      "id": "mississippi-pot-roast",
+      "title": "Mississippi Pot Roast",
+      "cuisine": "American",
+      "course": "Main",
+      "from": "Bryan",
+      "link": "",
+      "serves": "4",
+      "prep": "10 min",
+      "cook": "",
+      "wait": "8hrs",
+      "time": "8 hr 10 min",
+      "ingredients": [
+        "1 (3-4 pounds) chuck roast",
+        "1 packet ranch dressing mix",
+        "1 packet au jus gravy mix",
+        "1/4 cup butter",
+        "4-5 pepperoncini peppers"
+      ],
+      "steps": [
+        "Put it in crockpot:",
+        "low heat for 8 hours"
+      ],
+      "note": "",
+      "art": "",
+      "origin": "family",
+      "tools": [
+        "Crockpot"
+      ],
+      "photos": [],
+      "photo": ""
     }
   ]
 }
