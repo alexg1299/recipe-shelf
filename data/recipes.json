@@ -1371,8 +1371,13 @@
       "art": "",
       "origin": "family",
       "tools": [],
-      "photos": [],
-      "photo": ""
+      "photos": [
+        {
+          "src": "photos/fish-dipping-sauce-mybbnomp0.jpg",
+          "caption": ""
+        }
+      ],
+      "photo": "photos/fish-dipping-sauce-mybbnomp0.jpg"
     },
     {
       "id": "pork-katsu",
