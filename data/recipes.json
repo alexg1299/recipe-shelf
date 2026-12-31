@@ -1070,8 +1070,13 @@
       "tools": [
         "Crockpot"
       ],
-      "photos": [],
-      "photo": ""
+      "photos": [
+        {
+          "src": "photos/kalua-pork-mybbm3lx0.jpg",
+          "caption": ""
+        }
+      ],
+      "photo": "photos/kalua-pork-mybbm3lx0.jpg"
     },
     {
       "id": "korean-beef-bowl",
