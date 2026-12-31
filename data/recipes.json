@@ -1315,6 +1315,48 @@
       "tools": [],
       "photos": [],
       "photo": ""
+    },
+    {
+      "id": "pork-katsu",
+      "title": "Pork Katsu",
+      "cuisine": "Japanese",
+      "course": "Main",
+      "from": "",
+      "link": "",
+      "serves": "",
+      "prep": "",
+      "cook": "",
+      "wait": "",
+      "time": "",
+      "ingredients": [
+        "4 pork chips, 1\" thick",
+        "salt and white pepper to taste",
+        "1.5 (225g) of all-purpose flour",
+        "3 eggs",
+        "1 tbsp (12g) water",
+        "2 cups (150g) panko bread crumbs",
+        "oil for frying",
+        "(optional) togarashi for seasoning"
+      ],
+      "steps": [
+        "Beat Breading station:",
+        "in three separate medium-sized bowls, add flour, beaten eggs with a splash of water, and panko crumbs.",
+        "Season your pork chops with salt, coat them with flour, shake off the excess, dip them in the egg mixture, fully covered (no dry spots), and dip them into the panko pressing down to coat thoroughly.",
+        "Place them on a sheet tray to the side.",
+        "Cook:",
+        "Fill up a heavy bottom pot just over halfway with vegetable oil. Heat to 350F.",
+        "Fry your pork chops, two at a time to avoid overcrowding, for 4 - 6 minutes or until crispy, golden brown, and the internal temperature reads 165F, remove with a spider and drain on a sheet tray with a wired rack. Immediately season with salt and (optional) togarashi. Slice into 1/2” slices and reserve.",
+        "Enjoy!",
+        "Bryan Notes:",
+        "Bryan doesn’t use togarashi seasoning.",
+        "Eat with tonkastu sauce!"
+      ],
+      "note": "Enjoy with rice and tonkatsu sauce!",
+      "art": "",
+      "origin": "found",
+      "tools": [],
+      "photos": [],
+      "photo": ""
     }
   ]
 }
