@@ -1478,8 +1478,13 @@
       "art": "",
       "origin": "found",
       "tools": [],
-      "photos": [],
-      "photo": ""
+      "photos": [
+        {
+          "src": "photos/parmesan-candied-bacon-crackers-mybc3zje0.jpg",
+          "caption": ""
+        }
+      ],
+      "photo": "photos/parmesan-candied-bacon-crackers-mybc3zje0.jpg"
     },
     {
       "id": "korean-marinated-eggs-mayak-eggs",
