@@ -1613,6 +1613,52 @@
       "tools": [],
       "photos": [],
       "photo": ""
+    },
+    {
+      "id": "elote-dip",
+      "title": "Elote dip",
+      "cuisine": "Mexican",
+      "course": "Side",
+      "from": "Mimi",
+      "link": "",
+      "serves": "",
+      "prep": "",
+      "cook": "",
+      "wait": "",
+      "time": "",
+      "ingredients": [
+        "24 oz frozen corn",
+        "½ cup mayonnaise",
+        "8 oz sour cream",
+        "4 oz cream cheese, softened",
+        "2 cups crumbled cotija cheese",
+        "1 cup shredded Mexican blend cheese",
+        "¼ cup pickled jalapeños, chopped",
+        "3 tbsp pickled jalapeño juice",
+        "3 cloves garlic, minced",
+        "2 tbsp lime juice",
+        "2 tsp chili powder",
+        "½ to 1 tsp of paprika, cumin, salt, black pepper",
+        "½ cup chopped cilantro",
+        "Topping Ingredients:",
+        "1 cup shredded Monterey Jack or Mexican blend",
+        "½ cup cotija cheese",
+        "Extra cilantro"
+      ],
+      "steps": [
+        "Char the corn in a lightly oiled skillet over medium-high heat for 10–15 minutes",
+        "Remove the corn and cook the garlic",
+        "Mix everything but the topping ingredients together",
+        "Transfer to a baking dish and top with the topping ingredients.",
+        "To make ahead, cover and refrigerate until ready to bake.",
+        "Bake at 350°F covered for 25–30 minutes, then uncovered for another 5–10 minutes. Up to 40–45 minutes if the dish was really cold."
+      ],
+      "note": "",
+      "art": "mac",
+      "origin": "found",
+      "tools": [],
+      "photos": [],
+      "photo": ""
     }
   ]
 }
