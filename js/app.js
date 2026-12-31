@@ -19,14 +19,14 @@ try { owner = !!localStorage.getItem('recipe-shelf-github'); } catch {}
 const picture = (r, cls = '') => r.photo
   ? `<img class="${cls}" src="${esc(r.photo)}" alt="${esc(r.title)}" loading="lazy">`
   : `<div class="${cls}">${dish(r)}</div>`;
-// A small rose marks each of Grandma's recipes.
+// A small rose marks each of Abuela's recipes.
 const mark = (r) => (r.memory && site.memorial ? ` ${roseMark}` : '');
 const portrait = (m, alt) => (m.photo ? `<img src="${esc(m.photo)}" alt="${esc(alt)}">` : bouquet);
 const count = (n, word = 'recipe') => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /* ---------- Shelf ---------- */
 // Picture frames show different dishes each visit: real photos once two recipes have them.
-// Grandma's photo takes the place of the first one.
+// Abuela's photo takes the place of the first one.
 function frames() {
   const real = recipes.filter((r) => r.photo);
   const pool = [...(real.length > 1 ? real : recipes)];
@@ -132,7 +132,7 @@ function setFilter(next) {
   drawResults();
 }
 
-// One line of a contents page, for results and Grandma's page
+// One line of a contents page, for results and Abuela's page
 function row(r, facts) {
   const b = homeBook(books, r), page = pageNo(b.recipes.indexOf(r) + 2);
   return `<li><a class="toc hit" href="${toHash(b.id, r.id)}">${picture(r, 'toc-pic')}<span><strong>${esc(r.title)}${mark(r)}</strong><small>${esc(facts.filter(Boolean).join(', '))}</small></span><i></i><b aria-label="page ${page}">${page}</b></a></li>`;
@@ -177,7 +177,6 @@ function stepList(r) {
 const tick = (key, label) => `<label class="tick"><input type="checkbox" data-pref="${key}"${prefs[key] ? ' checked' : ''}> ${label}</label>`;
 // The phone dozes when the screen may sleep, and is wide awake when it stays on.
 const awakeLook = () => `${screenIcon(prefs.awake)}<span><small>Screen</small>${prefs.awake ? 'Stays on' : 'Can sleep'}</span>`;
-const awakeButton = () => `<button type="button" class="awake" aria-label="Keep screen on" aria-pressed="${prefs.awake}">${awakeLook()}</button>`;
 const pageNo = (i) => i * 2;
 
 function cover(b) {
@@ -215,7 +214,7 @@ function spread(b, i) {
     const star = b.recipes.find((r) => r.photo) || b.recipes[0];
     return {
       left: `<div class="page front"><h2>${esc(b.name)}</h2>${star ? picture(star, 'front-pic') : dish({ course: b.course }).replace('class="dish"', 'class="dish front-pic"')}<p>From ${esc(site.name)}</p></div>`,
-      right: `<div class="page"><h2 class="toc-title">Contents</h2>${rows || '<p>This book is empty. Recipes you add will be listed here.</p>'}<span class="no">3</span></div>`,
+      right: `<div class="page"><h2 class="toc-title">Contents</h2>${rows || '<p>This book is empty. Recipes you add will be listed here.</p>'}</div><span class="no">3</span>`,
     };
   }
   const r = b.recipes[i - 2];
@@ -224,29 +223,24 @@ function spread(b, i) {
   const from = r.origin === 'family' ? `Family recipe${r.from ? ` from ${esc(r.from)}` : ''}` : r.from ? `Found: ${esc(r.from)}` : link ? 'A good find' : '';
   return {
     left: `<div class="page recipe-left">${prints(r)}<h2 tabindex="-1">${esc(r.title)}</h2>
-      <div class="facts"><div><dl>${facts([['Serves', r.serves], [r.prep || r.cook || r.wait ? 'Total time' : 'Time', addTimes(r.prep, r.cook, r.wait) || r.time], ['Course', r.course]])}</dl>${timeParts(r)}</div>${awakeButton()}</div><p class="awake-msg" role="status" hidden></p>
+      <div class="facts"><div><dl>${facts([['Serves', r.serves], [r.prep || r.cook || r.wait ? 'Total time' : 'Time', addTimes(r.prep, r.cook, r.wait) || r.time], ['Course', r.course]])}</dl>${timeParts(r)}</div></div>
       ${r.tools?.length ? `<p class="works"><b>Works in</b>${r.tools.map((t) => `<span>${toolIcon(t)}${esc(t)}</span>`).join('')}</p>` : ''}
       ${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}
       ${from || link || hers ? `<p class="from">${hers ? `<a class="tag hers" href="#${MEMORY}">${roseMark}From ${esc(site.memorial.call)}, with love</a>` : from ? `<span class="tag">${from}</span>` : ''}${link ? ` <a href="${esc(link)}" target="_blank" rel="noopener noreferrer">See the original</a>` : ''}</p>` : ''}
-      <span class="no">${pageNo(i)}</span></div>`,
-    right: `<div class="page"><h3>Ingredients</h3>${listed(r.ingredients, 'ul', 'ing')}<div class="row"><h3>Steps</h3>${tick('amounts', 'Show amounts')}</div>${stepList(r)}<span class="no">${pageNo(i) + 1}</span></div>`,
+      </div><span class="no">${pageNo(i)}</span>`,
+    right: `<div class="page"><h3>Ingredients</h3>${listed(r.ingredients, 'ul', 'ing')}<div class="row"><h3>Steps</h3>${tick('amounts', 'Show amounts')}</div>${stepList(r)}</div><span class="no">${pageNo(i) + 1}</span>`,
   };
 }
 const plural = (c) => ({ Main: 'Mains', Side: 'Sides', Soup: 'Soups', Dessert: 'Desserts', Drink: 'Drinks', Sauce: 'Sauces', Appetizer: 'Appetizers', Snack: 'Snacks', Salad: 'Salads', Bread: 'Breads' })[c] || c;
 
-/* ---------- Remembering Grandma ---------- */
+/* ---------- Remembering Abuela ---------- */
 function drawMemory() {
   const m = site.memorial, hers = memoryOf(recipes);
   $('#memory-page').innerHTML = `<div class="her"><div class="gold">${portrait(m, m.name || m.call)}</div>${garland}
       <p>In loving memory of</p><h1 tabindex="-1">${esc(m.name || m.call)}</h1>${m.years ? `<p>${esc(m.years)}</p>` : ''}</div>
     <div>${m.words ? `<p class="words">${esc(m.words)}</p>` : ''}
-      <h2>Her recipes</h2>${hers.recipes.length ? `<ul>${hers.recipes.map((r) => row(r, [r.cuisine, r.course])).join('')}</ul>` : '<p>Recipes marked as hers will show up here.</p>'}
-      <h2>In her handwriting</h2>${hers.cards.length ? `<div class="cards">${hers.cards.map((p, i) => `<button type="button" data-i="${i}" aria-label="See the whole card: ${esc(p.caption)}"><img src="${esc(p.src)}" alt="" loading="lazy"><span class="cap">${esc(p.caption)}</span></button>`).join('')}</div>` : '<p>Photos of her recipe cards will show up here.</p>'}</div>`;
+      <h2>Her recipes</h2>${hers.length ? `<ul>${hers.map((r) => row(r, [r.cuisine, r.course])).join('')}</ul>` : '<p>Recipes marked as hers will show up here.</p>'}</div>`;
 }
-$('#memory').addEventListener('click', (e) => {
-  const card = e.target.closest('.cards button');
-  if (card) { big = memoryOf(recipes).cards; showBig(Number(card.dataset.i)); $('#viewer').showModal(); }
-});
 
 /* ---------- Turning pages ---------- */
 function put(s) { $('#left').innerHTML = s.left; $('#right').innerHTML = s.right; showPrefs(); }
@@ -282,7 +276,7 @@ async function turn(to, animate = true) {
   a.onfinish = () => { if (flight === a) { flight = null; put(next); } done(); };
 }
 function resetScroll() {
-  $('#left').scrollTop = $('#right').scrollTop = 0;
+  for (const page of document.querySelectorAll('.half > .page')) page.scrollTop = 0;
   if (!wide.matches) scrollTo(0, 0);
 }
 
@@ -351,7 +345,7 @@ let awakeNote = '';
 function showPrefs() {
   $('#book').classList.toggle('no-amounts', !prefs.amounts);
   for (const box of document.querySelectorAll('#right [data-pref]')) box.checked = prefs[box.dataset.pref];
-  const btn = $('#left .awake'), msg = $('#left .awake-msg');
+  const btn = $('#awake'), msg = $('#awake-msg');
   if (btn) { btn.innerHTML = awakeLook(); btn.setAttribute('aria-pressed', String(prefs.awake)); }
   if (msg) { msg.textContent = awakeNote; msg.hidden = !awakeNote; }
   floatAwake();
@@ -372,7 +366,7 @@ $('#reader').addEventListener('click', (e) => { if (e.target.closest('.awake')) 
 // On one-page screens, a small awake phone waits in the corner while its button is
 // scrolled out of view. It steps aside for the page buttons at the bottom.
 function floatAwake() {
-  const btn = $('#left .awake');
+  const btn = $('#awake');
   $('#awake-float').hidden = !(open && prefs.awake && btn && !wide.matches &&
     btn.getBoundingClientRect().bottom < 0 && $('.turnbar').getBoundingClientRect().top > innerHeight);
 }
@@ -418,6 +412,7 @@ function route() {
     open = b; at = 0;
     $('#home').hidden = $('#memory').hidden = true; $('#reader').hidden = false;
     $('#book').className = `book ${b.color}`;
+    $('#awake').className = `awake ${b.color}`;
     keepAwake(prefs.awake);
     put(spread(b, 0));
     turn(to);
@@ -426,7 +421,7 @@ function route() {
 }
 
 // The button just says Share. Screen readers also hear what is being shared.
-function sayShare(text, label = text) { $('#share span').textContent = text; $('#share').setAttribute('aria-label', label); }
+function sayShare(text, label = text) { $('#share span').textContent = text; $('#share').setAttribute('aria-label', label); $('#share').classList.toggle('told', text !== 'Share'); }
 async function share() {
   const url = location.href;
   if (navigator.share && matchMedia('(pointer: coarse)').matches) {

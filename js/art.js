@@ -208,7 +208,7 @@ export const screenIcon = (awake) => `<svg class="screen" viewBox="0 0 34 34" ar
   ? `<g fill="${INK}"><circle cx="13.8" cy="14.5" r="1.7"/><circle cx="20.2" cy="14.5" r="1.7"/></g><path d="M14.5 18.5q2.5 2.8 5 0" stroke="${INK}" stroke-width="1.5" fill="none" stroke-linecap="round"/><g fill="#f79ab4"><circle cx="12" cy="18" r="1.4"/><circle cx="22" cy="18" r="1.4"/></g>`
   : `<g stroke="${INK}" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12.3 15.5q1.5 1.6 3 0M18.7 15.5q1.5 1.6 3 0M16 20h2"/><path d="M27.5 4h4l-4 5h4" stroke-width="1.6"/></g>`}</svg>`;
 
-/* ---------- Grandma's flowers: roses and hibiscus ---------- */
+/* ---------- Abuela's flowers: roses and hibiscus ---------- */
 const around = (n, r, f, turn = 0) => Array.from({ length: n }, (_, i) => {
   const a = (i / n) * Math.PI * 2 - Math.PI / 2 + turn;
   return f((r * Math.cos(a)).toFixed(1), (r * Math.sin(a)).toFixed(1), (i * 360) / n);

@@ -89,10 +89,8 @@ test('saved recipes are complete', () => {
   }
 });
 
-test('the remembering page gathers her recipes and only the photos marked as her handwriting', () => {
-  const m = L.memoryOf([{ title: 'B', memory: true, photos: [{ src: 'dish.jpg' }, { src: 'card.jpg', card: true }] }, { title: 'A', memory: true }, { title: 'C', photos: [{ src: 'x.jpg', card: true }] }]);
-  assert.deepEqual(m.recipes.map((r) => r.title), ['A', 'B']);
-  assert.deepEqual(m.cards, [{ src: 'card.jpg', caption: 'B' }]);
+test('the remembering page lists only her recipes, by name', () => {
+  assert.deepEqual(L.memoryOf([{ title: 'B', memory: true }, { title: 'A', memory: true }, { title: 'C' }]).map((r) => r.title), ['A', 'B']);
 });
 
 test('prep and cook times add up, and unclear times are left alone', () => {

@@ -179,7 +179,7 @@ footer a:hover .fork{transform:rotate(-8deg)}footer a:hover .knife{transform:rot
 footer a:focus-visible{border-radius:50%;outline-color:var(--ink)}
 footer a:hover{text-decoration:underline}
 
-/* Grandma: her photo stays still. Point at it and the flowers turn and the candle flickers; tapping opens her page */
+/* Abuela: her photo stays still. Point at it and the flowers turn and the candle flickers; tapping opens her page */
 .gold{display:block;overflow:hidden;background:#fffdfb;border:7px solid #d8b56a;border-radius:9px;padding:5px;line-height:0}
 .gold img,.gold svg{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
 .memory{position:relative;display:block;width:172px;aspect-ratio:172/150;margin-left:-8px;margin-right:12px}
@@ -206,9 +206,6 @@ footer a:hover{text-decoration:underline}
 #memory h2{margin:26px 0 4px;font-size:28px}
 #memory ul{list-style:none;margin:0;padding:0}
 .words{margin:0;font:700 25px/1.35 "Gaegu",var(--text);white-space:pre-line}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:12px}
-.cards button{padding:8px 8px 6px;border:0;border-radius:4px;background:#fff;color:inherit;box-shadow:0 2px 9px #4b2c5038;cursor:pointer}
-.cards img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px;margin-bottom:6px}
 
 /* Open book */
 #reader{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:16px;max-width:1200px;margin:auto}
@@ -220,13 +217,15 @@ footer a:hover{text-decoration:underline}
 @media(max-width:420px){#reader .bar:first-child{gap:5px}#reader .bar:first-child .btn{padding:4px 10px 4px 8px;gap:4px}#reader .bar:first-child svg{width:18px}}
 .book{position:relative;display:grid;grid-template-columns:1fr 1fr;height:min(760px,calc(100vh - 152px));min-height:460px;perspective:2400px;border-radius:18px}
 .book::before{content:"";position:absolute;inset:-10px -12px;border-radius:22px;background:var(--c);box-shadow:inset 0 -8px 0 var(--d)}
-.half{position:relative;overflow:hidden auto;overscroll-behavior:contain;background:var(--paper);scrollbar-width:thin;scrollbar-color:var(--c) transparent}
+.half{position:relative;min-height:0;overflow:hidden;background:var(--paper)}
+.half,.face{display:flex;flex-direction:column}
 #left{border-radius:12px 0 0 12px;box-shadow:inset -22px 0 22px -22px #4b2c5055}
 #right{border-radius:0 12px 12px 0;box-shadow:inset 22px 0 22px -22px #4b2c5055}
-.page{position:relative;min-height:100%;padding:30px 34px 48px;background:inherit}
-.half>.page{background:none}
-.no{position:absolute;bottom:14px;right:34px;font-size:15px;color:var(--soft)}
-#left .no,.face.back .no{right:auto;left:34px}
+.page{position:relative;padding:30px 34px 24px}
+/* The page scrolls and its number stays put underneath */
+:is(.half,.face)>.page{flex:1 1 0;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--c) transparent;mask-image:linear-gradient(#000 calc(100% - 18px),transparent)}
+.no{flex:none;padding:0 34px 5px;font-size:15px;line-height:1.2;text-align:right;color:var(--soft)}
+#left .no,.face.back .no{text-align:left}
 #leaf{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:left;transform-style:preserve-3d;z-index:2;pointer-events:none}
 .face{position:absolute;inset:0;overflow:hidden;background:var(--paper);backface-visibility:hidden;border-radius:0 12px 12px 0;box-shadow:inset 22px 0 22px -22px #4b2c5055}
 .face.back{transform:rotateY(180deg);border-radius:12px 0 0 12px;box-shadow:inset -22px 0 22px -22px #4b2c5055}
@@ -277,7 +276,16 @@ button.print{cursor:pointer}
 #big-cap{margin:10px 0;text-align:center}#viewer .btn{background:#fbe6ed}#viewer .bar{margin-top:10px;font-weight:700}
 .facts{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:14px 0}
 dl{display:flex;flex-wrap:wrap;gap:8px;margin:0}
-/* Keep screen on: pushed to the right edge, away from the facts */
+/* Keep screen on: in the middle of the top bar */
+#reader #awake{flex:none;min-height:44px;margin:0;padding:1px 16px 1px 8px;border-radius:22px;line-height:1.15}
+/* Smaller screens: Contents and Share become icons, so the screen button keeps its words */
+@media(max-width:700px){
+  #reader #awake{gap:3px;padding:1px 10px 1px 5px;font-size:14px}#reader #awake small{font-size:12px}#reader #awake .screen{width:28px}
+  #reader .bar :is(#contents,#share:not(.told)){flex:none;width:44px;padding:0;justify-content:center}
+  #reader .bar :is(#contents,#share:not(.told)) span{display:none}
+  #reader .bar:has(#share.told) :is(#awake,#contents){display:none}
+}
+@media(max-width:389px){#reader .bar:has(#edit:not([hidden])) #back .short{display:none}}
 .awake{display:inline-flex;align-items:center;gap:6px;min-height:50px;margin-left:auto;padding:4px 13px 4px 7px;border:2px solid var(--d);border-radius:12px;background:#fff;text-align:left;font-weight:700;line-height:1.3;white-space:nowrap;cursor:pointer}
 .awake small{display:block;font-size:14px;font-weight:500}
 .awake:hover{background:#fff2f6}.awake[aria-pressed=true]{background:var(--c)}
@@ -297,7 +305,7 @@ dt{font-size:14px;line-height:1.3}dd{margin:0;font-weight:700;line-height:1.3}
 .row:first-child{margin-top:-8px}.page .row h3{margin:0}
 .tick{display:flex;align-items:center;gap:8px;min-height:44px;font-size:16px;cursor:pointer}
 .tick input{width:22px;height:22px;margin:0;accent-color:var(--pink)}
-.awake-msg{margin:0 0 12px;font-size:15px;font-weight:700}
+.awake-msg{margin:0;font-size:15px;font-weight:700;text-align:center}
 .amt{font-size:.84em;color:var(--pink);font-weight:700}.no-amounts .amt{display:none}
 .steps{margin:0;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;position:relative;padding:3px 0 11px 42px}
@@ -306,16 +314,18 @@ dt{font-size:14px;line-height:1.3}dd{margin:0;font-weight:700;line-height:1.3}
 
 /* One page at a time: phones, upright tablets, and phones held sideways */
 @media(max-width:820px),(max-height:500px){
-  #reader{justify-content:flex-start;padding:10px 14px 24px;gap:18px}
+  #reader{justify-content:flex-start;padding:10px 14px 24px;gap:18px;overflow-x:clip}
   .book{display:block;height:auto;min-height:0;perspective:1600px}
   .book::before{inset:-6px -8px}
-  .half,#left,#right{border-radius:12px;box-shadow:none;overflow:visible}
+  .half,#left,#right{display:block;border-radius:12px;box-shadow:none;overflow:visible}
+  :is(.half,.face)>.page{flex:none;overflow:visible;mask-image:none}
   #left{border-radius:12px 12px 0 0}#right{border-radius:0 0 12px 12px}
   .book.closed #left{display:none}
   .page{padding:20px 20px 28px;min-height:0}
-  #right .page{padding-bottom:52px}
+  #right .page{padding-bottom:14px}
+  .no{display:block;padding:2px 20px 4px;text-align:center;background:var(--paper);border-radius:0 0 12px 12px}
   .page.recipe-left{display:flow-root;padding-bottom:0} /* the ingredients follow right below */
-  #left .no,.face .page:first-child:not(:last-child) .no{display:none}
+  #left .no,.face .no:not(:last-child){display:none}
   .front{padding-top:30px}.front-pic{width:210px}
   .prints{--h:280px}
   #leaf{left:0;width:100%;bottom:auto;height:calc(100vh - 80px)}
@@ -350,5 +360,5 @@ dt{font-size:14px;line-height:1.3}dd{margin:0;font-weight:700;line-height:1.3}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{
   body{background:#fff}.bar,#leaf,.book::before,.no,.tick,.awake,.awake-msg{display:none!important}
-  .book{display:block;height:auto}.half{overflow:visible;box-shadow:none!important}.page{padding:0 0 12px;min-height:0}.prints{--h:220px;width:320px}.print:not([data-pos="0"]),.flip{display:none}
+  .book{display:block;height:auto}.half{display:block;overflow:visible;box-shadow:none!important}:is(.half,.face)>.page{padding:0 0 12px;overflow:visible;mask-image:none}.prints{--h:220px;width:320px}.print:not([data-pos="0"]),.flip{display:none}
 }

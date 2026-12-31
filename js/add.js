@@ -48,17 +48,15 @@ $('forget').onclick = () => { conn = null; store.drop(KEY); showConnection(); sa
 // Each is { src, caption } once saved, or { url, bytes, caption } when newly picked.
 function drawPreview() { $('preview').innerHTML = dish({ art: $('art').value, course: $('course').value }); }
 function drawShots() {
-  const hers = isHers();
   $('shots').innerHTML = shots.map((p, i) => `<li data-i="${i}"><img src="${esc(p.url || p.src)}" alt="Photo ${i + 1}">
     <label>Caption (optional) <input id="cap-${i}" maxlength="60" value="${esc(p.caption)}"></label>
-    ${hers ? `<label class="pick"><input type="checkbox" name="card" id="card-${i}"${p.card ? ' checked' : ''}> Her handwriting</label>` : ''}
     <div class="bar"><label class="pick"><input type="radio" name="thumb" id="thumb-${i}"${p === thumb ? ' checked' : ''}> Thumbnail</label><button type="button" class="btn" aria-label="Remove photo ${i + 1}">Remove</button></div></li>`).join('');
   $('no-shots').hidden = shots.length > 0;
   $('photo').hidden = shots.length >= MAX_PHOTOS;
 }
 function setShots(list, thumbSrc) {
   for (const p of shots) if (p.url) URL.revokeObjectURL(p.url);
-  shots = list.map((p) => ({ src: p.src, caption: p.caption || '', card: !!p.card }));
+  shots = list.map((p) => ({ src: p.src, caption: p.caption || '' }));
   thumb = shots.find((p) => p.src === thumbSrc) || shots[0] || null;
   $('photo').value = ''; say('photo-msg', '');
   drawShots();
@@ -66,7 +64,6 @@ function setShots(list, thumbSrc) {
 const shotOf = (el) => shots[el.closest('li').dataset.i];
 $('shots').addEventListener('input', (e) => {
   if (e.target.name === 'thumb') thumb = shotOf(e.target);
-  else if (e.target.name === 'card') shotOf(e.target).card = e.target.checked;
   else shotOf(e.target).caption = e.target.value;
 });
 $('shots').onclick = (e) => {
@@ -119,7 +116,7 @@ $('photo').onchange = async () => {
 const toolBoxes = () => [...document.querySelectorAll('[name=tool]')];
 const tools = () => toolBoxes().filter((b) => b.checked).map((b) => b.value);
 const origin = () => document.querySelector('[name=origin]:checked').value;
-// Grandma's recipes get a rose and show on her page. Only family recipes can be hers.
+// Abuela's recipes get a rose and show on her page. Only family recipes can be hers.
 const isHers = () => !!site.memorial && origin() === 'family' && $('memory').checked;
 function drawOrigin() {
   $('memory-row').hidden = !site.memorial || origin() !== 'family';
@@ -169,7 +166,6 @@ $('recipe').addEventListener('input', (e) => {
   drawOrigin(); drawPreview();
   if (!editing) store.set(DRAFT, { ...Object.fromEntries(FIELDS.map((f) => [f, $(f).value])), origin: origin(), tools: tools(), memory: isHers() });
 });
-$('recipe').addEventListener('change', (e) => { if (e.target.id === 'memory' || e.target.name === 'origin') drawShots(); });
 $('fresh').onclick = () => { history.replaceState(null, '', location.pathname); start(); scrollTo(0, 0); };
 
 $('recipe').onsubmit = async (e) => {
@@ -179,8 +175,7 @@ $('recipe').onsubmit = async (e) => {
   if (v.link && !safeLink(v.link)) return say('save-msg', 'That link doesn’t look right. It should start with https://', true);
   const known = [...site.books.map((b) => b.cuisine), ...recipes.map((r) => r.cuisine)].find((c) => c && slug(c) === slug(v.cuisine));
   const entry = { ...v, cuisine: known || v.cuisine, origin: origin(), tools: tools(), ingredients: toIngredients(v.ingredients), steps: toSteps(v.steps) };
-  const hers = isHers();
-  if (hers) { entry.memory = true; entry.from ||= site.memorial.call; }
+  if (isHers()) { entry.memory = true; entry.from ||= site.memorial.call; }
   const repo = new Repo(conn), old = editing;
   $('save').disabled = true;
   try {
@@ -192,7 +187,7 @@ $('recipe').onsubmit = async (e) => {
       await repo.write(path, toBase64(p.bytes), `Add photo for ${v.title}`);
       p.src = path;
     }
-    entry.photos = list.map((p) => ({ src: p.src, caption: p.caption.trim(), ...(hers && p.card ? { card: true } : {}) }));
+    entry.photos = list.map((p) => ({ src: p.src, caption: p.caption.trim() }));
     entry.photo = top?.src || '';
     say('save-msg', 'Saving the recipe...');
     let id;

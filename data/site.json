@@ -2,11 +2,11 @@
   "name": "Cocina & Kusina",
   "tagline": "Family Favorites and Good Finds",
   "memorial": {
-    "call": "Grandma",
-    "name": "",
+    "call": "Abuela",
+    "name": "Esperanza",
     "years": "",
     "photo": "",
-    "words": "A few words about her will go here: what she loved to cook, what her kitchen smelled like, something she always said."
+    "words": "When we were little, we couldn't say \"Abuela,\" so we said \"Wela\" instead, and that's what we called her from then on.\n\nGrowing up, our favorite foods were the ones Wela made. She was what we looked forward to. She was our role model, and she kept our family together.\n\nHer cooking inspired this site, a place to share recipes with family and friends."
   },
   "books": [
     { "id": "mexican", "name": "Mexican", "cuisine": "Mexican", "color": "mint", "pattern": "papel" },

@@ -54,12 +54,9 @@ export function safeLink(url) {
 export const MAX_PHOTOS = 4;
 export const photosOf = (r) => (r?.photos?.length ? r.photos : r?.photo ? [{ src: r.photo, caption: '' }] : []);
 
-// The page that remembers Grandma: recipes marked as hers, and photos marked as her handwriting.
+// The page that remembers Abuela lists the recipes marked as hers.
 export const MEMORY = 'remembering';
-export function memoryOf(recipes) {
-  const hers = recipes.filter((r) => r.memory).sort((a, b) => a.title.localeCompare(b.title));
-  return { recipes: hers, cards: hers.flatMap((r) => photosOf(r).filter((p) => p.card).map((p) => ({ src: p.src, caption: p.caption || r.title }))) };
-}
+export const memoryOf = (recipes) => recipes.filter((r) => r.memory).sort((a, b) => a.title.localeCompare(b.title));
 
 // "1 hr 20 min", "1 1/2 hours" or "45" to minutes. Anything it can't be sure of, like "20-30 min", gives null.
 export function toMinutes(text) {
