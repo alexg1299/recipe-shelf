@@ -917,8 +917,13 @@
       "art": "",
       "origin": "found",
       "tools": [],
-      "photos": [],
-      "photo": ""
+      "photos": [
+        {
+          "src": "photos/basic-vanilla-cake-mybb3o7m0.jpg",
+          "caption": "Yummy cake!"
+        }
+      ],
+      "photo": "photos/basic-vanilla-cake-mybb3o7m0.jpg"
     },
     {
       "id": "butternut-squash-carbonara",
