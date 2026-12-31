@@ -1580,6 +1580,39 @@
         }
       ],
       "photo": "photos/mojito-mybaf9hj0.jpg"
+    },
+    {
+      "id": "polvorones",
+      "title": "Polvorones",
+      "cuisine": "Mexican",
+      "course": "Dessert",
+      "from": "Mom",
+      "link": "",
+      "serves": "",
+      "prep": "",
+      "cook": "",
+      "wait": "",
+      "time": "",
+      "ingredients": [
+        "3 cups lard (2 of pork, 1 of vegetable)",
+        "1 cup sugar",
+        "8 cups flour",
+        "1 pkg of yeast",
+        "1/4 tsp salt",
+        "3/4 cup of cinnamon tea or anise tea"
+      ],
+      "steps": [
+        "Preheat oven to 350",
+        "Cream lard and sugar",
+        "Add yeast, salt, and tea to mixture",
+        "Add flour"
+      ],
+      "note": "",
+      "art": "",
+      "origin": "family",
+      "tools": [],
+      "photos": [],
+      "photo": ""
     }
   ]
 }
