@@ -759,18 +759,13 @@
       "title": "Loco moco",
       "cuisine": "Hawaiian",
       "course": "Main",
-      "origin": "found",
-      "tools": [],
       "from": "",
       "link": "",
       "serves": "4",
       "prep": "10 min",
       "cook": "25 min",
+      "wait": "",
       "time": "35 min",
-      "photo": "",
-      "art": "locomoco",
-      "sample": true,
-      "note": "Rice, a burger patty, brown gravy and an egg. Break the yolk and let it run into everything.",
       "ingredients": [
         "Patties:",
         "1 lb ground beef",
@@ -795,7 +790,18 @@
         "Stir in the flour for 1 minute. Slowly whisk in the broth and soy sauce and simmer until thick, about 4 minutes.",
         "Fry the eggs in another pan the way you like them.",
         "Scoop the rice into bowls. Top with a patty, lots of gravy, an egg and the green onions."
-      ]
+      ],
+      "note": "Rice, a burger patty, brown gravy and an egg. Break the yolk and let it run into everything.",
+      "art": "locomoco",
+      "origin": "found",
+      "tools": [],
+      "photos": [
+        {
+          "src": "photos/loco-moco-mybb91a60.jpg",
+          "caption": ""
+        }
+      ],
+      "photo": "photos/loco-moco-mybb91a60.jpg"
     },
     {
       "id": "creami-pineapple-whip",
