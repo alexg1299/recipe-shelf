@@ -1276,6 +1276,45 @@
       "tools": [],
       "photos": [],
       "photo": ""
+    },
+    {
+      "id": "fish-dipping-sauce",
+      "title": "Fish Dipping Sauce",
+      "cuisine": "Vietnamese",
+      "course": "Sauce",
+      "from": "Lily",
+      "link": "",
+      "serves": "",
+      "prep": "",
+      "cook": "",
+      "wait": "",
+      "time": "",
+      "ingredients": [
+        "3-4 cloves garlic",
+        "small red bell pepper",
+        "(optional) thai chili or jalapeno for spice",
+        "ratio for sauce base:",
+        "1 lime",
+        "1 fish sauce",
+        "1 sugar",
+        "1 water",
+        "1.5 coco rico"
+      ],
+      "steps": [
+        "Use any form of measurement, usually a good sized spoon makes enough for two portions.",
+        "In a bowl, mix 1 part lime + 1 part fish sauce.",
+        "Add 1 part water + 1 1/2 part coco rico. (If you do not have coco rico, use 3 parts water)",
+        "Add 1 part sugar and mix until dissolved.",
+        "Add minced garlic + minced bell pepper for color (do not need a lot of bell pepper)",
+        "(optional) add chopped chili peppers for spice",
+        "Store up to a week in fridge. Add to rice, rice noodles, or dip with spring rolls. Can drink rest of coco rico or use to braise pork!"
+      ],
+      "note": "",
+      "art": "",
+      "origin": "family",
+      "tools": [],
+      "photos": [],
+      "photo": ""
     }
   ]
 }
