@@ -617,36 +617,37 @@
     {
       "id": "limeade",
       "title": "Limeade",
-      "cuisine": "American",
+      "cuisine": "Mexican",
       "course": "Drink",
-      "origin": "found",
-      "tools": [
-        "Ninja Creami"
-      ],
       "from": "",
       "link": "",
       "serves": "6",
+      "prep": "",
+      "cook": "",
+      "wait": "",
       "time": "15 min",
-      "photo": "",
-      "art": "limeade",
-      "sample": true,
-      "note": "Dissolving the sugar in hot water first means no crunchy sugar at the bottom.",
       "ingredients": [
         "1 cup fresh lime juice, about 8 limes",
         "1 cup sugar",
-        "1 cup hot water",
-        "4 cups cold water",
-        "1 pinch salt",
+        "4 cups water, room temp",
         "Ice and lime slices, to serve"
       ],
       "steps": [
-        "Stir the sugar into the hot water until it dissolves.",
-        "Mix with the lime juice, cold water and salt in a pitcher.",
+        "Stir the sugar into the water until it dissolves. (if it doesn't dissolve, heat on low in saucepan until dissolved. Then allow to cool to room temp)",
+        "In a pitcher, mix lime juice and sugar water.",
         "Taste, and add more water if it is too strong. Serve over ice with lime slices.",
         "In the Ninja Creami:",
         "Pour limeade without ice into a pint, up to the max fill line. Freeze it flat for 24 hours.",
         "Run the Sorbet program. If it looks crumbly, add a tablespoon of limeade and Re-spin."
-      ]
+      ],
+      "note": "",
+      "art": "limeade",
+      "origin": "found",
+      "tools": [
+        "Ninja Creami"
+      ],
+      "photos": [],
+      "photo": ""
     },
     {
       "id": "halo-halo",
