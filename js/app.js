@@ -413,6 +413,7 @@ function route() {
     $('#home').hidden = $('#memory').hidden = true; $('#reader').hidden = false;
     $('#book').className = `book ${b.color}`;
     $('#awake').className = `awake ${b.color}`;
+    $('#reader').classList.toggle('mine', owner);
     keepAwake(prefs.awake);
     put(spread(b, 0));
     turn(to);

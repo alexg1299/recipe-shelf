@@ -208,7 +208,8 @@ footer a:hover{text-decoration:underline}
 .words{margin:0;font:700 25px/1.35 "Gaegu",var(--text);white-space:pre-line}
 
 /* Open book */
-#reader{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:16px;max-width:1200px;margin:auto}
+/* Clipped, because a turning page swings taller than the window and would flash a scrollbar */
+#reader{overflow-y:clip;min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:16px;max-width:1200px;margin:auto}
 .bar{display:flex;gap:8px;align-items:center}.gap{flex:1}
 .btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 18px;border:0;border-radius:22px;background:#fff;color:var(--ink);font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer}
 .btn:hover{background:#fff2f6}
@@ -276,16 +277,25 @@ button.print{cursor:pointer}
 #big-cap{margin:10px 0;text-align:center}#viewer .btn{background:#fbe6ed}#viewer .bar{margin-top:10px;font-weight:700}
 .facts{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:14px 0}
 dl{display:flex;flex-wrap:wrap;gap:8px;margin:0}
-/* Keep screen on: in the middle of the top bar */
-#reader #awake{flex:none;min-height:44px;margin:0;padding:1px 16px 1px 8px;border-radius:22px;line-height:1.15}
-/* Smaller screens: Contents and Share become icons, so the screen button keeps its words */
+/* Top bar: equal sides, so the screen button stays in the middle whichever buttons show */
+#reader>.bar:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+#back{grid-column:1;justify-self:start}#reader #awake{grid-column:2}
+.side{grid-column:3;justify-self:end;display:flex;gap:8px}
+#edit{padding-left:14px}#edit svg{stroke-width:2.4}
+#reader #awake{min-height:44px;margin:0;padding:1px 16px 1px 8px;border-radius:22px;line-height:1.15}
+/* Smaller screens: Edit, Contents and Share become icons, so the screen button keeps its words */
+@media(max-width:880px){
+  .side{gap:5px}
+  .side :is(#edit,#contents,#share:not(.told)){flex:none;width:44px;padding:0;justify-content:center}
+  .side :is(#edit,#contents,#share:not(.told)) span{display:none}
+}
 @media(max-width:700px){
   #reader #awake{gap:3px;padding:1px 10px 1px 5px;font-size:14px}#reader #awake small{font-size:12px}#reader #awake .screen{width:28px}
-  #reader .bar :is(#contents,#share:not(.told)){flex:none;width:44px;padding:0;justify-content:center}
-  #reader .bar :is(#contents,#share:not(.told)) span{display:none}
-  #reader .bar:has(#share.told) :is(#awake,#contents){display:none}
+  #reader .bar:has(#share.told) :is(#awake,#contents,#edit){display:none}
 }
-@media(max-width:389px){#reader .bar:has(#edit:not([hidden])) #back .short{display:none}}
+/* Three icons (with Edit) need the room on a phone, so the screen button becomes one too */
+@media(max-width:460px){#reader.mine #awake{width:44px;padding:0;justify-content:center}#reader.mine #awake span{display:none}}
+@media(max-width:374px){.side{gap:2px}.side :is(#edit,#contents,#share:not(.told)){width:39px}.mine #back .short{display:none}}
 .awake{display:inline-flex;align-items:center;gap:6px;min-height:50px;margin-left:auto;padding:4px 13px 4px 7px;border:2px solid var(--d);border-radius:12px;background:#fff;text-align:left;font-weight:700;line-height:1.3;white-space:nowrap;cursor:pointer}
 .awake small{display:block;font-size:14px;font-weight:500}
 .awake:hover{background:#fff2f6}.awake[aria-pressed=true]{background:var(--c)}
