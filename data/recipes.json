@@ -1028,6 +1028,41 @@
       ],
       "photos": [],
       "photo": ""
+    },
+    {
+      "id": "korean-beef-bowl",
+      "title": "Korean Beef Bowl",
+      "cuisine": "Korean",
+      "course": "Main",
+      "from": "",
+      "link": "",
+      "serves": "",
+      "prep": "",
+      "cook": "",
+      "wait": "",
+      "time": "",
+      "ingredients": [
+        "1lb ground beef",
+        "spices for beef",
+        "Sauce:",
+        "3 tbsp soy sauce",
+        "3 tbsp brown sugar",
+        "2 tsp sesame oil",
+        "1 tsp chili flakes",
+        "gochujang (optional)"
+      ],
+      "steps": [
+        "Mix all sauce ingredients in a bowl, set aside",
+        "Cook ground beef, spice to your liking (salt, pepper, garlic, onion, umami)",
+        "Once meat is fully cooked add in sauce",
+        "Serve meat over rice!"
+      ],
+      "note": "",
+      "art": "",
+      "origin": "found",
+      "tools": [],
+      "photos": [],
+      "photo": ""
     }
   ]
 }
