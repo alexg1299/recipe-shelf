@@ -1252,8 +1252,13 @@
       "origin": "family",
       "tools": [],
       "memory": true,
-      "photos": [],
-      "photo": ""
+      "photos": [
+        {
+          "src": "photos/beef-enchiladas-mybb5uod0.jpg",
+          "caption": ""
+        }
+      ],
+      "photo": "photos/beef-enchiladas-mybb5uod0.jpg"
     },
     {
       "id": "avocado-salsa",
