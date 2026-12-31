@@ -1063,6 +1063,57 @@
       "tools": [],
       "photos": [],
       "photo": ""
+    },
+    {
+      "id": "sugar-cookies",
+      "title": "Sugar cookies",
+      "cuisine": "American",
+      "course": "Dessert",
+      "from": "",
+      "link": "",
+      "serves": "",
+      "prep": "15 min",
+      "cook": "35 min",
+      "wait": "30 min",
+      "time": "1 hr 20 min",
+      "ingredients": [
+        "1/2 cup butter",
+        "1 cup granulated sugar",
+        "1/2 tsp vanilla",
+        "1 egg",
+        "2 cups flour",
+        "1 tsp baking powder",
+        "1/4 tsp salt (use crushed salt not finely grained)",
+        "Royal frosting:",
+        "4 cups powdered sugar",
+        "5 tbsp warm water",
+        "2 tbsp meringue powder",
+        "1 tbsp vanilla extract"
+      ],
+      "steps": [
+        "Cream:",
+        "Using a mixer, mix butter and sugar until light and combined",
+        "Add vanilla and egg",
+        "Dry:",
+        "Mix together dry ingredients, sift flour, baking powder, salt",
+        "Combine:",
+        "combine the dry mixture into the cream mixture, mix with mixer or by hand.",
+        "Chill dough for 30 min",
+        "Bake:",
+        "Heat oven to 350 degrees",
+        "Roll dough and cut with cookie cutter. Place unused dough in fridge to chill",
+        "Bake for 7 min",
+        "Let cookies cool and frost.",
+        "Frosting:",
+        "Combine powdered sugar, water, meringue powder, and vanilla extract.",
+        "Add water to thin consistency or add powdered sugar to thicken consistency. Add a little at a time till desired consistency."
+      ],
+      "note": "",
+      "art": "",
+      "origin": "found",
+      "tools": [],
+      "photos": [],
+      "photo": ""
     }
   ]
 }
