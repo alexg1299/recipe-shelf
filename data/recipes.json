@@ -428,17 +428,13 @@
       "title": "Sinigang na baboy",
       "cuisine": "Filipino",
       "course": "Soup",
-      "origin": "found",
       "from": "",
       "link": "",
       "serves": "6",
       "prep": "15 min",
       "cook": "1 hr 30 min",
+      "wait": "",
       "time": "1 hr 45 min",
-      "photo": "",
-      "art": "soup",
-      "sample": true,
-      "note": "A sour pork and vegetable soup. Add the tamarind a little at a time until it is as sour as you like.",
       "ingredients": [
         "2 lb pork ribs or belly, cut in chunks",
         "8 cups water",
@@ -458,7 +454,18 @@
         "Add the green beans and eggplant and cook 5 minutes more.",
         "Stir in the tamarind soup mix and season with fish sauce.",
         "Turn off the heat, add the spinach and cover for 2 minutes. Serve with rice."
-      ]
+      ],
+      "note": "A sour pork and vegetable soup. Add the tamarind a little at a time until it is as sour as you like.",
+      "art": "soup",
+      "origin": "found",
+      "tools": [],
+      "photos": [
+        {
+          "src": "photos/sinigang-na-baboy-mybbsrj00.jpg",
+          "caption": ""
+        }
+      ],
+      "photo": "photos/sinigang-na-baboy-mybbsrj00.jpg"
     },
     {
       "id": "agua-de-melon",
