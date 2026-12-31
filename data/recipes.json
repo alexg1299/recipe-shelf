@@ -1455,6 +1455,39 @@
       "tools": [],
       "photos": [],
       "photo": ""
+    },
+    {
+      "id": "mojito",
+      "title": "Mojito",
+      "cuisine": "Cocktails",
+      "course": "Drink",
+      "from": "",
+      "link": "",
+      "serves": "",
+      "prep": "",
+      "cook": "",
+      "wait": "",
+      "time": "",
+      "ingredients": [
+        "mint",
+        "lime",
+        "white rum",
+        "sprite"
+      ],
+      "steps": [
+        "mix"
+      ],
+      "note": "",
+      "art": "",
+      "origin": "found",
+      "tools": [],
+      "photos": [
+        {
+          "src": "photos/mojito-mybaf9hj0.jpg",
+          "caption": ""
+        }
+      ],
+      "photo": "photos/mojito-mybaf9hj0.jpg"
     }
   ]
 }
