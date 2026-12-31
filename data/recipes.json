@@ -1422,8 +1422,13 @@
       "art": "",
       "origin": "found",
       "tools": [],
-      "photos": [],
-      "photo": ""
+      "photos": [
+        {
+          "src": "photos/pork-katsu-mybbr3d20.jpg",
+          "caption": "Crispy!"
+        }
+      ],
+      "photo": "photos/pork-katsu-mybbr3d20.jpg"
     },
     {
       "id": "parmesan-candied-bacon-crackers",
