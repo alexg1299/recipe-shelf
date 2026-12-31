@@ -1155,6 +1155,46 @@
       "tools": [],
       "photos": [],
       "photo": ""
+    },
+    {
+      "id": "abuelas-mexican-rice",
+      "title": "Abuelas Mexican Rice",
+      "cuisine": "Mexican",
+      "course": "Side",
+      "from": "Grandma",
+      "link": "",
+      "serves": "",
+      "prep": "",
+      "cook": "",
+      "wait": "",
+      "time": "",
+      "ingredients": [
+        "1 cup long grain rice",
+        "1 tsp oil",
+        "4 oz tomato sauce (1/2 can)",
+        "2 cups water",
+        "salt",
+        "garlic",
+        "3 tbsp chicken bouillon",
+        "(optional) chopped onions",
+        "(optional) chopped chicken breasts"
+      ],
+      "steps": [
+        "Heat pan to high-medium",
+        "Once the pan is hot, add rice and oil. Keep mixing the rice and oil until rice is lightly brown. (optional) add onions before rice becomes brown.",
+        "Remove pan from stove and add tomato sauce, quickly stir tomato sauce and rice together. Once mixed return to stove.",
+        "Add water, chicken bouillon, a little bit of salt and garlic. Mix. (optional) Also add in chopped chicken breasts.",
+        "Cover and turn down heat to under medium.",
+        "Keep an eye on the rice, if needed add more water if rice gets dry. DO NOT MIX RICE WHILE ITS COOKING.",
+        "Cook about 15 min or until rice is cooked"
+      ],
+      "note": "",
+      "art": "redrice",
+      "origin": "family",
+      "tools": [],
+      "memory": true,
+      "photos": [],
+      "photo": ""
     }
   ]
 }
