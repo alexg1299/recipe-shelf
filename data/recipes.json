@@ -1178,8 +1178,13 @@
       "art": "",
       "origin": "found",
       "tools": [],
-      "photos": [],
-      "photo": ""
+      "photos": [
+        {
+          "src": "photos/banana-bread-mybb9yfb0.jpg",
+          "caption": ""
+        }
+      ],
+      "photo": "photos/banana-bread-mybb9yfb0.jpg"
     },
     {
       "id": "abuelas-mexican-rice",
