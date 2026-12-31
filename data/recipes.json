@@ -874,8 +874,21 @@
       "tools": [
         "Crockpot"
       ],
-      "photos": [],
-      "photo": ""
+      "photos": [
+        {
+          "src": "photos/mississippi-pot-roast-mybbhwze0.jpg",
+          "caption": "Add in crockpot"
+        },
+        {
+          "src": "photos/mississippi-pot-roast-mybbhy621.jpg",
+          "caption": "Good in the juices"
+        },
+        {
+          "src": "photos/mississippi-pot-roast-mybbhzd12.jpg",
+          "caption": ""
+        }
+      ],
+      "photo": "photos/mississippi-pot-roast-mybbhzd12.jpg"
     },
     {
       "id": "basic-vanilla-cake",
