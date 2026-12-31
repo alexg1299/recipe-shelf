@@ -1195,6 +1195,46 @@
       "memory": true,
       "photos": [],
       "photo": ""
+    },
+    {
+      "id": "beef-enchiladas",
+      "title": "Beef Enchiladas",
+      "cuisine": "Mexican",
+      "course": "Main",
+      "from": "Grandma",
+      "link": "",
+      "serves": "",
+      "prep": "",
+      "cook": "",
+      "wait": "",
+      "time": "",
+      "ingredients": [
+        "1 lb ground beef",
+        "4 oz tomato sauce (1/2 can)",
+        "20 corn tortillas or how ever many you want to make",
+        "15 oz can enchilada sauce",
+        "8 oz shredded cheese",
+        "oil",
+        "(optional) chopped onions"
+      ],
+      "steps": [
+        "Preheat oven to 350",
+        "Heat pan to medium. Cook ground beef. Add any seasoning.",
+        "When the ground beef is almost done cooking, turn heat to low and mix in tomato sauce.",
+        "After tomato sauce is mixed and ground beef is done cooking, remove from heat and set aside.",
+        "In a small pan on medium heat, add a small amount of oil. Once the oil is hot, pan fry the corn tortillas. (Fry slightly, but DO NOT fry too much where the tortilla is hard)",
+        "After the tortillas are pan fried. Get a baking sheet and prepare to roll the enchiladas.",
+        "Lay the enchilada flat, add cooked ground beef and some cheese. Roll the enchilada and set on baking sheet. Repeat until all are rolled. (You can also fill with only cheese for cheese enchiladas!)",
+        "Top rolled enchiladas with enchilada sauce, lots and lots of cheese and (optional) chopped onions.",
+        "Bake until cheese is melted."
+      ],
+      "note": "",
+      "art": "",
+      "origin": "family",
+      "tools": [],
+      "memory": true,
+      "photos": [],
+      "photo": ""
     }
   ]
 }
