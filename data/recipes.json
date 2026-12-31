@@ -973,8 +973,13 @@
       "art": "",
       "origin": "found",
       "tools": [],
-      "photos": [],
-      "photo": ""
+      "photos": [
+        {
+          "src": "photos/butternut-squash-carbonara-mybbbhre0.jpg",
+          "caption": ""
+        }
+      ],
+      "photo": "photos/butternut-squash-carbonara-mybbbhre0.jpg"
     },
     {
       "id": "mexican-beef-stew",
