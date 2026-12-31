@@ -1168,8 +1168,17 @@
       "art": "",
       "origin": "found",
       "tools": [],
-      "photos": [],
-      "photo": ""
+      "photos": [
+        {
+          "src": "photos/sugar-cookies-mybbxa090.jpg",
+          "caption": ""
+        },
+        {
+          "src": "photos/sugar-cookies-mybbxb5k1.jpg",
+          "caption": "Spooky!"
+        }
+      ],
+      "photo": "photos/sugar-cookies-mybbxa090.jpg"
     },
     {
       "id": "banana-bread",
