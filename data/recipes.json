@@ -1623,9 +1623,9 @@
       "link": "",
       "serves": "",
       "prep": "",
-      "cook": "",
-      "wait": "",
-      "time": "",
+      "cook": "15 min",
+      "wait": "30 min",
+      "time": "45 min",
       "ingredients": [
         "24 oz frozen corn",
         "½ cup mayonnaise",
