@@ -987,6 +987,47 @@
       "tools": [],
       "photos": [],
       "photo": ""
+    },
+    {
+      "id": "kalua-pork",
+      "title": "Kalua Pork",
+      "cuisine": "Hawaiian",
+      "course": "Main",
+      "from": "",
+      "link": "https://www.youtube.com/watch?v=joYlsDl3ZaE",
+      "serves": "",
+      "prep": "",
+      "cook": "",
+      "wait": "",
+      "time": "",
+      "ingredients": [
+        "1 (6lb) pork butt",
+        "1 1/2 tbsp Hawaiian salt (sea salt)",
+        "1 tbsp liquid smoke flavoring",
+        "1 cabbage head (optional)",
+        "Notes:",
+        "Dont use fine salt, use crushed"
+      ],
+      "steps": [
+        "Prep:",
+        "Salt all sides of the pork",
+        "cut the cabbage head into small slices (store this for later)",
+        "In the crockpot:",
+        "Put meat in crockpot",
+        "Add liquid smoke flavoring",
+        "Cover crockpot and set heat to low for 8 hours; halfway through (4 hour mark) flip pork",
+        "30min before pork is done, add cabbage and cover",
+        "Once done, use forks to shred the meat. If meat has bone, remove bone.",
+        "Enjoy over white rice!"
+      ],
+      "note": "",
+      "art": "",
+      "origin": "found",
+      "tools": [
+        "Crockpot"
+      ],
+      "photos": [],
+      "photo": ""
     }
   ]
 }
