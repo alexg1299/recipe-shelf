@@ -226,7 +226,6 @@
       "title": "Leche flan",
       "cuisine": "Filipino",
       "course": "Dessert",
-      "origin": "found",
       "from": "",
       "link": "",
       "serves": "8",
@@ -234,10 +233,6 @@
       "cook": "45 min",
       "wait": "4 hr",
       "time": "5 hr",
-      "photo": "photos/sample-flan.jpg",
-      "art": "flan",
-      "sample": true,
-      "note": "Stir gently instead of whisking. Fewer bubbles means a smoother flan.",
       "ingredients": [
         "3/4 cup sugar",
         "3 tbsp water",
@@ -253,6 +248,10 @@
         "Steam over gently simmering water for 35 to 45 minutes, until set with a slight wobble in the middle.",
         "Cool, then chill at least 4 hours. Run a knife around the edge and flip onto a plate."
       ],
+      "note": "Stir gently instead of whisking. Fewer bubbles means a smoother flan.",
+      "art": "flan",
+      "origin": "found",
+      "tools": [],
       "photos": [
         {
           "src": "photos/sample-flan.jpg",
@@ -261,8 +260,13 @@
         {
           "src": "photos/sample-flan-close.jpg",
           "caption": "Up close"
+        },
+        {
+          "src": "photos/leche-flan-mybb4yck2.jpg",
+          "caption": ""
         }
-      ]
+      ],
+      "photo": "photos/sample-flan.jpg"
     },
     {
       "id": "baked-mac-and-cheese",
