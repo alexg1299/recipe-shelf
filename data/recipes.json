@@ -1235,6 +1235,47 @@
       "memory": true,
       "photos": [],
       "photo": ""
+    },
+    {
+      "id": "avocado-salsa",
+      "title": "Avocado Salsa",
+      "cuisine": "Mexican",
+      "course": "Sauce",
+      "from": "Mom",
+      "link": "",
+      "serves": "",
+      "prep": "10 min",
+      "cook": "",
+      "wait": "",
+      "time": "10 min",
+      "ingredients": [
+        "1-2 avocados",
+        "cilantro",
+        "onion",
+        "1-2 lime",
+        "salt",
+        "(optional) small can of  jalapenos"
+      ],
+      "steps": [
+        "Prepare items:",
+        "Cut open avocado, lime, onion, and cilantro. For cilantro just use the leaves and NOT the stems.",
+        "In a blender add:",
+        "avocado, lime juice, onion, cilantro, a bit of water, a bit of salt and (optional) jalapenos and some jalapeno juice.",
+        "If you do not add jalapeno juice, add more water instead.",
+        "Blend till all are mixed.",
+        "Taste and adjust based on preference.",
+        "Enjoy on any food, as chip dip or by itself!",
+        "Tips:",
+        "Add more water or jalapeno juice to make consistency like salsa/runny.",
+        "Put less water if you want a guac dip consistency.",
+        "Store in fridge."
+      ],
+      "note": "",
+      "art": "soup",
+      "origin": "family",
+      "tools": [],
+      "photos": [],
+      "photo": ""
     }
   ]
 }
