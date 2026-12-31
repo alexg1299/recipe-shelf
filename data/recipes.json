@@ -949,6 +949,44 @@
       "tools": [],
       "photos": [],
       "photo": ""
+    },
+    {
+      "id": "mexican-beef-stew",
+      "title": "Mexican Beef Stew",
+      "cuisine": "Mexican",
+      "course": "Main",
+      "from": "Mom",
+      "link": "",
+      "serves": "4",
+      "prep": "10 min",
+      "cook": "1hr",
+      "wait": "",
+      "time": "1 hr 10 min",
+      "ingredients": [
+        "8 oz tomato sauce - 1 can",
+        "7 oz salsa verde mild - 1 can Herdez Mild Salsa Verde",
+        "1lb beef stew meat",
+        "standard spices"
+      ],
+      "steps": [
+        "Prep:",
+        "Cut up meat into small pieces",
+        "Spice it up with salt, perpper, garlic, umami",
+        "Cook:",
+        "Heat pot on medium",
+        "Put in meat and put lid on pot",
+        "Continuously check on meat, if it starts drying up add water and more spices and cover. Repeat until desired texture.",
+        "Once meat is done, lower heat",
+        "Put in tomato sauce on one side and salsa verde on other side",
+        "Once sauce starts heating up mix together",
+        "Turn off heat when starts to boil"
+      ],
+      "note": "",
+      "art": "",
+      "origin": "family",
+      "tools": [],
+      "photos": [],
+      "photo": ""
     }
   ]
 }
